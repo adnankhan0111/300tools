@@ -17,6 +17,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
     <!-- Primary SEO Meta -->
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -63,10 +68,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
         <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-[14px] font-medium text-ink">
           <a href="/" class="hover:opacity-50 transition-opacity">Home</a>
-          <a href="#pillars" class="hover:opacity-50 transition-opacity">How It Works</a>
-          <a href="#categories" class="hover:opacity-50 transition-opacity">Categories</a>
-          <a href="#comparison" class="hover:opacity-50 transition-opacity">Compare</a>
-          <a href="#faq" class="hover:opacity-50 transition-opacity">FAQ</a>
+          <a href="/#pillars" class="hover:opacity-50 transition-opacity">How It Works</a>
+          <a href="/#categories" class="hover:opacity-50 transition-opacity">Categories</a>
+          <a href="/#comparison" class="hover:opacity-50 transition-opacity">Compare</a>
+          <a href="/#faq" class="hover:opacity-50 transition-opacity">FAQ</a>
           <!-- Uncomment on Day 2 when pages are live -->
           <!-- <a href="/about" class="hover:opacity-50 transition-opacity">About</a> -->
           <!-- <a href="/contact" class="hover:opacity-50 transition-opacity">Contact</a> -->
@@ -74,7 +79,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
         <div class="flex items-center">
           <a
-            href="#categories"
+            href="/#categories"
             class="inline-flex items-center gap-2 bg-ink text-canvas text-[13px] font-medium px-5 py-3 rounded-none hover:bg-neutral-800 transition-colors"
           >
             <span>Explore Hub</span>
@@ -97,8 +102,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         </p>
         <div class="flex flex-wrap items-center gap-6">
           <span>100% Client-Side</span>
-          <a href="#categories" class="hover:text-ink transition-colors">10 Categories</a>
-          <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
+          <a href="/#categories" class="hover:text-ink transition-colors">10 Categories</a>
+          <a href="/#faq" class="hover:text-ink transition-colors">FAQ</a>
           <!-- Uncomment on Day 2 -->
           <!-- <a href="/about" class="hover:text-ink transition-colors">About</a> -->
           <!-- <a href="/contact" class="hover:text-ink transition-colors">Contact</a> -->
