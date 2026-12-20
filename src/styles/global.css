@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-sans--font-feature-settings: "cv11", "ss01";
+
+  --color-canvas: #ffffff;
+  --color-surface: #f6f6f6;
+  --color-ink: #000000;
+  --color-muted: #737373;
+  --color-ghost: #e4e4e4;
+  --color-hairline: #d4d4d4;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Monumental Swiss Display Text */
+.display-giant {
+  font-size: clamp(4.25rem, 18.5vw, 17.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}

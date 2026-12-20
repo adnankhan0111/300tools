@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Fast Google Font Loading (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-canvas text-ink selection:bg-ink selection:text-canvas">
+    <!-- Swiss Minimalist Header -->
+    <header class="sticky top-0 z-50 bg-canvas/95 backdrop-blur-xs">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+        <!-- Brand Wordmark -->
+        <a href="/" class="text-xl font-bold tracking-[-0.04em] text-ink">
+          300Tools
+        </a>
+
+        <!-- Centered Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-ink">
+          <a href="/" class="hover:opacity-50 transition-opacity">Home</a>
+          <a href="#pillars" class="hover:opacity-50 transition-opacity">Categories</a>
+          <!-- Uncomment on Day 2 when pages are added -->
+          <!-- <a href="/about" class="hover:opacity-50 transition-opacity">About</a> -->
+          <!-- <a href="/blog" class="hover:opacity-50 transition-opacity">Blog</a> -->
+        </nav>
+
+        <!-- Sharp 0px Black CTA Button -->
+        <div class="flex items-center gap-5">
+          <a
+            href="#pillars"
+            class="inline-flex items-center gap-2 bg-ink text-canvas text-[13px] font-medium px-5 py-3 rounded-none hover:bg-neutral-800 transition-colors"
+          >
+            <span>Explore</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-canvas border-t border-hairline/60">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-muted">
+        <p class="font-medium text-ink tracking-[-0.02em]">
+          &copy; {new Date().getFullYear()} 300Tools.app
+        </p>
+        <div class="flex items-center gap-6">
+          <span>100% Client-Side</span>
+          <!-- Uncomment on Day 2 -->
+          <!-- <a href="/about" class="hover:text-ink transition-colors">About</a> -->
+          <!-- <a href="/contact" class="hover:text-ink transition-colors">Contact</a> -->
+          <!-- <a href="/privacy-policy" class="hover:text-ink transition-colors">Privacy</a> -->
+          <!-- <a href="/terms" class="hover:text-ink transition-colors">Terms</a> -->
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
