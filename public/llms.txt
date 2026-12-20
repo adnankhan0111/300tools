@@ -1,0 +1,18 @@
+# 300Tools.app
+
+> 300Tools.app is a free, privacy-first web utility platform building 300 client-side browser tools across 10 specialized categories (images, PDFs, developer code, CSS/UI design, SEO, finance, data, security, audio/video WebAssembly, and math/science). Every tool runs 100% locally in the browser with zero file uploads and zero logins.
+
+## Core Pages
+- [Homepage](https://300tools.app/): Overview of 300Tools.app architecture, 10 upcoming tool hubs, comparison against server-upload tools and AI chatbots, and FAQs.
+
+## Planned Tool Hubs (Releasing Daily)
+- Image & Media Studio: Client-side WebP/AVIF conversion, compression, EXIF metadata removal, and cropping.
+- Privacy-First PDF Tools: Local browser-based PDF merge, split, watermark, and image conversion.
+- Developer & Code Utilities: JSON/YAML/TOML converters, visual Regex tester, JWT decoder, and diff checkers.
+- CSS & UI Design Generators: Tailwind builders, responsive clamp calculators, and WCAG contrast checkers.
+- SEO & Webmaster Tools: JSON-LD Schema generators, Open Graph previewers, and crawl tools.
+- Global Finance & Business: Deterministic margin, freelance rate, compound interest, and SaaS calculators.
+- Data & Spreadsheet Tools: CSV converters, deduplicators, and mock dataset generators.
+- Security & Cryptography: Offline password entropy checkers, hashing, AES encryption, and batch QR tools.
+- Audio & Video WebAssembly: Browser-based trimming and conversion powered by WebAssembly.
+- Math, Science & Unit Pro: Matrix solvers, statistics plotters, and engineering unit converters.

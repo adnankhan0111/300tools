@@ -4,9 +4,10 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  schema?: Record<string, any>;
 }
 
-const { title, description } = Astro.props;
+const { title, description, schema } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -15,10 +16,28 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO Meta -->
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="300Tools.app" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="en_US" />
+    <!-- Uncomment once you add a 1200x630 monochrome banner at public/og-image.png -->
+    <!-- <meta property="og:image" content="https://300tools.app/og-image.png" /> -->
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 
     <!-- Fast Google Font Loading (Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,51 +46,59 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (JSON-LD for SEO, AEO & GEO) -->
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
   </head>
+
   <body class="min-h-screen flex flex-col bg-canvas text-ink selection:bg-ink selection:text-canvas">
     <!-- Swiss Minimalist Header -->
-    <header class="sticky top-0 z-50 bg-canvas/95 backdrop-blur-xs">
+    <header class="sticky top-0 z-50 bg-canvas/95 backdrop-blur-xs border-b border-transparent">
       <div class="max-w-[1400px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-        <!-- Brand Wordmark -->
-        <a href="/" class="text-xl font-bold tracking-[-0.04em] text-ink">
+        <a href="/" class="text-xl font-bold tracking-[-0.04em] text-ink" aria-label="300Tools.app Home">
           300Tools
         </a>
 
-        <!-- Centered Navigation -->
-        <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-ink">
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 text-[14px] font-medium text-ink">
           <a href="/" class="hover:opacity-50 transition-opacity">Home</a>
-          <a href="#pillars" class="hover:opacity-50 transition-opacity">Categories</a>
-          <!-- Uncomment on Day 2 when pages are added -->
+          <a href="#pillars" class="hover:opacity-50 transition-opacity">How It Works</a>
+          <a href="#categories" class="hover:opacity-50 transition-opacity">Categories</a>
+          <a href="#comparison" class="hover:opacity-50 transition-opacity">Compare</a>
+          <a href="#faq" class="hover:opacity-50 transition-opacity">FAQ</a>
+          <!-- Uncomment on Day 2 when pages are live -->
           <!-- <a href="/about" class="hover:opacity-50 transition-opacity">About</a> -->
-          <!-- <a href="/blog" class="hover:opacity-50 transition-opacity">Blog</a> -->
+          <!-- <a href="/contact" class="hover:opacity-50 transition-opacity">Contact</a> -->
         </nav>
 
-        <!-- Sharp 0px Black CTA Button -->
-        <div class="flex items-center gap-5">
+        <div class="flex items-center">
           <a
-            href="#pillars"
+            href="#categories"
             class="inline-flex items-center gap-2 bg-ink text-canvas text-[13px] font-medium px-5 py-3 rounded-none hover:bg-neutral-800 transition-colors"
           >
-            <span>Explore</span>
+            <span>Explore Hub</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
     </header>
 
-    <!-- Main Page Content -->
-    <main class="flex-1">
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 
     <!-- Minimal Footer -->
-    <footer class="bg-canvas border-t border-hairline/60">
+    <footer class="bg-canvas border-t border-hairline/70">
       <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-muted">
         <p class="font-medium text-ink tracking-[-0.02em]">
-          &copy; {new Date().getFullYear()} 300Tools.app
+          &copy; {new Date().getFullYear()} 300Tools.app &mdash; Free Browser-Based Online Tools
         </p>
-        <div class="flex items-center gap-6">
+        <div class="flex flex-wrap items-center gap-6">
           <span>100% Client-Side</span>
+          <a href="#categories" class="hover:text-ink transition-colors">10 Categories</a>
+          <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
           <!-- Uncomment on Day 2 -->
           <!-- <a href="/about" class="hover:text-ink transition-colors">About</a> -->
           <!-- <a href="/contact" class="hover:text-ink transition-colors">Contact</a> -->

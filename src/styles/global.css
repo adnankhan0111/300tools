@@ -7,7 +7,7 @@
   --color-canvas: #ffffff;
   --color-surface: #f6f6f6;
   --color-ink: #000000;
-  --color-muted: #737373;
+  --color-muted: #595959;
   --color-ghost: #e4e4e4;
   --color-hairline: #d4d4d4;
 }
@@ -23,10 +23,18 @@
   }
 }
 
-/* Monumental Swiss Display Text */
+/* Monumental Swiss Display Headline */
 .display-giant {
   font-size: clamp(4.25rem, 18.5vw, 17.5rem);
   line-height: 0.86;
   letter-spacing: -0.055em;
   font-weight: 700;
+}
+
+/* Remove default browser arrow on FAQ accordions */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }

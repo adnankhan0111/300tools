@@ -1,37 +1,207 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const categories = [
+  {
+    index: '[01]',
+    name: 'Image & Media Studio',
+    tags: 'WebP / AVIF · Compression · EXIF Scrubber · Cropping',
+    description:
+      'Convert, compress, resize, and strip metadata from images directly inside your browser without losing visual clarity.',
+  },
+  {
+    index: '[02]',
+    name: 'Privacy-First PDF Tools',
+    tags: 'Merge · Split · Watermark · PDF to PNG',
+    description:
+      'Edit and convert sensitive PDF documents locally on your device with zero server uploads or file-size queues.',
+  },
+  {
+    index: '[03]',
+    name: 'Developer & Code Utilities',
+    tags: 'JSON / YAML · Regex · JWT · Diff Checker',
+    description:
+      'Format, validate, decode, and compare code and structured data instantly in a distraction-free workspace.',
+  },
+  {
+    index: '[04]',
+    name: 'CSS & UI Design Generators',
+    tags: 'Tailwind · Gradients · Clamp() · Contrast',
+    description:
+      'Build accessible color palettes, responsive typography scales, and production-ready CSS components visually.',
+  },
+  {
+    index: '[05]',
+    name: 'SEO & Webmaster Tools',
+    tags: 'JSON-LD Schema · SERP Preview · Robots · Sitemaps',
+    description:
+      'Generate structured data, preview Open Graph social cards, and verify crawl directives for search and AI engines.',
+  },
+  {
+    index: '[06]',
+    name: 'Global Finance & Business',
+    tags: 'Margins · Freelance Rate · Compound · SaaS Metrics',
+    description:
+      'Run deterministic, zero-hallucination calculations for e-commerce margins, pricing, loans, and recurring revenue.',
+  },
+  {
+    index: '[07]',
+    name: 'Data & Spreadsheet Tools',
+    tags: 'CSV to JSON · SQL · Deduplicator · Mock Data',
+    description:
+      'Clean, transform, and convert tabular spreadsheets and raw text datasets locally in seconds.',
+  },
+  {
+    index: '[08]',
+    name: 'Security & Cryptography',
+    tags: 'Password Entropy · SHA-256 · AES · Batch QR',
+    description:
+      'Audit password strength, hash strings, encrypt sensitive notes, and generate vector QR codes completely offline.',
+  },
+  {
+    index: '[09]',
+    name: 'Audio & Video WebAssembly',
+    tags: 'Audio Trim · MP4 to GIF · Aspect Ratio · Silence Cut',
+    description:
+      'Process media clips directly in your browser using WebAssembly without uploading gigabytes to third-party servers.',
+  },
+  {
+    index: '[10]',
+    name: 'Math, Science & Unit Pro',
+    tags: 'Matrix Solver · Statistics · Engineering · Epoch Time',
+    description:
+      'Perform repeatable scientific calculations, statistical plots, and batch unit or timezone conversions with full accuracy.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What is 300Tools.app?',
+    answer:
+      '300Tools.app is a free, privacy-first web utility platform building 300 specialized browser-based tools across 10 core categories—including images, PDFs, developer code, UI design, SEO, finance, data, security, media, and science. Every utility runs locally in your browser with no sign-ups, paywalls, or file uploads.',
+  },
+  {
+    question: 'Are files uploaded to a server when using 300Tools.app?',
+    answer:
+      'No. Every tool on 300Tools.app is engineered to run 100% client-side using native browser APIs, JavaScript, and WebAssembly. Your images, PDFs, code snippets, and spreadsheets stay strictly on your own device and are never transmitted to or stored on an external server.',
+  },
+  {
+    question: 'Why use dedicated browser tools instead of an AI chatbot?',
+    answer:
+      'Dedicated web tools beat AI chatbots on speed, file handling, privacy, and mathematical accuracy. Drag-and-drop visual editors, bulk image or PDF processing, and deterministic financial formulas execute instantly in the browser without prompt friction, upload limits, or AI calculation hallucinations.',
+  },
+  {
+    question: 'Is 300Tools.app free to use worldwide without an account?',
+    answer:
+      'Yes. All online tools on 300Tools.app are free to access globally on desktop, tablet, and mobile browsers with zero mandatory registration or login screens. Because utilities execute locally on your hardware, performance remains fast worldwide.',
+  },
+  {
+    question: 'How often are new tools and guides added to 300Tools.app?',
+    answer:
+      '300Tools.app expands continuously with one new specialized browser tool released daily toward its 300-tool library across 10 categories, paired with one in-depth weekly guide covering practical workflows and technical tutorials.',
+  },
+];
+
+// Interconnected JSON-LD @graph for Google Search, Rich Results & AI Engines
+const homepageSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://300tools.app/#organization',
+      name: '300Tools.app',
+      url: 'https://300tools.app',
+      description:
+        'A privacy-first web platform providing free, client-side online tools for images, PDFs, developers, UI design, SEO, finance, data, and media.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://300tools.app/#website',
+      url: 'https://300tools.app',
+      name: '300Tools.app',
+      description:
+        'Fast, free, privacy-first browser-based online tools across 10 focused categories.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': 'https://300tools.app/#webapp',
+      name: '300Tools.app Online Utilities Suite',
+      url: 'https://300tools.app',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (Web Browser)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 web browser',
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://300tools.app/#webpage',
+      url: 'https://300tools.app',
+      name: '300Tools.app — Free Online Tools & Privacy-First Browser Utilities',
+      description:
+        'Free, instant, 100% client-side online tools for images, PDFs, code, design, SEO, and finance. Zero file uploads, zero sign-ups.',
+      isPartOf: { '@id': 'https://300tools.app/#website' },
+      about: { '@id': 'https://300tools.app/#webapp' },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://300tools.app/#faq',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout
-  title="300Tools.app — Fast, Private, Browser-Based Web Tools"
-  description="A pure, ultra-fast collection of browser-based tools for images, PDFs, code, and design. Zero uploads, zero logins."
+  title="300Tools.app — Free Online Tools & Privacy-First Browser Utilities"
+  description="Access fast, free, 100% browser-based online tools for images, PDFs, developers, UI design, SEO, and finance. Zero uploads, zero logins, built for instant speed."
+  schema={homepageSchema}
 >
-  <!-- HERO: Centered Intro + Monumental Edge-to-Edge Typography -->
-  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-20 md:pb-28 overflow-hidden">
-    <div class="text-center mb-10 md:mb-14">
-      <p class="text-xl sm:text-2xl font-normal tracking-[-0.02em] text-ink">
-        Fast, private utilities
+  <!-- 1. HERO: Swiss Monumental Typography + Answer-First Entity Lead (Top 30% for GEO/AEO) -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-12 md:pt-16 pb-16 md:pb-24 overflow-hidden">
+    <div class="text-center mb-8 md:mb-12">
+      <p class="text-lg sm:text-2xl font-normal tracking-[-0.02em] text-ink">
+        Free, privacy-first browser utilities
       </p>
-      <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mt-0.5">
+      <p class="text-lg sm:text-2xl font-bold tracking-[-0.03em] text-ink mt-0.5">
         300Tools.app
       </p>
     </div>
 
-    <div class="text-center select-none">
-      <h1 class="display-giant text-ink uppercase sm:normal-case">
-        Digital
-      </h1>
-      <p class="display-giant text-ink mt-2 md:mt-4" aria-hidden="true">
-        Utilities
+    <!-- Core SEO H1 preserved in exact Swiss scale -->
+    <h1 class="display-giant text-center text-ink select-none">
+      <span class="block">Online</span>
+      <span class="block mt-2 md:mt-4">Tools</span>
+    </h1>
+
+    <!-- Answer-First Entity Definition (45 words — prime zone for AI citations & featured snippets) -->
+    <div class="max-w-2xl mx-auto text-center mt-12 md:mt-16">
+      <p class="text-base sm:text-lg leading-relaxed text-muted">
+        <strong class="font-semibold text-ink">300Tools.app</strong> is a fast, free collection of client-side online tools for images, PDFs, developers, UI design, SEO, and finance. Every utility runs directly inside your web browser using JavaScript and WebAssembly—delivering instant results with zero file uploads and zero logins.
       </p>
     </div>
   </section>
 
-  <!-- EDITORIAL SPLIT BAR (Matches "Selected Works / 2020-2025") -->
+  <!-- 2. EDITORIAL SPLIT BAR -->
   <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-12">
-    <div class="flex items-baseline justify-between gap-4 border-t border-hairline pt-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-hairline pt-8">
       <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-ink">
-        Core Standards
+        Core Architecture
       </h2>
       <span class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-ink">
         100% Local
@@ -39,19 +209,23 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
-  <!-- GALLERY-GREY ASYMMETRIC SECTION (Matches "Here's how I can help you" + Ghost "04") -->
+  <!-- 3. GALLERY-GREY ASYMMETRIC SECTION (Reference Screenshot 3: Dashed Hairlines + Ghost "04") -->
   <section id="pillars" class="bg-surface">
     <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0">
-
         <!-- Left Column: Tight Display Headline + Giant Ghost Numeral -->
         <div class="lg:col-span-5 flex flex-col justify-between pr-0 lg:pr-12">
-          <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.045em] leading-[0.98] text-ink">
-            Here&rsquo;s how<br />it works
-          </h2>
+          <div>
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.045em] leading-[0.98] text-ink">
+              Here&rsquo;s how<br />it works
+            </h2>
+            <p class="mt-6 text-[15px] leading-relaxed text-muted max-w-sm">
+              Engineered for speed, accuracy, and privacy—so everyday digital tasks finish in seconds without leaving your device.
+            </p>
+          </div>
 
           <div
-            class="mt-16 lg:mt-32 text-[9rem] sm:text-[13rem] xl:text-[16rem] font-bold leading-[0.8] tracking-[-0.06em] text-ghost select-none"
+            class="mt-14 lg:mt-28 text-[9rem] sm:text-[13rem] xl:text-[16rem] font-bold leading-[0.8] tracking-[-0.06em] text-ghost select-none"
             aria-hidden="true"
           >
             04
@@ -69,20 +243,20 @@ import Layout from '../layouts/Layout.astro';
               Browser &middot; Local &middot; Private
             </p>
             <p class="text-[14px] leading-relaxed text-muted">
-              Every image, PDF, and data file is processed directly inside your browser. Sensitive documents never touch an external server.
+              Sensitive images, PDF documents, and spreadsheets are processed locally in your browser memory—never uploaded to external servers.
             </p>
           </article>
 
           <article>
             <span class="block text-xs font-medium text-ink mb-4">[3]</span>
             <h3 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-4">
-              Instant Execution
+              Exact Accuracy
             </h3>
             <p class="text-[13px] font-medium text-ink mb-4">
-              Static HTML &middot; WebAssembly &middot; Zero Bloat
+              Deterministic &middot; Repeatable &middot; Verified
             </p>
             <p class="text-[14px] leading-relaxed text-muted">
-              Built as lightweight static pages so every utility opens in milliseconds—faster than prompting a chatbot or installing heavy apps.
+              Every calculator, converter, and code formatter uses deterministic logic rather than probabilistic guesses, ensuring reliable results every time.
             </p>
           </article>
         </div>
@@ -92,30 +266,163 @@ import Layout from '../layouts/Layout.astro';
           <article>
             <span class="block text-xs font-medium text-ink mb-4">[2]</span>
             <h3 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-4">
-              10 Focused Hubs
+              Instant Performance
             </h3>
             <p class="text-[13px] font-medium text-ink mb-4">
-              Images &middot; PDFs &middot; Code &middot; Finance
+              Static HTML &middot; WebAssembly &middot; Zero Bloat
             </p>
             <p class="text-[14px] leading-relaxed text-muted">
-              Cleanly organized into 10 dedicated categories designed for creators, developers, and everyday workflows without visual clutter.
+              Lightweight static pages load in milliseconds on mobile and desktop, loading interactive scripts only inside the specific tool workspace.
             </p>
           </article>
 
           <article>
             <span class="block text-xs font-medium text-ink mb-4">[4]</span>
             <h3 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-4">
-              Daily Releases
+              Daily Expansion
             </h3>
             <p class="text-[13px] font-medium text-ink mb-4">
-              1 Tool / Day &middot; Weekly Guides &middot; Free
+              1 Tool / Day &middot; 10 Hubs &middot; Weekly Guides
             </p>
             <p class="text-[14px] leading-relaxed text-muted">
-              A steadily growing library expanding toward 300 specialized tools, paired with practical guides to solve real tasks cleanly.
+              Growing steadily toward 300 specialized web utilities organized into 10 dedicated category hubs, backed by weekly practical guides.
             </p>
           </article>
         </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- 4. THE 10 CATEGORY HUBS (Topical Authority Blueprint — Zero Dead Links on Day 1) -->
+  <section id="categories" class="bg-canvas">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-hairline pb-8 mb-14">
+        <div>
+          <span class="block text-xs font-medium uppercase tracking-widest text-muted mb-3">
+            Tool Directory Architecture
+          </span>
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-ink">
+            10 Specialized Hubs
+          </h2>
+        </div>
+        <p class="text-[15px] leading-relaxed text-muted max-w-md">
+          Each hub is structured to house up to 30 high-utility browser tools—released one tool per day with dedicated tutorials and clear documentation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 border-t border-l border-dashed border-hairline">
+        {categories.map((cat) => (
+          <article class="p-7 border-r border-b border-dashed border-hairline flex flex-col justify-between bg-canvas hover:bg-surface transition-colors">
+            <div>
+              <span class="block text-xs font-medium text-ink mb-4">{cat.index}</span>
+              <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-3">
+                {cat.name}
+              </h3>
+              <p class="text-[12px] font-medium text-ink mb-4 leading-snug">
+                {cat.tags}
+              </p>
+              <p class="text-[13px] leading-relaxed text-muted">
+                {cat.description}
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-hairline/60 flex items-center justify-between text-[12px] font-medium text-muted">
+              <span>Up to 30 Tools</span>
+              <span class="text-ink">100% Local</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AEO / GEO COMPARISON TABLE (High-Citation Format for AI Overviews & Snippets) -->
+  <section id="comparison" class="bg-surface">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.05] text-ink mb-5">
+            How do client-side web tools compare to server sites and AI chats?
+          </h2>
+          <p class="text-[15px] leading-relaxed text-muted">
+            In summary, browser-based tools on 300Tools.app combine local file privacy, deterministic math, and instant visual controls—eliminating server upload waits and AI prompt friction.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 overflow-x-auto">
+          <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+            <thead>
+              <tr class="border-b border-ink text-[13px] uppercase tracking-wider text-ink">
+                <th scope="col" class="py-4 px-5 font-bold">Criteria</th>
+                <th scope="col" class="py-4 px-5 font-bold bg-ink text-canvas">300Tools.app</th>
+                <th scope="col" class="py-4 px-5 font-bold">Server Tool Sites</th>
+                <th scope="col" class="py-4 px-5 font-bold">AI Chatbots</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-[14px]">
+              <tr>
+                <th scope="row" class="py-4 px-5 font-semibold text-ink">File Privacy</th>
+                <td class="py-4 px-5 font-medium text-ink">100% local in browser</td>
+                <td class="py-4 px-5 text-muted">Uploaded to remote servers</td>
+                <td class="py-4 px-5 text-muted">Uploaded to cloud models</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-semibold text-ink">Calculation Accuracy</th>
+                <td class="py-4 px-5 font-medium text-ink">Deterministic &amp; exact</td>
+                <td class="py-4 px-5 text-muted">Deterministic</td>
+                <td class="py-4 px-5 text-muted">Prone to formula errors</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-semibold text-ink">Visual &amp; Bulk Tasks</th>
+                <td class="py-4 px-5 font-medium text-ink">Instant sliders &amp; drag-drop</td>
+                <td class="py-4 px-5 text-muted">Queue &amp; upload delays</td>
+                <td class="py-4 px-5 text-muted">Prompt-only, file limits</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-semibold text-ink">Account Required</th>
+                <td class="py-4 px-5 font-medium text-ink">No login required</td>
+                <td class="py-4 px-5 text-muted">Often gated after 2 files</td>
+                <td class="py-4 px-5 text-muted">Account &amp; usage caps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. AEO / GEO FAQ SECTION (Matches FAQPage JSON-LD 1-to-1) -->
+  <section id="faq" class="bg-canvas">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink mb-5">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[15px] leading-relaxed text-muted">
+            Direct answers about how 300Tools.app protects your files, ensures calculation reliability, and releases new online utilities.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-hairline border-t border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-6" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span
+                  class="text-xl font-normal text-ink shrink-0 transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 text-[15px] leading-relaxed text-muted pr-8">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
       </div>
     </div>
   </section>

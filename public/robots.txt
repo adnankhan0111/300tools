@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 
+# Explicitly allow major AI search retrieval crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
 Sitemap: https://300tools.app/sitemap-index.xml
