@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const CONTACT_EMAIL = 'hello@300tools.app';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact 300Tools.app',
+  url: 'https://300tools.app/contact',
+  description:
+    'Contact 300Tools.app for tool requests, bug reports, partnership inquiries, or privacy questions.',
+  mainEntity: {
+    '@type': 'Organization',
+    name: '300Tools.app',
+    url: 'https://300tools.app',
+    email: CONTACT_EMAIL,
+  },
+};
+---
+
+<Layout
+  title="Contact — 300Tools.app"
+  description="Get in touch with 300Tools.app to request a new browser tool, report a bug, or ask a privacy question."
+  schema={contactSchema}
+>
+  <!-- Page Header -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-14">
+    <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-4">
+      [02] &middot; Contact
+    </p>
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.045em] leading-[0.96] text-ink max-w-3xl">
+      Get in touch.
+    </h1>
+    <p class="mt-6 text-lg text-muted leading-relaxed max-w-2xl">
+      Spotted a bug, want to suggest a new tool for one of our 10 hubs, or have a legal/privacy inquiry? Reach out directly and we typically respond within 24&ndash;48 hours.
+    </p>
+  </section>
+
+  <!-- Split Contact Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0">
+        <!-- Left Info Column -->
+        <div class="lg:col-span-5 lg:pr-12 space-y-10">
+          <div>
+            <span class="block text-xs font-medium text-ink mb-2">[Direct Email]</span>
+            <p class="text-2xl font-bold tracking-[-0.03em] text-ink break-all">
+              <a href={`mailto:${CONTACT_EMAIL}`} class="hover:opacity-60 transition-opacity">
+                {CONTACT_EMAIL}
+              </a>
+            </p>
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email={CONTACT_EMAIL}
+              class="mt-4 inline-flex items-center gap-2 border border-ink text-ink text-[12px] font-medium px-4 py-2 rounded-none hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+            >
+              Copy Email Address
+            </button>
+          </div>
+
+          <div class="border-t border-dashed border-hairline pt-8 space-y-6">
+            <div>
+              <h2 class="text-sm font-bold text-ink mb-1">Tool Requests</h2>
+              <p class="text-[14px] text-muted leading-relaxed">
+                Tell us the workflow you want automated and the exact inputs/outputs you need.
+              </p>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-ink mb-1">Bug Reports</h2>
+              <p class="text-[14px] text-muted leading-relaxed">
+                Include the tool URL, your browser name, and what happened so we can reproduce and patch it quickly.
+              </p>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold text-ink mb-1">Privacy &amp; Legal</h2>
+              <p class="text-[14px] text-muted leading-relaxed">
+                For GDPR, CCPA, or copyright notices, include &ldquo;Privacy&rdquo; or &ldquo;Legal&rdquo; in your subject line.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Form Column (Zero-Backend Client-Side Mailto Composer) -->
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <form id="contact-form" class="bg-canvas border border-hairline p-6 sm:p-10 space-y-6">
+            <div>
+              <label for="topic" class="block text-xs font-semibold uppercase tracking-[0.08em] text-ink mb-2">
+                Topic
+              </label>
+              <select
+                id="topic"
+                name="topic"
+                class="w-full bg-canvas border border-ink px-4 py-3 text-[14px] text-ink rounded-none focus:outline-none"
+              >
+                <option value="Tool Request">Request a New Tool</option>
+                <option value="Bug Report">Report a Bug</option>
+                <option value="General Inquiry">General Question</option>
+                <option value="Privacy / Legal">Privacy or Legal Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="name" class="block text-xs font-semibold uppercase tracking-[0.08em] text-ink mb-2">
+                Your Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                placeholder="Jane Doe"
+                class="w-full bg-canvas border border-ink px-4 py-3 text-[14px] text-ink rounded-none focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold uppercase tracking-[0.08em] text-ink mb-2">
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Describe the tool you want built or the issue you found..."
+                class="w-full bg-canvas border border-ink px-4 py-3 text-[14px] text-ink rounded-none focus:outline-none resize-y"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 bg-ink text-canvas text-[13px] font-medium px-6 py-3.5 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+              >
+                <span>Open in Email App</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="text-[12px] text-muted">
+                Zero tracking &mdash; your message is never stored on our servers.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email');
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = 'Copied to Clipboard';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy Email Address';
+          }, 2000);
+        } catch {
+          copyBtn.textContent = email;
+        }
+      });
+    }
+
+    const form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('topic').value;
+        const name = document.getElementById('name').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const email = copyBtn?.getAttribute('data-email') || 'hello@300tools.app';
+
+        const subject = encodeURIComponent(`[300Tools.app] ${topic} — ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nTopic: ${topic}\n\n${message}`);
+        window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      });
+    }
+  </script>
+</Layout>

@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About 300Tools.app',
+  url: 'https://300tools.app/about',
+  description:
+    'Learn how 300Tools.app builds fast, privacy-first, 100% client-side browser utilities across 10 specialized categories.',
+  mainEntity: {
+    '@type': 'Organization',
+    name: '300Tools.app',
+    url: 'https://300tools.app',
+    email: 'hello@300tools.app',
+    description:
+      'A free, privacy-first collection of browser-based online tools powered by static HTML and WebAssembly with zero file uploads.',
+  },
+};
+---
+
+<Layout
+  title="About — 300Tools.app"
+  description="Why we built 300Tools.app: 300 fast, private, 100% client-side browser utilities with zero uploads, zero logins, and zero visual clutter."
+  schema={aboutSchema}
+>
+  <!-- Page Header -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-16">
+    <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-4">
+      [01] &middot; About 300Tools.app
+    </p>
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.045em] leading-[0.96] text-ink max-w-4xl">
+      Built for speed.<br />Engineered for privacy.
+    </h1>
+    <p class="mt-8 text-lg sm:text-xl text-muted leading-relaxed max-w-2xl">
+      300Tools.app is an independent web utility library designed around one simple rule: everyday digital tasks should run instantly inside your browser without uploading your files to a stranger&rsquo;s server.
+    </p>
+  </section>
+
+  <!-- Core Architecture Grid -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0">
+        <div class="lg:col-span-4 pr-0 lg:pr-10 flex flex-col justify-between">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-ink">
+              Our Standards
+            </h2>
+            <p class="mt-4 text-[14px] leading-relaxed text-muted">
+              Most online tool websites are slow, overloaded with pop-ups, and send your private documents to remote servers. We take the opposite approach.
+            </p>
+          </div>
+          <div
+            class="mt-12 lg:mt-24 text-[8rem] sm:text-[10rem] font-bold leading-[0.8] tracking-[-0.06em] text-ghost select-none"
+            aria-hidden="true"
+          >
+            03
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 lg:border-l lg:border-dashed lg:border-hairline lg:px-8 space-y-12">
+          <article>
+            <span class="block text-xs font-medium text-ink mb-3">[1]</span>
+            <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-2">
+              100% Client-Side Processing
+            </h3>
+            <p class="text-[14px] leading-relaxed text-muted">
+              Whether you compress an image, merge a PDF, decode a JWT, or calculate margins, computation happens locally inside your browser using modern Web APIs and WebAssembly. Your files never leave your device.
+            </p>
+          </article>
+
+          <article>
+            <span class="block text-xs font-medium text-ink mb-3">[2]</span>
+            <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-2">
+              Zero Accounts or Paywalls
+            </h3>
+            <p class="text-[14px] leading-relaxed text-muted">
+              No sign-up walls, no trial timers, and no watermarks on your exports. Open any tool, finish your work in seconds, and close the tab.
+            </p>
+          </article>
+        </div>
+
+        <div class="lg:col-span-4 lg:border-l lg:border-dashed lg:border-hairline lg:pl-8 space-y-12">
+          <article>
+            <span class="block text-xs font-medium text-ink mb-3">[3]</span>
+            <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-2">
+              Deterministic &amp; Lightweight
+            </h3>
+            <p class="text-[14px] leading-relaxed text-muted">
+              Every page is delivered as static HTML over Cloudflare&rsquo;s global edge network. Unlike generative chatbots that can hallucinate math or formatting, our utilities produce exact, repeatable results every time.
+            </p>
+          </article>
+
+          <article>
+            <span class="block text-xs font-medium text-ink mb-3">[4]</span>
+            <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-2">
+              Growing Daily to 300 Tools
+            </h3>
+            <p class="text-[14px] leading-relaxed text-muted">
+              We ship new single-purpose utilities continuously across 10 focused categories—covering images, PDFs, code, CSS/UI, SEO, finance, data, security, audio/video, and math.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Bar -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20">
+    <div class="border-t border-hairline pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+          Have a tool request or bug report?
+        </h2>
+        <p class="text-[14px] text-muted mt-1">
+          Tell us what utility would save you time and we will add it to the roadmap.
+        </p>
+      </div>
+      <a
+        href="/contact"
+        class="inline-flex items-center gap-2 bg-ink text-canvas text-[13px] font-medium px-6 py-3.5 rounded-none hover:bg-neutral-800 transition-colors"
+      >
+        <span>Contact Us</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+</Layout>

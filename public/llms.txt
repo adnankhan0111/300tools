@@ -4,6 +4,8 @@
 
 ## Core Pages
 - [Homepage](https://300tools.app/): Overview of 300Tools.app architecture, 10 upcoming tool hubs, comparison against server-upload tools and AI chatbots, and FAQs.
+- [About](https://300tools.app/about): Mission, 100% client-side architecture, and zero-upload standards.
+- [Contact](https://300tools.app/contact): Tool requests, bug reports, and privacy or legal inquiries.
 
 ## Planned Tool Hubs (Releasing Daily)
 - Image & Media Studio: Client-side WebP/AVIF conversion, compression, EXIF metadata removal, and cropping.

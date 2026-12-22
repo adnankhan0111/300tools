@@ -56,6 +56,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     {schema && (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     )}
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBQTNBLP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   </head>
 
   <body class="min-h-screen flex flex-col bg-canvas text-ink selection:bg-ink selection:text-canvas">
@@ -72,9 +78,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           <a href="/#categories" class="hover:opacity-50 transition-opacity">Categories</a>
           <a href="/#comparison" class="hover:opacity-50 transition-opacity">Compare</a>
           <a href="/#faq" class="hover:opacity-50 transition-opacity">FAQ</a>
-          <!-- Uncomment on Day 2 when pages are live -->
-          <!-- <a href="/about" class="hover:opacity-50 transition-opacity">About</a> -->
-          <!-- <a href="/contact" class="hover:opacity-50 transition-opacity">Contact</a> -->
+          <a href="/about" class="hover:opacity-50 transition-opacity">About</a>
+          <a href="/contact" class="hover:opacity-50 transition-opacity">Contact</a>
         </nav>
 
         <div class="flex items-center">
@@ -105,8 +110,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           <a href="/#categories" class="hover:text-ink transition-colors">10 Categories</a>
           <a href="/#faq" class="hover:text-ink transition-colors">FAQ</a>
           <!-- Uncomment on Day 2 -->
-          <!-- <a href="/about" class="hover:text-ink transition-colors">About</a> -->
-          <!-- <a href="/contact" class="hover:text-ink transition-colors">Contact</a> -->
+          <a href="/about" class="hover:opacity-50 transition-opacity">About</a>
+          <a href="/contact" class="hover:opacity-50 transition-opacity">Contact</a>
           <!-- <a href="/privacy-policy" class="hover:text-ink transition-colors">Privacy</a> -->
           <!-- <a href="/terms" class="hover:text-ink transition-colors">Terms</a> -->
         </div>
