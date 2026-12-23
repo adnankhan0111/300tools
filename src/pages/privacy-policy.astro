@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const LAST_UPDATED = 'December 21, 2026';
+
+const privacySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Privacy Policy — 300Tools.app',
+  url: 'https://300tools.app/privacy-policy',
+  dateModified: '2026-12-21',
+  description:
+    'Privacy Policy for 300Tools.app explaining 100% client-side local processing, analytics, cookies, advertising, and user rights.',
+};
+---
+
+<Layout
+  title="Privacy Policy — 300Tools.app"
+  description="Read how 300Tools.app protects your privacy with 100% client-side browser processing, zero file uploads, and transparent cookie policies."
+  schema={privacySchema}
+>
+  <article class="max-w-[960px] mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-24">
+    <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-4">
+      [03] &middot; Legal &middot; Last Updated: {LAST_UPDATED}
+    </p>
+    <h1 class="text-4xl sm:text-6xl font-bold tracking-[-0.045em] leading-[0.98] text-ink">
+      Privacy Policy
+    </h1>
+    <p class="mt-6 text-lg text-muted leading-relaxed">
+      300Tools.app (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is built as a privacy-first web utility platform. This Privacy Policy explains what happens with your files, browser data, analytics, and cookies when you use <strong class="text-ink font-semibold">https://300tools.app</strong>.
+    </p>
+
+    <div class="mt-14 space-y-12 border-t border-hairline pt-12 text-[15px] leading-relaxed text-muted">
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          1. Local Client-Side File Processing (Zero Uploads)
+        </h2>
+        <p>
+          All tools on 300Tools.app execute directly inside your web browser using JavaScript, HTML5 Canvas, Web APIs, and WebAssembly. Images, PDFs, text snippets, code, spreadsheets, and other inputs you load into our tools are processed locally on your own device and are <strong class="text-ink font-semibold">never uploaded to, stored on, or transmitted to our servers</strong>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          2. Information We Do Not Collect
+        </h2>
+        <p>
+          We do not require user accounts, logins, or registration. We do not collect or store the contents of any files or inputs you process in our tools.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          3. Infrastructure, Edge Logs &amp; Privacy-First Analytics
+        </h2>
+        <p class="mb-3">
+          300Tools.app is hosted and delivered through <strong class="text-ink font-semibold">Cloudflare</strong>. Like any website on the internet, Cloudflare processes standard technical request data (such as IP address, browser type, requested URL, and timestamp) strictly to deliver pages quickly, mitigate DDoS attacks, and maintain security.
+        </p>
+        <p>
+          We may also use privacy-friendly, cookie-free analytics (such as Cloudflare Web Analytics) to measure aggregate page views and Core Web Vitals performance without tracking individual visitors across websites.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          4. Cookies &amp; Third-Party Advertising (Google AdSense)
+        </h2>
+        <p class="mb-3">
+          To keep 300Tools.app free for everyone, we may display third-party advertisements (including <strong class="text-ink font-semibold">Google AdSense</strong>). Third-party vendors, including Google, use cookies or local storage to serve ads based on your prior visits to this website or other websites.
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>
+            Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to 300Tools.app and/or other sites on the Internet.
+          </li>
+          <li>
+            You may opt out of personalized advertising at any time by visiting{' '}
+            <a
+              href="https://www.google.com/settings/ads"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink underline underline-offset-4 hover:opacity-60"
+            >
+              Google Ads Settings
+            </a>{' '}
+            or{' '}
+            <a
+              href="https://www.aboutads.info/choices/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink underline underline-offset-4 hover:opacity-60"
+            >
+              aboutads.info
+            </a>.
+          </li>
+          <li>
+            You can also disable or clear cookies directly in your browser settings at any time. All core tools on 300Tools.app continue to work even if cookies are disabled.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          5. Local Browser Storage
+        </h2>
+        <p>
+          Some tools may optionally use your browser&rsquo;s <code class="text-ink">localStorage</code> solely to remember your local preferences (such as unit settings or recent tool options) on your own device. You can clear this data at any time through your browser settings.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          6. Direct Contact &amp; Email Communications
+        </h2>
+        <p>
+          If you email us directly via our <a href="/contact" class="text-ink underline underline-offset-4 hover:opacity-60">Contact page</a>, we use your email address and message solely to reply to your inquiry. We never sell, rent, or share your email address with third-party marketers.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          7. GDPR, CCPA &amp; Children&rsquo;s Privacy
+        </h2>
+        <p class="mb-3">
+          Depending on your region (including the EEA, UK, and California), you have the right to request access to, correction of, or deletion of any personal correspondence you have sent us, as well as the right to opt out of personalized advertising cookies.
+        </p>
+        <p>
+          300Tools.app does not knowingly collect personal information from children under the age of 13.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          8. Changes &amp; Contact
+        </h2>
+        <p>
+          We may update this Privacy Policy as we add new tools or features. The &ldquo;Last Updated&rdquo; date at the top of this page reflects the latest revision. Questions? Reach us at{' '}
+          <a href="mailto:hello@300tools.app" class="text-ink underline underline-offset-4 hover:opacity-60">
+            hello@300tools.app
+          </a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</Layout>

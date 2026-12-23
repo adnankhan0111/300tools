@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const LAST_UPDATED = 'December 21, 2026';
+
+const termsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Terms of Service — 300Tools.app',
+  url: 'https://300tools.app/terms',
+  dateModified: '2026-12-21',
+  description:
+    'Terms of Service governing the use of free browser-based utilities on 300Tools.app.',
+};
+---
+
+<Layout
+  title="Terms of Service — 300Tools.app"
+  description="Read the Terms of Service for using the free client-side online tools provided on 300Tools.app."
+  schema={termsSchema}
+>
+  <article class="max-w-[960px] mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-24">
+    <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-4">
+      [04] &middot; Legal &middot; Last Updated: {LAST_UPDATED}
+    </p>
+    <h1 class="text-4xl sm:text-6xl font-bold tracking-[-0.045em] leading-[0.98] text-ink">
+      Terms of Service
+    </h1>
+    <p class="mt-6 text-lg text-muted leading-relaxed">
+      By accessing or using <strong class="text-ink font-semibold">300Tools.app</strong>, you agree to these Terms of Service. If you do not agree with any part of these terms, please discontinue use of the website.
+    </p>
+
+    <div class="mt-14 space-y-12 border-t border-hairline pt-12 text-[15px] leading-relaxed text-muted">
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          1. Use of Browser Tools
+        </h2>
+        <p>
+          300Tools.app provides free, client-side web utilities for personal, educational, and commercial use. You retain full ownership and responsibility for any files, code, text, or data you process using our tools.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          2. Acceptable Use
+        </h2>
+        <p class="mb-3">When using 300Tools.app, you agree not to:</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>Attempt to disrupt, overload, or bypass our hosting or security infrastructure.</li>
+          <li>Scrape, mirror, or redistribute the website&rsquo;s codebase or design as a competing clone.</li>
+          <li>Use any utility in violation of applicable local, national, or international laws.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          3. Disclaimer of Warranties (&ldquo;As-Is&rdquo;)
+        </h2>
+        <p class="mb-3">
+          All tools, calculators, converters, and guides on 300Tools.app are provided on an <strong class="text-ink font-semibold">&ldquo;as-is&rdquo; and &ldquo;as-available&rdquo;</strong> basis without warranties of any kind, either express or implied.
+        </p>
+        <p>
+          While we engineer our utilities for high accuracy, we do not guarantee that every output will be error-free or suitable for mission-critical, medical, legal, tax, or financial decisions. Always verify important calculations and keep backups of original files before converting or modifying them.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          4. Limitation of Liability
+        </h2>
+        <p>
+          To the fullest extent permitted by law, 300Tools.app and its operators shall not be liable for any direct, indirect, incidental, special, or consequential damages (including data loss, lost profits, or business interruption) arising out of your use or inability to use the website or its tools.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          5. Intellectual Property
+        </h2>
+        <p>
+          The 300Tools.app name, brand identity, layout design, original written guides, and site source code are the property of 300Tools.app unless otherwise stated. Outputs you generate using our tools belong solely to you.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          6. Third-Party Links &amp; Services
+        </h2>
+        <p>
+          300Tools.app may include links to external websites or display third-party advertisements. We do not control and are not responsible for the content, privacy practices, or availability of third-party sites.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold tracking-[-0.03em] text-ink mb-3">
+          7. Updates to These Terms
+        </h2>
+        <p>
+          We may revise these Terms of Service from time to time. Continued use of 300Tools.app after changes are posted constitutes acceptance of the updated terms. For questions, contact us at{' '}
+          <a href="mailto:hello@300tools.app" class="text-ink underline underline-offset-4 hover:opacity-60">
+            hello@300tools.app
+          </a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</Layout>
