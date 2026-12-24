@@ -8,6 +8,9 @@
 - [Contact](https://300tools.app/contact): Tool requests, bug reports, and privacy or legal inquiries.
 - [Privacy Policy](https://300tools.app/privacy-policy): Client-side data handling, Cloudflare infrastructure, analytics, and ad cookie disclosures.
 - [Terms of Service](https://300tools.app/terms): Usage terms and disclaimers for 300Tools.app utilities.
+## Live Tool Hubs
+- [Image & Media Studio](https://300tools.app/image-tools): Client-side image optimization and conversion hub.
+- [Image Compressor & Converter](https://300tools.app/image-tools/image-compressor): Batch compress JPG, PNG, and WebP images locally in the browser, convert to WebP/JPEG/PNG, resize max width, and strip EXIF metadata.
 
 ## Planned Tool Hubs (Releasing Daily)
 - Image & Media Studio: Client-side WebP/AVIF conversion, compression, EXIF metadata removal, and cropping.

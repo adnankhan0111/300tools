@@ -1,0 +1,1038 @@
+---
+import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
+import { liveImageTools, upcomingImageTools } from '../../data/imageTools';
+
+const CURRENT_SLUG = 'image-compressor';
+const relatedLiveTools = liveImageTools.filter((t) => t.slug !== CURRENT_SLUG);
+
+const faqs = [
+  {
+    question: 'Does this image compressor upload my photos to a server?',
+    answer:
+      'No. All image compression, target-KB sizing, resizing, and format conversion happens 100% locally inside your web browser using the HTML5 Canvas API. Your files never leave your device.',
+  },
+  {
+    question: 'How do I compress an image to an exact size like 100KB or 50KB?',
+    answer:
+      'Enter your target size (for example, 100) in the Target Size (KB) field or click one of the quick presets (20KB, 50KB, 100KB, 200KB, 500KB). The compressor automatically runs a multi-pass search to hit your target KB while keeping the highest possible visual quality.',
+  },
+  {
+    question: 'Can I compress multiple images and download them all as a ZIP?',
+    answer:
+      'Yes. Drop or select multiple JPG, PNG, WebP, or AVIF images at once—or paste a screenshot with Ctrl+V. Once compressed, click Download All (.ZIP) to save every optimized image in a single archive generated locally in your browser.',
+  },
+  {
+    question: 'Which output format gives the smallest file size?',
+    answer:
+      'WebP typically reduces file size by 25% to 75% compared to PNG and JPEG while preserving sharpness and transparency. Choose Keep Original or JPEG if you are uploading to an older website, government portal, or exam form that requires JPG.',
+  },
+  {
+    question: 'Can I compare the original and compressed image before downloading?',
+    answer:
+      'Yes. Click the Compare button on any processed image to open the interactive Before/After split slider and inspect sharpness side-by-side at full clarity.',
+  },
+  {
+    question: 'What quality setting is best for website speed and Core Web Vitals?',
+    answer:
+      'For websites and blogs, WebP at 75% to 80% quality with a maximum width of 1600px delivers sharp visuals while cutting hero image weight by up to 70%, directly improving Largest Contentful Paint (LCP).',
+  },
+  {
+    question: 'Does this tool remove EXIF metadata like GPS location?',
+    answer:
+      'Yes. Re-encoding an image through the browser Canvas automatically strips hidden EXIF metadata—including GPS coordinates, camera model, and timestamps—for stronger privacy and smaller file size.',
+  },
+];
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      '@id': 'https://300tools.app/image-tools/image-compressor#app',
+      name: 'Free Image Compressor Online (Target KB & Batch ZIP)',
+      url: 'https://300tools.app/image-tools/image-compressor',
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Any (Web Browser)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+      isAccessibleForFree: true,
+      featureList: [
+        '100% client-side browser compression with zero file uploads',
+        'Compress images to exact target file size (20KB, 50KB, 100KB, 200KB, 500KB)',
+        'Batch compress and download all images as a ZIP archive',
+        'Interactive Before and After visual comparison slider',
+        'Convert between WebP, JPEG, and PNG or keep original format',
+        'Automatic EXIF metadata and GPS location removal',
+      ],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description:
+        'Free browser-based image compressor with exact target KB presets, batch ZIP download, Before/After visual comparison, and zero server uploads.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://300tools.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Image & Media Studio', item: 'https://300tools.app/image-tools' },
+        { '@type': 'ListItem', position: 3, name: 'Image Compressor', item: 'https://300tools.app/image-tools/image-compressor' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+};
+---
+
+<ImageToolsLayout
+  title="Free Image Compressor Online (Target KB) | 300Tools"
+  description="Compress JPG, PNG, and WebP images locally in your browser with zero uploads. Hit exact target sizes (20KB, 50KB, 100KB), compare before/after, and download ZIP."
+  schema={toolSchema}
+  currentSlug={CURRENT_SLUG}
+>
+  <!-- Compact Above-the-Fold Header -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-8 md:pt-10 pb-6">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/image-tools" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">Image Compressor</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          Tool [01] &middot; 100% Local &middot; No Login &middot; Batch ZIP
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink">
+          Image Compressor &amp; Target-KB Optimizer
+        </h1>
+      </div>
+      <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed max-w-md">
+        Compress JPG, PNG, and WebP locally in your browser—by quality or exact KB target. Zero server uploads, zero watermarks, instant Before/After preview.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Workspace -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-20">
+    <!-- Dropzone First (Immediate Above-the-Fold Access like Top Competitors) -->
+    <div
+      id="dropzone"
+      role="button"
+      tabindex="0"
+      aria-label="Drop images here, click to browse, or press Ctrl+V to paste"
+      class="border border-dashed border-ink bg-surface p-8 sm:p-12 text-center cursor-pointer hover:bg-neutral-100 transition-colors mb-6"
+    >
+      <input
+        id="file-input"
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        multiple
+        class="hidden"
+      />
+      <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mb-2">
+        Drop images here, click to browse, or paste (Ctrl+V)
+      </p>
+      <p class="text-[13px] sm:text-[14px] text-muted">
+        JPG, PNG, WebP, AVIF &middot; Unlimited batch size &middot; Processed 100% on your device
+      </p>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="border border-ink p-5 sm:p-6 bg-canvas mb-6 space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <!-- Output Format -->
+        <div>
+          <label for="format-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Output Format
+          </label>
+          <select
+            id="format-select"
+            class="w-full bg-canvas border border-ink px-3 py-2.5 text-[14px] text-ink rounded-none focus:outline-none"
+          >
+            <option value="auto" selected>Keep Original Format</option>
+            <option value="image/webp">WebP (Smallest Size)</option>
+            <option value="image/jpeg">JPEG (Universal / Portals)</option>
+            <option value="image/png">PNG (Lossless)</option>
+          </select>
+        </div>
+
+        <!-- Quality Slider -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="quality-range" class="text-xs font-bold uppercase tracking-wider text-ink">
+              Quality
+            </label>
+            <span id="quality-value" class="text-xs font-bold text-ink">80%</span>
+          </div>
+          <input
+            id="quality-range"
+            type="range"
+            min="10"
+            max="100"
+            step="5"
+            value="80"
+            class="w-full accent-black cursor-pointer mt-2"
+          />
+          <p id="mode-note" class="hidden text-[11px] text-muted mt-1"></p>
+        </div>
+
+        <!-- Target Size (KB) -->
+        <div>
+          <label for="target-kb-input" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Target Size (KB, optional)
+          </label>
+          <input
+            id="target-kb-input"
+            type="number"
+            min="5"
+            max="10000"
+            placeholder="e.g. 100"
+            class="w-full bg-canvas border border-ink px-3 py-2 text-[14px] text-ink rounded-none focus:outline-none"
+          />
+        </div>
+
+        <!-- Max Width -->
+        <div>
+          <label for="max-width-input" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Max Width (px, optional)
+          </label>
+          <input
+            id="max-width-input"
+            type="number"
+            min="100"
+            max="10000"
+            placeholder="Keep original"
+            class="w-full bg-canvas border border-ink px-3 py-2 text-[14px] text-ink rounded-none focus:outline-none"
+          />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-end gap-2.5">
+          <button
+            id="recompress-btn"
+            type="button"
+            disabled
+            class="flex-1 bg-ink text-canvas text-[13px] font-medium px-4 py-2.5 rounded-none hover:bg-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            Apply
+          </button>
+          <button
+            id="clear-btn"
+            type="button"
+            class="border border-ink text-ink text-[13px] font-medium px-4 py-2.5 rounded-none hover:bg-surface transition-colors cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Target-KB Presets (Captures Exact-KB Search Intent) -->
+      <div class="pt-4 border-t border-dashed border-hairline flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold uppercase tracking-wider text-muted mr-2">Quick Target KB:</span>
+        {[20, 50, 100, 200, 500].map((kb) => (
+          <button
+            type="button"
+            data-preset-kb={kb}
+            class="preset-kb-btn border border-hairline px-3 py-1.5 font-medium text-ink hover:border-ink hover:bg-surface transition-colors cursor-pointer rounded-none"
+          >
+            Under {kb} KB
+          </button>
+        ))}
+        <button
+          type="button"
+          id="clear-preset-btn"
+          class="text-muted underline underline-offset-4 hover:text-ink ml-1 cursor-pointer"
+        >
+          Reset Target
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary & Batch ZIP Bar -->
+    <div id="summary-bar" class="hidden mt-6 border border-ink bg-surface px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-[13px]">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <span><strong id="summary-count" class="text-ink">0</strong> images</span>
+        <span>Original: <strong id="summary-before" class="text-ink">0 KB</strong></span>
+        <span>Compressed: <strong id="summary-after" class="text-ink">0 KB</strong></span>
+        <span>Total Saved: <strong id="summary-saved" class="text-ink">0%</strong></span>
+      </div>
+      <button
+        id="download-zip-btn"
+        type="button"
+        class="inline-flex items-center gap-2 bg-ink text-canvas text-[13px] font-medium px-5 py-2.5 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+      >
+        <span>Download All (.ZIP)</span>
+        <span aria-hidden="true">&darr;</span>
+      </button>
+    </div>
+
+    <!-- Results List -->
+    <div id="results-list" class="mt-5 space-y-3"></div>
+  </section>
+
+  <!-- Before / After Comparison Modal -->
+  <div
+    id="compare-modal"
+    class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="compare-title"
+  >
+    <div class="bg-canvas border border-ink w-full max-w-4xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline">
+        <div>
+          <h2 id="compare-title" class="text-base font-bold text-ink">Before / After Comparison</h2>
+          <p id="compare-stats" class="text-xs text-muted mt-0.5"></p>
+        </div>
+        <button
+          id="close-compare-btn"
+          type="button"
+          class="border border-ink px-3 py-1.5 text-xs font-medium text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+        >
+          Close (Esc)
+        </button>
+      </div>
+
+      <div class="p-6 overflow-auto flex-1 flex flex-col items-center bg-surface">
+        <div id="compare-stage" class="relative w-full max-w-2xl aspect-video bg-canvas border border-hairline overflow-hidden select-none">
+          <img id="compare-after-img" alt="Compressed preview" class="absolute inset-0 w-full h-full object-contain" />
+          <div id="compare-before-wrap" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+            <img id="compare-before-img" alt="Original preview" class="w-full h-full object-contain" />
+          </div>
+          <div id="compare-divider" class="absolute top-0 bottom-0 w-0.5 bg-ink pointer-events-none" style="left: 50%;"></div>
+          <span class="absolute top-3 left-3 bg-ink text-canvas text-[11px] font-medium px-2 py-1">Original</span>
+          <span class="absolute top-3 right-3 bg-ink text-canvas text-[11px] font-medium px-2 py-1">Compressed</span>
+        </div>
+
+        <div class="w-full max-w-2xl mt-5">
+          <label for="compare-slider" class="sr-only">Slide to compare original and compressed image</label>
+          <input id="compare-slider" type="range" min="0" max="100" value="50" class="w-full accent-black cursor-pointer" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO / AEO Editorial Guide Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-24 space-y-20">
+      <!-- 1. How It Works + Target KB Use Cases -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-6">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            How to compress images without losing quality
+          </h2>
+          <p class="text-[15px] text-muted leading-relaxed mb-6">
+            Oversized photos slow down websites, trigger portal upload errors, and hurt mobile Core Web Vitals. This tool re-encodes images locally on your hardware so you get smaller files instantly—without uploading private files to remote servers.
+          </p>
+          <ol class="space-y-4 text-[15px] text-muted leading-relaxed list-decimal pl-5">
+            <li>
+              <strong class="text-ink">Drop, browse, or paste images:</strong> Add a single photo, an entire folder of product shots, or paste a screenshot with <code class="text-ink">Ctrl+V</code>.
+            </li>
+            <li>
+              <strong class="text-ink">Pick Quality or Exact Target KB:</strong> Leave Quality at 80% for everyday web optimization, or click <strong class="text-ink">Under 100 KB / 50 KB / 20 KB</strong> for strict online forms.
+            </li>
+            <li>
+              <strong class="text-ink">Compare &amp; Download:</strong> Inspect sharpness with the <strong class="text-ink">Before/After slider</strong>, then save individual files or click <strong class="text-ink">Download All (.ZIP)</strong>.
+            </li>
+          </ol>
+        </div>
+
+        <div class="lg:col-span-6 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            Best settings by use case &amp; target KB
+          </h2>
+          <div class="space-y-5 text-[14px] text-muted leading-relaxed">
+            <div class="border-b border-hairline pb-4">
+              <h3 class="font-bold text-ink mb-1">Exam, Visa &amp; Government Portals (20 KB &ndash; 100 KB)</h3>
+              <p>Format: <strong class="text-ink">JPEG</strong> &middot; Target Size: <strong class="text-ink">20 KB, 50 KB, or 100 KB</strong>. Ideal for passport photos, signatures, and ID documents—processed locally so sensitive documents never leave your device.</p>
+            </div>
+            <div class="border-b border-hairline pb-4">
+              <h3 class="font-bold text-ink mb-1">Websites, Blogs &amp; Core Web Vitals (LCP)</h3>
+              <p>Format: <strong class="text-ink">WebP</strong> &middot; Quality: <strong class="text-ink">75%&ndash;80%</strong> &middot; Max Width: <strong class="text-ink">1600px</strong>. Reduces hero image weight by up to 75% for faster Google PageSpeed scores.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-ink mb-1">E-Commerce &amp; Product Catalogs</h3>
+              <p>Format: <strong class="text-ink">WebP or JPEG</strong> &middot; Quality: <strong class="text-ink">85%</strong> &middot; Max Width: <strong class="text-ink">1200px</strong>. Preserves crisp product detail while keeping mobile store pages fast.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Why Client-Side Beats Server-Upload Compressors (AEO Comparison Table) -->
+      <div>
+        <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          300Tools Client-Side Compressor vs. Server-Upload Sites
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+            <thead>
+              <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                <th scope="col" class="py-4 px-5 font-bold">Feature</th>
+                <th scope="col" class="py-4 px-5 font-bold bg-ink text-canvas">300Tools.app</th>
+                <th scope="col" class="py-4 px-5 font-bold">Typical Server-Upload Compressors</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-[14px]">
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Privacy &amp; File Uploads</th>
+                <td class="py-4 px-5 text-ink font-medium">100% local in browser (0 bytes uploaded)</td>
+                <td class="py-4 px-5 text-muted">Uploaded to remote cloud servers</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Account / Sign-In Wall</th>
+                <td class="py-4 px-5 text-ink font-medium">Never required</td>
+                <td class="py-4 px-5 text-muted">Often required to download or batch process</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Exact Target KB Mode</th>
+                <td class="py-4 px-5 text-ink font-medium">Built-in (20KB, 50KB, 100KB, 200KB, custom)</td>
+                <td class="py-4 px-5 text-muted">Frequently locked behind Pro plans</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Batch Speed &amp; ZIP</th>
+                <td class="py-4 px-5 text-ink font-medium">Instant local CPU speed + free .ZIP download</td>
+                <td class="py-4 px-5 text-muted">Upload/download wait queues &amp; file caps</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">EXIF &amp; GPS Removal</th>
+                <td class="py-4 px-5 text-ink font-medium">Automatic on every export</td>
+                <td class="py-4 px-5 text-muted">Varies by tool</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Format Comparison Table -->
+      <div>
+        <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          WebP vs. JPEG vs. PNG: Which format should you choose?
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+            <thead>
+              <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                <th scope="col" class="py-4 px-5 font-bold">Format</th>
+                <th scope="col" class="py-4 px-5 font-bold">Compression</th>
+                <th scope="col" class="py-4 px-5 font-bold">Transparency</th>
+                <th scope="col" class="py-4 px-5 font-bold">Typical File Savings</th>
+                <th scope="col" class="py-4 px-5 font-bold">Best For</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-[14px]">
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">WebP</th>
+                <td class="py-4 px-5 text-muted">Lossy / Lossless</td>
+                <td class="py-4 px-5 text-ink font-medium">Yes</td>
+                <td class="py-4 px-5 text-ink font-medium">25%&ndash;75% smaller</td>
+                <td class="py-4 px-5 text-muted">Websites, blogs, SEO, modern apps</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">JPEG</th>
+                <td class="py-4 px-5 text-muted">Lossy</td>
+                <td class="py-4 px-5 text-muted">No (white fill)</td>
+                <td class="py-4 px-5 text-muted">40%&ndash;65% smaller</td>
+                <td class="py-4 px-5 text-muted">Photos, email, exam &amp; government portals</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">PNG</th>
+                <td class="py-4 px-5 text-muted">Lossless</td>
+                <td class="py-4 px-5 text-ink font-medium">Yes</td>
+                <td class="py-4 px-5 text-muted">Best with max-width resize</td>
+                <td class="py-4 px-5 text-muted">UI screenshots, logos, transparent graphics</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. FAQ Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-4">
+        <div class="lg:col-span-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.02] text-ink mb-4">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Direct answers about target-KB compression, batch ZIP downloads, privacy, and format selection.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-hairline border-t border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Image Tools Section -->
+  <section class="bg-canvas border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-6 mb-10">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">
+            More in Image &amp; Media Studio
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+            Related Image Tools
+          </h2>
+        </div>
+        <a
+          href="/image-tools"
+          class="text-[13px] font-medium text-ink underline underline-offset-4 hover:opacity-60 transition-opacity"
+        >
+          View All Image Tools &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-dashed border-hairline">
+        {relatedLiveTools.map((tool) => (
+          <a
+            href={tool.href}
+            class="group p-7 border-r border-b border-dashed border-hairline bg-canvas hover:bg-ink hover:text-canvas transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-medium">{tool.index}</span>
+                <span class="text-xs font-medium uppercase tracking-wider">Open &rarr;</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-[-0.03em] mb-2">{tool.name}</h3>
+              <p class="text-[13px] text-muted group-hover:text-neutral-300 leading-relaxed">
+                {tool.description}
+              </p>
+            </div>
+          </a>
+        ))}
+
+        {relatedLiveTools.length < 3 &&
+          upcomingImageTools.slice(0, 3 - relatedLiveTools.length).map((item) => (
+            <article class="p-7 border-r border-b border-dashed border-hairline bg-surface flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-medium text-ink">{item.index}</span>
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-muted">
+                    Coming Next
+                  </span>
+                </div>
+                <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-2">{item.name}</h3>
+                <p class="text-[13px] text-muted leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </article>
+          ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const formatSelect = document.getElementById('format-select');
+    const qualityRange = document.getElementById('quality-range');
+    const qualityValue = document.getElementById('quality-value');
+    const modeNote = document.getElementById('mode-note');
+    const targetKbInput = document.getElementById('target-kb-input');
+    const maxWidthInput = document.getElementById('max-width-input');
+    const recompressBtn = document.getElementById('recompress-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsList = document.getElementById('results-list');
+    const summaryBar = document.getElementById('summary-bar');
+    const summaryCount = document.getElementById('summary-count');
+    const summaryBefore = document.getElementById('summary-before');
+    const summaryAfter = document.getElementById('summary-after');
+    const summarySaved = document.getElementById('summary-saved');
+    const downloadZipBtn = document.getElementById('download-zip-btn');
+    const presetBtns = document.querySelectorAll('.preset-kb-btn');
+    const clearPresetBtn = document.getElementById('clear-preset-btn');
+
+    // Compare Modal elements
+    const compareModal = document.getElementById('compare-modal');
+    const closeCompareBtn = document.getElementById('close-compare-btn');
+    const compareBeforeImg = document.getElementById('compare-before-img');
+    const compareAfterImg = document.getElementById('compare-after-img');
+    const compareBeforeWrap = document.getElementById('compare-before-wrap');
+    const compareDivider = document.getElementById('compare-divider');
+    const compareSlider = document.getElementById('compare-slider');
+    const compareStats = document.getElementById('compare-stats');
+
+    let sourceFiles = [];
+    let processedItems = [];
+    let objectUrls = [];
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function resolveMime(selected, fileType) {
+      if (selected !== 'auto') return selected;
+      if (fileType === 'image/png' || fileType === 'image/webp' || fileType === 'image/jpeg') {
+        return fileType;
+      }
+      return 'image/jpeg';
+    }
+
+    function getExtension(mime) {
+      if (mime === 'image/webp') return 'webp';
+      if (mime === 'image/jpeg') return 'jpg';
+      return 'png';
+    }
+
+    function revokeUrls() {
+      objectUrls.forEach((url) => URL.revokeObjectURL(url));
+      objectUrls = [];
+    }
+
+    function updateControlState() {
+      const hasTarget = Number(targetKbInput.value) > 0;
+      const isPng = formatSelect.value === 'image/png';
+      qualityRange.disabled = hasTarget || isPng;
+      if (hasTarget) {
+        modeNote.textContent = 'Auto-tuning quality to hit Target KB.';
+        modeNote.classList.remove('hidden');
+      } else if (isPng) {
+        modeNote.textContent = 'PNG is lossless (quality applies to WebP/JPEG).';
+        modeNote.classList.remove('hidden');
+      } else {
+        modeNote.classList.add('hidden');
+      }
+    }
+
+    qualityRange.addEventListener('input', () => {
+      qualityValue.textContent = qualityRange.value + '%';
+    });
+
+    formatSelect.addEventListener('change', updateControlState);
+    targetKbInput.addEventListener('input', updateControlState);
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        targetKbInput.value = btn.getAttribute('data-preset-kb');
+        presetBtns.forEach((b) => b.classList.remove('bg-ink', 'text-canvas', 'border-ink'));
+        btn.classList.add('bg-ink', 'text-canvas', 'border-ink');
+        updateControlState();
+        if (sourceFiles.length) processAll();
+      });
+    });
+
+    clearPresetBtn.addEventListener('click', () => {
+      targetKbInput.value = '';
+      presetBtns.forEach((b) => b.classList.remove('bg-ink', 'text-canvas', 'border-ink'));
+      updateControlState();
+      if (sourceFiles.length) processAll();
+    });
+
+    // Dropzone & Paste Events
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('bg-neutral-200');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('bg-neutral-200');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('bg-neutral-200');
+      if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.length) {
+        handleFiles(fileInput.files);
+        fileInput.value = '';
+      }
+    });
+
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const pastedFiles = [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) pastedFiles.push(f);
+        }
+      }
+      if (pastedFiles.length) handleFiles(pastedFiles);
+    });
+
+    recompressBtn.addEventListener('click', () => {
+      if (sourceFiles.length) processAll();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      revokeUrls();
+      sourceFiles = [];
+      processedItems = [];
+      resultsList.innerHTML = '';
+      summaryBar.classList.add('hidden');
+      recompressBtn.disabled = true;
+    });
+
+    function handleFiles(fileList) {
+      const incoming = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+      if (!incoming.length) return;
+      sourceFiles = [...sourceFiles, ...incoming];
+      recompressBtn.disabled = false;
+      processAll();
+    }
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => resolve({ img, origUrl: url });
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error('Invalid image'));
+        };
+        img.src = url;
+      });
+    }
+
+    function renderToBlob(img, width, height, mime, quality) {
+      return new Promise((resolve, reject) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error('Encode failed'))),
+          mime,
+          mime === 'image/png' ? undefined : quality
+        );
+      });
+    }
+
+    async function compressSingle(file, selectedFormat, quality, maxWidth, targetKB) {
+      const { img, origUrl } = await loadImage(file);
+      objectUrls.push(origUrl);
+
+      let width = img.naturalWidth;
+      let height = img.naturalHeight;
+      if (maxWidth && width > maxWidth) {
+        height = Math.round((height * maxWidth) / width);
+        width = maxWidth;
+      }
+
+      let mime = resolveMime(selectedFormat, file.type);
+
+      // Standard quality mode
+      if (!targetKB) {
+        const blob = await renderToBlob(img, width, height, mime, quality);
+        return { blob, width, height, mime, origUrl };
+      }
+
+      // Target File Size (KB) binary search mode
+      const targetBytes = targetKB * 1024;
+      // If user left PNG while asking for strict KB, switch to JPEG/WebP only if PNG cannot shrink by scale alone
+      let bestBlob = null;
+      let curW = width;
+      let curH = height;
+
+      for (let scaleStep = 0; scaleStep < 6; scaleStep++) {
+        if (mime === 'image/png') {
+          const b = await renderToBlob(img, curW, curH, mime, undefined);
+          bestBlob = b;
+          if (b.size <= targetBytes) {
+            return { blob: b, width: curW, height: curH, mime, origUrl };
+          }
+        } else {
+          let low = 0.08;
+          let high = 0.96;
+          let fitBlob = null;
+
+          for (let i = 0; i < 7; i++) {
+            const mid = (low + high) / 2;
+            const b = await renderToBlob(img, curW, curH, mime, mid);
+            if (b.size <= targetBytes) {
+              fitBlob = b;
+              low = mid;
+            } else {
+              high = mid;
+            }
+          }
+
+          if (fitBlob) {
+            return { blob: fitBlob, width: curW, height: curH, mime, origUrl };
+          }
+          bestBlob = await renderToBlob(img, curW, curH, mime, 0.08);
+        }
+
+        // Still above target: reduce dimensions by 18% and retry
+        curW = Math.max(80, Math.round(curW * 0.82));
+        curH = Math.max(80, Math.round(curH * 0.82));
+      }
+
+      return { blob: bestBlob, width: curW, height: curH, mime, origUrl };
+    }
+
+    async function processAll() {
+      revokeUrls();
+      processedItems = [];
+      resultsList.innerHTML = '';
+
+      const selectedFormat = formatSelect.value;
+      const quality = Number(qualityRange.value) / 100;
+      const maxWidth = Number(maxWidthInput.value) || null;
+      const targetKB = Number(targetKbInput.value) || null;
+
+      let totalBefore = 0;
+      let totalAfter = 0;
+
+      for (let idx = 0; idx < sourceFiles.length; idx++) {
+        const file = sourceFiles[idx];
+        try {
+          const { blob, width, height, mime, origUrl } = await compressSingle(
+            file,
+            selectedFormat,
+            quality,
+            maxWidth,
+            targetKB
+          );
+
+          totalBefore += file.size;
+          totalAfter += blob.size;
+
+          const outUrl = URL.createObjectURL(blob);
+          objectUrls.push(outUrl);
+
+          const ext = getExtension(mime);
+          const baseName = file.name.replace(/\.[^/.]+$/, '');
+          const outName = `${baseName}-300tools.${ext}`;
+          const diffPct = Math.round(((file.size - blob.size) / file.size) * 100);
+          const savingsLabel =
+            diffPct >= 0 ? `-${diffPct}% smaller` : `+${Math.abs(diffPct)}% larger`;
+
+          const itemRecord = {
+            outName,
+            blob,
+            outUrl,
+            origUrl,
+            origSize: file.size,
+            newSize: blob.size,
+            width,
+            height,
+            savingsLabel,
+          };
+          processedItems.push(itemRecord);
+          const itemIndex = processedItems.length - 1;
+
+          const row = document.createElement('div');
+          row.className =
+            'border border-hairline bg-canvas p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+          row.innerHTML = `
+            <div class="flex items-center gap-4 min-w-0">
+              <img src="${outUrl}" alt="${baseName} compressed preview" class="w-16 h-16 object-cover border border-hairline shrink-0 bg-surface" />
+              <div class="min-w-0">
+                <p class="text-[14px] font-bold text-ink truncate">${outName}</p>
+                <p class="text-[12px] text-muted mt-1">
+                  ${width} &times; ${height}px &middot; ${formatBytes(file.size)} &rarr; <strong class="text-ink">${formatBytes(blob.size)}</strong> (${savingsLabel})
+                </p>
+                ${
+                  diffPct < 0 && mime === 'image/png'
+                    ? '<p class="text-[11px] text-ink mt-1">Tip: Switch format to <strong>WebP</strong> or <strong>JPEG</strong> for dramatic PNG savings.</p>'
+                    : ''
+                }
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                data-compare-idx="${itemIndex}"
+                class="compare-btn border border-ink text-ink text-[13px] font-medium px-4 py-2.5 rounded-none hover:bg-surface transition-colors cursor-pointer"
+              >
+                Compare
+              </button>
+              <a
+                href="${outUrl}"
+                download="${outName}"
+                class="inline-flex items-center justify-center gap-2 bg-ink text-canvas text-[13px] font-medium px-5 py-2.5 rounded-none hover:bg-neutral-800 transition-colors"
+              >
+                Download &darr;
+              </a>
+            </div>
+          `;
+          resultsList.appendChild(row);
+        } catch {
+          const errRow = document.createElement('div');
+          errRow.className = 'border border-hairline bg-surface p-4 text-[13px] text-ink';
+          errRow.textContent = `Could not process "${file.name}". Please try a valid JPG, PNG, WebP, or AVIF image.`;
+          resultsList.appendChild(errRow);
+        }
+      }
+
+      // Bind Compare buttons
+      document.querySelectorAll('.compare-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = processedItems[Number(btn.getAttribute('data-compare-idx'))];
+          if (!item) return;
+          openCompareModal(item);
+        });
+      });
+
+      if (totalBefore > 0) {
+        const savedPct = Math.round(((totalBefore - totalAfter) / totalBefore) * 100);
+        summaryCount.textContent = String(processedItems.length);
+        summaryBefore.textContent = formatBytes(totalBefore);
+        summaryAfter.textContent = formatBytes(totalAfter);
+        summarySaved.textContent = savedPct >= 0 ? `${savedPct}%` : `0%`;
+        summaryBar.classList.remove('hidden');
+      }
+    }
+
+    // Compare Modal Logic
+    function openCompareModal(item) {
+      compareBeforeImg.src = item.origUrl;
+      compareAfterImg.src = item.outUrl;
+      compareStats.textContent = `${item.outName} · Original: ${formatBytes(item.origSize)} → Compressed: ${formatBytes(item.newSize)} (${item.savingsLabel})`;
+      compareSlider.value = '50';
+      compareBeforeWrap.style.clipPath = 'inset(0 50% 0 0)';
+      compareDivider.style.left = '50%';
+      compareModal.classList.remove('hidden');
+    }
+
+    function closeCompareModal() {
+      compareModal.classList.add('hidden');
+    }
+
+    compareSlider.addEventListener('input', () => {
+      const val = Number(compareSlider.value);
+      compareBeforeWrap.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      compareDivider.style.left = `${val}%`;
+    });
+
+    closeCompareBtn.addEventListener('click', closeCompareModal);
+    compareModal.addEventListener('click', (e) => {
+      if (e.target === compareModal) closeCompareModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !compareModal.classList.contains('hidden')) closeCompareModal();
+    });
+
+    // Zero-Dependency Client-Side ZIP Builder (PKZIP STORE format)
+    const crcTable = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      crcTable[n] = c >>> 0;
+    }
+
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    async function createZipBlob(items) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const item of items) {
+        const nameBytes = encoder.encode(item.outName);
+        const dataBytes = new Uint8Array(await item.blob.arrayBuffer());
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + size;
+      }
+
+      const centralSize = centralParts.reduce((sum, p) => sum + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, items.length, true);
+      ev.setUint16(10, items.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+    }
+
+    downloadZipBtn.addEventListener('click', async () => {
+      if (!processedItems.length) return;
+      downloadZipBtn.disabled = true;
+      const originalText = downloadZipBtn.textContent;
+      downloadZipBtn.textContent = 'Building ZIP...';
+      try {
+        const zipBlob = await createZipBlob(processedItems);
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = zipUrl;
+        a.download = '300tools-compressed-images.zip';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 5000);
+      } finally {
+        downloadZipBtn.disabled = false;
+        downloadZipBtn.textContent = originalText;
+      }
+    });
+  </script>
+</ImageToolsLayout>

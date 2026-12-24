@@ -5,6 +5,7 @@ const categories = [
   {
     index: '[01]',
     name: 'Image & Media Studio',
+    href: '/image-tools',
     tags: 'WebP / AVIF · Compression · EXIF Scrubber · Cropping',
     description:
       'Convert, compress, resize, and strip metadata from images directly inside your browser without losing visual clarity.',
@@ -311,26 +312,53 @@ const homepageSchema = {
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 border-t border-l border-dashed border-hairline">
-        {categories.map((cat) => (
-          <article class="p-7 border-r border-b border-dashed border-hairline flex flex-col justify-between bg-canvas hover:bg-surface transition-colors">
-            <div>
-              <span class="block text-xs font-medium text-ink mb-4">{cat.index}</span>
-              <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-3">
-                {cat.name}
-              </h3>
-              <p class="text-[12px] font-medium text-ink mb-4 leading-snug">
-                {cat.tags}
-              </p>
-              <p class="text-[13px] leading-relaxed text-muted">
-                {cat.description}
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-hairline/60 flex items-center justify-between text-[12px] font-medium text-muted">
-              <span>Up to 30 Tools</span>
-              <span class="text-ink">100% Local</span>
-            </div>
-          </article>
-        ))}
+        {categories.map((cat) =>
+          cat.href ? (
+            <a
+              href={cat.href}
+              class="group p-7 border-r border-b border-dashed border-hairline flex flex-col justify-between bg-ink text-canvas hover:bg-neutral-800 transition-colors"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-medium">{cat.index}</span>
+                  <span class="text-[11px] font-medium uppercase tracking-wider">Live &rarr;</span>
+                </div>
+                <h3 class="text-xl font-bold tracking-[-0.03em] mb-3">
+                  {cat.name}
+                </h3>
+                <p class="text-[12px] font-medium mb-4 leading-snug opacity-80">
+                  {cat.tags}
+                </p>
+                <p class="text-[13px] leading-relaxed text-neutral-300">
+                  {cat.description}
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-neutral-700 flex items-center justify-between text-[12px] font-medium">
+                <span>Open Hub</span>
+                <span>&rarr;</span>
+              </div>
+            </a>
+          ) : (
+            <article class="p-7 border-r border-b border-dashed border-hairline flex flex-col justify-between bg-canvas hover:bg-surface transition-colors">
+              <div>
+                <span class="block text-xs font-medium text-ink mb-4">{cat.index}</span>
+                <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-3">
+                  {cat.name}
+                </h3>
+                <p class="text-[12px] font-medium text-ink mb-4 leading-snug">
+                  {cat.tags}
+                </p>
+                <p class="text-[13px] leading-relaxed text-muted">
+                  {cat.description}
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-hairline/60 flex items-center justify-between text-[12px] font-medium text-muted">
+                <span>Up to 30 Tools</span>
+                <span class="text-ink">100% Local</span>
+              </div>
+            </article>
+          )
+        )}
       </div>
     </div>
   </section>
