@@ -1,0 +1,1619 @@
+---
+import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
+import { liveImageTools, upcomingImageTools } from '../../data/imageTools';
+
+const CURRENT_SLUG = 'image-resizer';
+const relatedLiveTools = liveImageTools.filter((t) => t.slug !== CURRENT_SLUG);
+
+const socialPresets = [
+  { label: 'Instagram Square', w: 1080, h: 1080, unit: 'px' },
+  { label: 'Instagram Portrait', w: 1080, h: 1350, unit: 'px' },
+  { label: 'YouTube Thumbnail', w: 1280, h: 720, unit: 'px' },
+  { label: 'OG / Social Card', w: 1200, h: 630, unit: 'px' },
+  { label: 'Story / Reel', w: 1080, h: 1920, unit: 'px' },
+  { label: 'US Passport (2×2 in)', w: 600, h: 600, unit: 'px' },
+  { label: 'Passport (3.5×4.5 cm)', w: 3.5, h: 4.5, unit: 'cm', dpi: 300 },
+];
+
+const faqs = [
+  {
+    question: 'What is the best free image resizer and cropper that does not upload files or require login?',
+    answer:
+      '300Tools.app Image Resizer & Cropper runs 100% locally inside your browser using the HTML5 Canvas API with zero server uploads, zero account sign-ups, and zero watermarks. It supports exact pixels, cm/mm/inches with custom DPI, circle and rounded-corner cropping, and free batch ZIP downloads.',
+  },
+  {
+    question: 'How do I resize an image in cm, mm, or inches at 300 DPI?',
+    answer:
+      'Switch the Unit dropdown from Pixels (px) to Centimeters (cm), Millimeters (mm), or Inches (in), select 300 DPI (standard print quality), and enter your target width and height—for example, 3.5 × 4.5 cm for passport photos. The tool automatically calculates the exact pixel dimensions locally.',
+  },
+  {
+    question: 'How do I crop an image into a circle or rounded corners with a transparent background?',
+    answer:
+      'Change the Output Shape selector to Circle (Avatar) or Rounded Corners. For Circle and Rounded exports, keeping Format on Auto or PNG automatically preserves transparent corners—ideal for profile pictures, UI avatars, and badges.',
+  },
+  {
+    question: 'How do I resize an image to exact dimensions without stretching or distorting it?',
+    answer:
+      'Enter both Width and Height (or click a preset) and keep Fit Mode set to Center Crop (Cover). This trims excess edges proportionally to fill the exact frame. If you want zero cropping, switch to Fit & Pad (Contain) and choose a transparent, white, black, or custom background color.',
+  },
+  {
+    question: 'Can I batch resize multiple images and download them as a single ZIP?',
+    answer:
+      'Yes. Drop or select multiple JPG, PNG, WebP, or AVIF images—or paste a screenshot with Ctrl+V. Every image processes locally at your device CPU speed, and you can export the entire batch in one click using Download All (.ZIP).',
+  },
+  {
+    question: 'How do I also reduce the file size to a specific KB or MB limit like 100KB or 2MB?',
+    answer:
+      'Lowering pixel dimensions and adjusting the Quality slider here reduces file size immediately. If you need to hit a strict file-size ceiling like 20KB, 50KB, 100KB, or 200KB for an exam or visa portal, open our companion Client-Side Image Compressor right after resizing.',
+  },
+];
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      '@id': 'https://300tools.app/image-tools/image-resizer#app',
+      name: '300Tools Free Image Resizer & Cropper Online',
+      url: 'https://300tools.app/image-tools/image-resizer',
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Any (Web Browser)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+      isAccessibleForFree: true,
+      featureList: [
+        '100% client-side browser image resizing and cropping with zero file uploads',
+        'Resize by Pixels (px), Centimeters (cm), Millimeters (mm), Inches (in), or Percentage (%)',
+        'Custom DPI selector (72, 96, 150, 300 DPI) for print and passport photos',
+        'Output shapes: Rectangle, Circle (transparent PNG avatar), and Rounded Corners',
+        'Interactive visual cropper with Free, 1:1, 16:9, 4:5, 4:3, 9:16, and 3.5:4.5 aspect locks',
+        'Cover (Center Crop), Contain (Fit & Pad with custom color), and Stretch fit modes',
+        'One-click Rotate 90 degrees and Flip Horizontal',
+        'Batch resize and download all images as a local ZIP archive',
+      ],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description:
+        'Free privacy-first browser tool to resize images by px, cm, mm, inches (DPI), or percentage and crop to rectangle, circle, or rounded corners with zero server uploads.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'HowTo',
+      '@id': 'https://300tools.app/image-tools/image-resizer#howto',
+      name: 'How to Resize and Crop an Image Online Without Uploading Files',
+      description:
+        'Step-by-step guide to resizing images by exact pixels, cm/inches (DPI), or social presets and cropping to rectangle, circle, or rounded corners locally in your browser.',
+      totalTime: 'PT30S',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Add or paste your images',
+          text: 'Drag and drop JPG, PNG, WebP, or AVIF files into the workspace, browse from your device, or press Ctrl+V to paste a screenshot.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Choose dimensions, unit (px/cm/mm/in), or preset',
+          text: 'Enter target width and height in pixels or physical units with DPI, switch to percentage scaling, or click a one-click preset for Instagram, YouTube, Open Graph, or Passport photos.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Select shape, fit mode, or visual crop',
+          text: 'Choose Rectangle, Circle, or Rounded Corners output, pick Cover or Contain fit mode, and optionally click Crop on any image to frame the exact region visually.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Download locally or export ZIP',
+          text: 'Click Download on any image or click Download All (.ZIP) to save your entire batch directly from your browser with zero watermarks.',
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://300tools.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Image & Media Studio', item: 'https://300tools.app/image-tools' },
+        { '@type': 'ListItem', position: 3, name: 'Image Resizer & Cropper', item: 'https://300tools.app/image-tools/image-resizer' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://300tools.app/image-tools/image-resizer#faq',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+};
+---
+
+<ImageToolsLayout
+  title="Free Image Resizer & Cropper (px, cm, Circle) | 300Tools"
+  description="Resize images by px, cm, mm, inches (DPI) or percentage, and crop to rectangle, circle, or rounded corners 100% locally in your browser. Zero uploads."
+  schema={toolSchema}
+  currentSlug={CURRENT_SLUG}
+>
+  <!-- Compact Above-the-Fold Header + GEO Answer-First Lead -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-8 md:pt-10 pb-6">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/image-tools" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">Image Resizer &amp; Cropper</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          Tool [02] &middot; 100% Local &middot; px / cm / mm / in (DPI) &middot; Circle &amp; Visual Crop
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink">
+          Image Resizer &amp; Cropper
+        </h1>
+      </div>
+      <!-- Answer-First Entity Lead (Prime Zone for Gemini, ChatGPT, Claude, DeepSeek, Meta AI) -->
+      <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed max-w-lg">
+        <strong class="text-ink font-semibold">300Tools Image Resizer &amp; Cropper</strong> resizes JPG, PNG, WebP, and AVIF images by exact pixels, cm/mm/inches (with DPI), or percentage—and crops to rectangle, circle, or rounded corners 100% locally in your browser with zero uploads and no login.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Workspace -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-20">
+    <!-- Dropzone First (Immediate Above-the-Fold Access) -->
+    <div
+      id="dropzone"
+      role="button"
+      tabindex="0"
+      aria-label="Drop images here, click to browse, or press Ctrl+V to paste"
+      class="border border-dashed border-ink bg-surface p-8 sm:p-12 text-center cursor-pointer hover:bg-neutral-100 transition-colors mb-6"
+    >
+      <input
+        id="file-input"
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        multiple
+        class="hidden"
+      />
+      <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mb-2">
+        Drop images here, click to browse, or paste (Ctrl+V)
+      </p>
+      <p class="text-[13px] sm:text-[14px] text-muted">
+        JPG, PNG, WebP, AVIF &middot; Exact px/cm/in, Circle Crop &amp; Batch ZIP &middot; 100% private on your device
+      </p>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="border border-ink p-5 sm:p-6 bg-canvas mb-6 space-y-5">
+      <!-- Top Mode + Transform Row -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-hairline">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="inline-flex border border-ink" role="group" aria-label="Resize mode">
+            <button
+              id="mode-dimensions-btn"
+              type="button"
+              class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-canvas cursor-pointer"
+            >
+              By Dimensions
+            </button>
+            <button
+              id="mode-percent-btn"
+              type="button"
+              class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-canvas text-ink hover:bg-surface cursor-pointer"
+            >
+              By Percentage (%)
+            </button>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-ink cursor-pointer select-none">
+            <input id="lock-ratio-checkbox" type="checkbox" checked class="accent-black w-4 h-4" />
+            <span>Lock Aspect Ratio</span>
+          </label>
+        </div>
+
+        <!-- Quick Rotate / Flip -->
+        <div class="flex items-center gap-2">
+          <button
+            id="rotate-btn"
+            type="button"
+            class="border border-hairline px-3 py-1.5 text-xs font-medium text-ink hover:border-ink hover:bg-surface transition-colors cursor-pointer"
+          >
+            Rotate 90&deg; (<span id="rotate-label">0&deg;</span>)
+          </button>
+          <button
+            id="flip-h-btn"
+            type="button"
+            class="border border-hairline px-3 py-1.5 text-xs font-medium text-ink hover:border-ink hover:bg-surface transition-colors cursor-pointer"
+          >
+            Flip H
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Dimensions & Shape Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <!-- Width -->
+        <div id="dim-width-wrap">
+          <label for="width-input" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Width (<span class="unit-label">px</span>)
+          </label>
+          <input
+            id="width-input"
+            type="number"
+            step="any"
+            min="0.1"
+            max="12000"
+            placeholder="e.g. 1200"
+            class="w-full bg-canvas border border-ink px-3 py-2 text-[14px] text-ink rounded-none focus:outline-none"
+          />
+        </div>
+
+        <!-- Height -->
+        <div id="dim-height-wrap">
+          <label for="height-input" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Height (<span class="unit-label">px</span>)
+          </label>
+          <input
+            id="height-input"
+            type="number"
+            step="any"
+            min="0.1"
+            max="12000"
+            placeholder="Auto"
+            class="w-full bg-canvas border border-ink px-3 py-2 text-[14px] text-ink rounded-none focus:outline-none"
+          />
+        </div>
+
+        <!-- Unit Selector -->
+        <div id="dim-unit-wrap">
+          <label for="unit-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Unit
+          </label>
+          <select
+            id="unit-select"
+            class="w-full bg-canvas border border-ink px-3 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+          >
+            <option value="px" selected>Pixels (px)</option>
+            <option value="cm">Centimeters (cm)</option>
+            <option value="mm">Millimeters (mm)</option>
+            <option value="in">Inches (in)</option>
+          </select>
+        </div>
+
+        <!-- DPI Selector (active for cm/mm/in) -->
+        <div id="dim-dpi-wrap" class="hidden">
+          <label for="dpi-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Resolution (DPI)
+          </label>
+          <select
+            id="dpi-select"
+            class="w-full bg-canvas border border-ink px-3 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+          >
+            <option value="72">72 DPI (Screen)</option>
+            <option value="96">96 DPI (Web)</option>
+            <option value="150">150 DPI (Draft Print)</option>
+            <option value="300" selected>300 DPI (Print / Passport)</option>
+          </select>
+        </div>
+
+        <!-- Percentage Scale (hidden in dimensions mode) -->
+        <div id="percent-wrap" class="hidden sm:col-span-3">
+          <div class="flex items-center justify-between mb-2">
+            <label for="percent-range" class="text-xs font-bold uppercase tracking-wider text-ink">
+              Scale Percentage
+            </label>
+            <span id="percent-value" class="text-xs font-bold text-ink">50%</span>
+          </div>
+          <input
+            id="percent-range"
+            type="range"
+            min="10"
+            max="200"
+            step="5"
+            value="50"
+            class="w-full accent-black cursor-pointer mt-2"
+          />
+        </div>
+
+        <!-- Output Shape (Captures Circle & Rounded Crop Intent) -->
+        <div>
+          <label for="shape-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Output Shape
+          </label>
+          <select
+            id="shape-select"
+            class="w-full bg-canvas border border-ink px-3 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+          >
+            <option value="rect" selected>Rectangle (Standard)</option>
+            <option value="circle">Circle (Avatar PNG)</option>
+            <option value="rounded">Rounded Corners</option>
+          </select>
+        </div>
+
+        <!-- Rounded Corner Radius (shown only when shape === rounded) -->
+        <div id="radius-wrap" class="hidden">
+          <div class="flex items-center justify-between mb-2">
+            <label for="radius-range" class="text-xs font-bold uppercase tracking-wider text-ink">
+              Corner Radius
+            </label>
+            <span id="radius-value" class="text-xs font-bold text-ink">15%</span>
+          </div>
+          <input
+            id="radius-range"
+            type="range"
+            min="2"
+            max="45"
+            step="1"
+            value="15"
+            class="w-full accent-black cursor-pointer mt-2"
+          />
+        </div>
+
+        <!-- Fit Mode -->
+        <div>
+          <label for="fit-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Fit Mode
+          </label>
+          <select
+            id="fit-select"
+            class="w-full bg-canvas border border-ink px-3 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+          >
+            <option value="cover" selected>Center Crop (Cover)</option>
+            <option value="contain">Fit &amp; Pad (Contain)</option>
+            <option value="stretch">Exact Stretch</option>
+          </select>
+        </div>
+
+        <!-- Pad Background Color (shown only when Fit Mode === contain) -->
+        <div id="pad-color-wrap" class="hidden">
+          <label for="pad-color-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Pad Background
+          </label>
+          <div class="flex gap-1.5">
+            <select
+              id="pad-color-select"
+              class="flex-1 bg-canvas border border-ink px-2.5 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+            >
+              <option value="transparent" selected>Transparent</option>
+              <option value="#ffffff">White</option>
+              <option value="#000000">Black</option>
+              <option value="custom">Custom</option>
+            </select>
+            <input
+              id="pad-color-custom"
+              type="color"
+              value="#f6f6f6"
+              aria-label="Custom background color"
+              class="hidden w-10 h-10 border border-ink p-0.5 bg-canvas cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Output Format -->
+        <div>
+          <label for="format-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Format
+          </label>
+          <select
+            id="format-select"
+            class="w-full bg-canvas border border-ink px-3 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+          >
+            <option value="auto" selected>Auto (Smart)</option>
+            <option value="image/webp">WebP (Smallest)</option>
+            <option value="image/jpeg">JPEG (Universal)</option>
+            <option value="image/png">PNG (Transparent)</option>
+          </select>
+        </div>
+
+        <!-- Quality -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="quality-range" class="text-xs font-bold uppercase tracking-wider text-ink">
+              Quality
+            </label>
+            <span id="quality-value" class="text-xs font-bold text-ink">90%</span>
+          </div>
+          <input
+            id="quality-range"
+            type="range"
+            min="20"
+            max="100"
+            step="5"
+            value="90"
+            class="w-full accent-black cursor-pointer mt-2"
+          />
+        </div>
+
+        <!-- Apply & Clear -->
+        <div class="flex items-end gap-2">
+          <button
+            id="apply-btn"
+            type="button"
+            disabled
+            class="flex-1 bg-ink text-canvas text-[13px] font-medium px-4 py-2.5 rounded-none hover:bg-neutral-800 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            Apply
+          </button>
+          <button
+            id="clear-btn"
+            type="button"
+            class="border border-ink text-ink text-[13px] font-medium px-3 py-2.5 rounded-none hover:bg-surface transition-colors cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Social & Passport Presets -->
+      <div class="pt-4 border-t border-dashed border-hairline flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold uppercase tracking-wider text-muted mr-1">Presets:</span>
+        {socialPresets.map((p) => (
+          <button
+            type="button"
+            data-preset-w={p.w}
+            data-preset-h={p.h}
+            data-preset-unit={p.unit}
+            data-preset-dpi={p.dpi || 300}
+            class="preset-dim-btn border border-hairline px-3 py-1.5 font-medium text-ink hover:border-ink hover:bg-surface transition-colors cursor-pointer rounded-none"
+          >
+            {p.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          id="reset-dims-btn"
+          class="text-muted underline underline-offset-4 hover:text-ink ml-1 cursor-pointer"
+        >
+          Reset All
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary & Batch ZIP Bar -->
+    <div id="summary-bar" class="hidden mt-6 border border-ink bg-surface px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-[13px]">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <span><strong id="summary-count" class="text-ink">0</strong> images ready</span>
+        <span>Total Output: <strong id="summary-size" class="text-ink">0 KB</strong></span>
+      </div>
+      <button
+        id="download-zip-btn"
+        type="button"
+        class="inline-flex items-center gap-2 bg-ink text-canvas text-[13px] font-medium px-5 py-2.5 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+      >
+        <span>Download All (.ZIP)</span>
+        <span aria-hidden="true">&darr;</span>
+      </button>
+    </div>
+
+    <!-- Results List -->
+    <div id="results-list" class="mt-5 space-y-3"></div>
+  </section>
+
+  <!-- Interactive Visual Crop Modal -->
+  <div
+    id="crop-modal"
+    class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="crop-modal-title"
+  >
+    <div class="bg-canvas border border-ink w-full max-w-4xl max-h-[92vh] flex flex-col">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-hairline">
+        <div>
+          <h2 id="crop-modal-title" class="text-base font-bold text-ink">Visual Cropper</h2>
+          <p id="crop-readout" class="text-xs text-muted mt-0.5">Drag inside the box to move, or drag the bottom-right corner handle to resize.</p>
+        </div>
+        <button
+          id="close-crop-btn"
+          type="button"
+          class="border border-ink px-3 py-1.5 text-xs font-medium text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+        >
+          Cancel (Esc)
+        </button>
+      </div>
+
+      <!-- Aspect Ratio Bar -->
+      <div class="px-6 py-3 bg-surface border-b border-hairline flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold uppercase tracking-wider text-muted mr-1">Aspect Ratio:</span>
+        {[
+          { label: 'Free', val: 'free' },
+          { label: '1:1 Square', val: '1' },
+          { label: '16:9 Wide', val: String(16 / 9) },
+          { label: '4:5 Portrait', val: String(4 / 5) },
+          { label: '4:3 Classic', val: String(4 / 3) },
+          { label: '9:16 Story', val: String(9 / 16) },
+          { label: '3.5:4.5 Passport', val: String(3.5 / 4.5) },
+        ].map((r, idx) => (
+          <button
+            type="button"
+            data-ratio={r.val}
+            class:list={[
+              'crop-ratio-btn border px-3 py-1.5 font-medium cursor-pointer transition-colors',
+              idx === 0 ? 'bg-ink text-canvas border-ink' : 'border-hairline bg-canvas text-ink hover:border-ink',
+            ]}
+          >
+            {r.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Crop Stage -->
+      <div class="p-6 overflow-auto flex-1 flex items-center justify-center bg-neutral-900 select-none">
+        <div id="crop-stage" class="relative inline-block overflow-hidden">
+          <img
+            id="crop-img"
+            alt="Image to crop"
+            draggable="false"
+            class="block max-w-full max-h-[55vh] pointer-events-none select-none"
+          />
+          <div
+            id="crop-box"
+            class="absolute border-2 border-white cursor-move touch-none"
+            style="box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.58);"
+          >
+            <div class="absolute inset-0 pointer-events-none grid grid-cols-3 grid-rows-3">
+              <div class="border-r border-b border-white/35"></div>
+              <div class="border-r border-b border-white/35"></div>
+              <div class="border-b border-white/35"></div>
+              <div class="border-r border-b border-white/35"></div>
+              <div class="border-r border-b border-white/35"></div>
+              <div class="border-b border-white/35"></div>
+              <div class="border-r border-white/35"></div>
+              <div class="border-r border-white/35"></div>
+              <div></div>
+            </div>
+            <div
+              id="crop-handle-br"
+              class="absolute -right-2 -bottom-2 w-5 h-5 bg-white border-2 border-black cursor-nwse-resize touch-none"
+              aria-label="Resize crop area"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-hairline flex items-center justify-between gap-4 bg-canvas">
+        <button
+          id="reset-crop-btn"
+          type="button"
+          class="text-xs font-medium text-muted underline underline-offset-4 hover:text-ink cursor-pointer"
+        >
+          Reset to Full Image
+        </button>
+        <button
+          id="apply-crop-btn"
+          type="button"
+          class="bg-ink text-canvas text-[13px] font-medium px-6 py-2.5 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+        >
+          Apply Crop
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO / AEO / GEO Editorial Knowledge Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-24 space-y-20">
+      <!-- 1. How It Works + Shape & Fit Mode Guide -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-6">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            How to resize and crop images without losing quality
+          </h2>
+          <p class="text-[15px] text-muted leading-relaxed mb-6">
+            Unlike cloud resizers that queue your files on remote servers or gate features behind sign-in walls, 300Tools resizes and crops images locally inside your browser using high-quality Canvas resampling.
+          </p>
+          <ol class="space-y-4 text-[15px] text-muted leading-relaxed list-decimal pl-5">
+            <li>
+              <strong class="text-ink">Add one or multiple photos:</strong> Drag and drop JPG, PNG, WebP, or AVIF files, browse your device, or press <code class="text-ink">Ctrl+V</code> to paste a screenshot.
+            </li>
+            <li>
+              <strong class="text-ink">Pick Pixels, cm/mm/Inches (DPI), or Percentage:</strong> Enter exact dimensions, select 300 DPI for print or passport forms, or click a one-click social media preset.
+            </li>
+            <li>
+              <strong class="text-ink">Choose Shape &amp; Visual Crop:</strong> Export standard rectangles, transparent <strong class="text-ink">Circle Avatars</strong>, or <strong class="text-ink">Rounded Corners</strong>—and click <strong class="text-ink">Crop</strong> on any row for custom framing.
+            </li>
+            <li>
+              <strong class="text-ink">Save locally:</strong> Download individual files or export your entire resized batch as a single <strong class="text-ink">.ZIP</strong> archive.
+            </li>
+          </ol>
+        </div>
+
+        <div class="lg:col-span-6 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            Fit Modes &amp; Shape Cropping Explained
+          </h2>
+          <div class="space-y-5 text-[14px] text-muted leading-relaxed">
+            <div class="border-b border-hairline pb-4">
+              <h3 class="font-bold text-ink mb-1">Center Crop (Cover) &mdash; Zero Distortion</h3>
+              <p>Fills your exact target width and height by trimming outer edges proportionally. Best for Instagram posts, YouTube thumbnails, blog hero banners, and passport photos.</p>
+            </div>
+            <div class="border-b border-hairline pb-4">
+              <h3 class="font-bold text-ink mb-1">Fit &amp; Pad (Contain) &mdash; Zero Cropping</h3>
+              <p>Keeps 100% of the image inside your target box and pads the remaining space with transparent, white, black, or custom hex background fill. Ideal for e-commerce products and logos.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-ink mb-1">Circle &amp; Rounded Corner Crop</h3>
+              <p>Masks your image into a clean circle or smooth rounded rectangle and automatically exports as transparent PNG (when Format is set to Auto or PNG) for avatars, team bios, and UI cards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. High-Citation AEO/GEO Comparison Table (Beats Canva, iLoveIMG, PicResize on Privacy & Friction) -->
+      <div>
+        <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          300Tools Client-Side Resizer vs. Cloud Image Resizers
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+            <thead>
+              <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                <th scope="col" class="py-4 px-5 font-bold">Capability</th>
+                <th scope="col" class="py-4 px-5 font-bold bg-ink text-canvas">300Tools.app</th>
+                <th scope="col" class="py-4 px-5 font-bold">Typical Cloud Resizers</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-[14px]">
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">File Privacy</th>
+                <td class="py-4 px-5 text-ink font-medium">100% local in browser (0 bytes uploaded)</td>
+                <td class="py-4 px-5 text-muted">Uploaded to third-party servers</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Account / Sign-In</th>
+                <td class="py-4 px-5 text-ink font-medium">Never required</td>
+                <td class="py-4 px-5 text-muted">Often required to resize or export</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Units &amp; Print DPI</th>
+                <td class="py-4 px-5 text-ink font-medium">px, cm, mm, inches + 72/96/150/300 DPI</td>
+                <td class="py-4 px-5 text-muted">Usually pixels only</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Circle &amp; Rounded Crop</th>
+                <td class="py-4 px-5 text-ink font-medium">Built-in with auto-transparent PNG</td>
+                <td class="py-4 px-5 text-muted">Requires separate single-purpose sites</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Batch Resize &amp; ZIP</th>
+                <td class="py-4 px-5 text-ink font-medium">Unlimited local batch + free .ZIP</td>
+                <td class="py-4 px-5 text-muted">Capped or locked behind Pro plans</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Standard Dimensions & Print DPI Conversion Cheat Sheet (High-Citation Table for AI Engines) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-7">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+            Standard Social Media, Web &amp; Passport Image Sizes (2026)
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3.5 px-4 font-bold">Use Case</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold">Dimensions</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold">Ratio</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Instagram Square</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1080 &times; 1080 px</td>
+                  <td class="py-3.5 px-4 text-muted">1:1</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Instagram Portrait</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1080 &times; 1350 px</td>
+                  <td class="py-3.5 px-4 text-muted">4:5</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">YouTube Thumbnail</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1280 &times; 720 px</td>
+                  <td class="py-3.5 px-4 text-muted">16:9</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Open Graph / LinkedIn / X</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1200 &times; 630 px</td>
+                  <td class="py-3.5 px-4 text-muted">1.91:1</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Story / Reels / TikTok</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1080 &times; 1920 px</td>
+                  <td class="py-3.5 px-4 text-muted">9:16</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">US Passport (2&times;2 in)</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">600 &times; 600 px (300 DPI)</td>
+                  <td class="py-3.5 px-4 text-muted">1:1</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">India / EU Passport</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">3.5 &times; 4.5 cm (413 &times; 531 px)</td>
+                  <td class="py-3.5 px-4 text-muted">7:9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+            Print Unit to Pixel Formulas
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3.5 px-4 font-bold">Unit</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold">Conversion Formula</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Inches (in)</th>
+                  <td class="py-3.5 px-4 text-muted"><code class="text-ink">Pixels = Inches &times; DPI</code></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Centimeters (cm)</th>
+                  <td class="py-3.5 px-4 text-muted"><code class="text-ink">Pixels = (cm &divide; 2.54) &times; DPI</code></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Millimeters (mm)</th>
+                  <td class="py-3.5 px-4 text-muted"><code class="text-ink">Pixels = (mm &divide; 25.4) &times; DPI</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-[13px] text-muted leading-relaxed">
+            Need a strict file-size ceiling (like 50 KB or 100 KB) after resizing? Pair this page with our{' '}
+            <a href="/image-tools/image-compressor" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Target-KB Image Compressor
+            </a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. FAQ Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-4">
+        <div class="lg:col-span-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.02] text-ink mb-4">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Direct answers about resizing in px/cm/inches, DPI conversion, circle cropping, and local privacy.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-hairline border-t border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Image Tools Section -->
+  <section class="bg-canvas border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-6 mb-10">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">
+            More in Image &amp; Media Studio
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+            Related Image Tools
+          </h2>
+        </div>
+        <a
+          href="/image-tools"
+          class="text-[13px] font-medium text-ink underline underline-offset-4 hover:opacity-60 transition-opacity"
+        >
+          View All Image Tools &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-dashed border-hairline">
+        {relatedLiveTools.map((tool) => (
+          <a
+            href={tool.href}
+            class="group p-7 border-r border-b border-dashed border-hairline bg-canvas hover:bg-ink hover:text-canvas transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-medium">{tool.index}</span>
+                <span class="text-xs font-medium uppercase tracking-wider">Open &rarr;</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-[-0.03em] mb-2">{tool.name}</h3>
+              <p class="text-[13px] text-muted group-hover:text-neutral-300 leading-relaxed">
+                {tool.description}
+              </p>
+            </div>
+          </a>
+        ))}
+
+        {relatedLiveTools.length < 3 &&
+          upcomingImageTools.slice(0, 3 - relatedLiveTools.length).map((item) => (
+            <article class="p-7 border-r border-b border-dashed border-hairline bg-surface flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-medium text-ink">{item.index}</span>
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-muted">
+                    Coming Next
+                  </span>
+                </div>
+                <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-2">{item.name}</h3>
+                <p class="text-[13px] text-muted leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </article>
+          ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const modeDimensionsBtn = document.getElementById('mode-dimensions-btn');
+    const modePercentBtn = document.getElementById('mode-percent-btn');
+    const dimWidthWrap = document.getElementById('dim-width-wrap');
+    const dimHeightWrap = document.getElementById('dim-height-wrap');
+    const dimUnitWrap = document.getElementById('dim-unit-wrap');
+    const dimDpiWrap = document.getElementById('dim-dpi-wrap');
+    const percentWrap = document.getElementById('percent-wrap');
+    const widthInput = document.getElementById('width-input');
+    const heightInput = document.getElementById('height-input');
+    const unitSelect = document.getElementById('unit-select');
+    const dpiSelect = document.getElementById('dpi-select');
+    const unitLabels = document.querySelectorAll('.unit-label');
+    const percentRange = document.getElementById('percent-range');
+    const percentValue = document.getElementById('percent-value');
+    const lockRatioCheckbox = document.getElementById('lock-ratio-checkbox');
+    const shapeSelect = document.getElementById('shape-select');
+    const radiusWrap = document.getElementById('radius-wrap');
+    const radiusRange = document.getElementById('radius-range');
+    const radiusValue = document.getElementById('radius-value');
+    const fitSelect = document.getElementById('fit-select');
+    const padColorWrap = document.getElementById('pad-color-wrap');
+    const padColorSelect = document.getElementById('pad-color-select');
+    const padColorCustom = document.getElementById('pad-color-custom');
+    const formatSelect = document.getElementById('format-select');
+    const qualityRange = document.getElementById('quality-range');
+    const qualityValue = document.getElementById('quality-value');
+    const rotateBtn = document.getElementById('rotate-btn');
+    const rotateLabel = document.getElementById('rotate-label');
+    const flipHBtn = document.getElementById('flip-h-btn');
+    const applyBtn = document.getElementById('apply-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const presetDimBtns = document.querySelectorAll('.preset-dim-btn');
+    const resetDimsBtn = document.getElementById('reset-dims-btn');
+    const summaryBar = document.getElementById('summary-bar');
+    const summaryCount = document.getElementById('summary-count');
+    const summarySize = document.getElementById('summary-size');
+    const downloadZipBtn = document.getElementById('download-zip-btn');
+    const resultsList = document.getElementById('results-list');
+
+    // Crop Modal Elements
+    const cropModal = document.getElementById('crop-modal');
+    const cropImg = document.getElementById('crop-img');
+    const cropBox = document.getElementById('crop-box');
+    const cropHandleBr = document.getElementById('crop-handle-br');
+    const cropReadout = document.getElementById('crop-readout');
+    const cropRatioBtns = document.querySelectorAll('.crop-ratio-btn');
+    const closeCropBtn = document.getElementById('close-crop-btn');
+    const resetCropBtn = document.getElementById('reset-crop-btn');
+    const applyCropBtn = document.getElementById('apply-crop-btn');
+
+    let resizeMode = 'dimensions'; // 'dimensions' | 'percent'
+    let rotationDeg = 0; // 0, 90, 180, 270
+    let flipHorizontal = false;
+    let sourceEntries = [];
+    let processedItems = [];
+    let outputUrls = [];
+
+    // Visual cropper state
+    let activeCropIdx = -1;
+    let activeRatio = null;
+    let boxRect = { x: 0, y: 0, w: 100, h: 100 };
+    let dragState = null;
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function toPixels(val, unit, dpi) {
+      if (!val || val <= 0) return 0;
+      if (unit === 'in') return Math.max(1, Math.round(val * dpi));
+      if (unit === 'cm') return Math.max(1, Math.round((val / 2.54) * dpi));
+      if (unit === 'mm') return Math.max(1, Math.round((val / 25.4) * dpi));
+      return Math.max(1, Math.round(val));
+    }
+
+    function resolveMime(selected, fileType, shape) {
+      if (selected !== 'auto') return selected;
+      // Preserve transparency automatically for Circle / Rounded shapes
+      if (shape !== 'rect') return 'image/png';
+      if (fileType === 'image/png' || fileType === 'image/webp' || fileType === 'image/jpeg') {
+        return fileType;
+      }
+      return 'image/jpeg';
+    }
+
+    function getExtension(mime) {
+      if (mime === 'image/webp') return 'webp';
+      if (mime === 'image/jpeg') return 'jpg';
+      return 'png';
+    }
+
+    function revokeOutputs() {
+      outputUrls.forEach((u) => URL.revokeObjectURL(u));
+      outputUrls = [];
+    }
+
+    function syncUnitUI() {
+      const unit = unitSelect.value;
+      unitLabels.forEach((el) => (el.textContent = unit));
+      dimDpiWrap.classList.toggle('hidden', resizeMode !== 'dimensions' || unit === 'px');
+      widthInput.placeholder = unit === 'px' ? 'e.g. 1200' : unit === 'cm' ? 'e.g. 3.5' : unit === 'mm' ? 'e.g. 35' : 'e.g. 2';
+    }
+
+    function setMode(mode) {
+      resizeMode = mode;
+      const isDim = mode === 'dimensions';
+      dimWidthWrap.classList.toggle('hidden', !isDim);
+      dimHeightWrap.classList.toggle('hidden', !isDim);
+      dimUnitWrap.classList.toggle('hidden', !isDim);
+      percentWrap.classList.toggle('hidden', isDim);
+      syncUnitUI();
+
+      modeDimensionsBtn.className = isDim
+        ? 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-canvas cursor-pointer'
+        : 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-canvas text-ink hover:bg-surface cursor-pointer';
+      modePercentBtn.className = !isDim
+        ? 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-canvas cursor-pointer'
+        : 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-canvas text-ink hover:bg-surface cursor-pointer';
+    }
+
+    modeDimensionsBtn.addEventListener('click', () => setMode('dimensions'));
+    modePercentBtn.addEventListener('click', () => setMode('percent'));
+    unitSelect.addEventListener('change', syncUnitUI);
+
+    shapeSelect.addEventListener('change', () => {
+      radiusWrap.classList.toggle('hidden', shapeSelect.value !== 'rounded');
+      if (sourceEntries.length) processAll();
+    });
+
+    radiusRange.addEventListener('input', () => {
+      radiusValue.textContent = radiusRange.value + '%';
+    });
+
+    fitSelect.addEventListener('change', () => {
+      padColorWrap.classList.toggle('hidden', fitSelect.value !== 'contain');
+    });
+
+    padColorSelect.addEventListener('change', () => {
+      padColorCustom.classList.toggle('hidden', padColorSelect.value !== 'custom');
+    });
+
+    percentRange.addEventListener('input', () => {
+      percentValue.textContent = percentRange.value + '%';
+    });
+
+    qualityRange.addEventListener('input', () => {
+      qualityValue.textContent = qualityRange.value + '%';
+    });
+
+    rotateBtn.addEventListener('click', () => {
+      rotationDeg = (rotationDeg + 90) % 360;
+      rotateLabel.textContent = rotationDeg + '°';
+      if (sourceEntries.length) processAll();
+    });
+
+    flipHBtn.addEventListener('click', () => {
+      flipHorizontal = !flipHorizontal;
+      flipHBtn.classList.toggle('bg-ink', flipHorizontal);
+      flipHBtn.classList.toggle('text-canvas', flipHorizontal);
+      flipHBtn.classList.toggle('border-ink', flipHorizontal);
+      if (sourceEntries.length) processAll();
+    });
+
+    // Presets
+    presetDimBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setMode('dimensions');
+        unitSelect.value = btn.getAttribute('data-preset-unit') || 'px';
+        dpiSelect.value = btn.getAttribute('data-preset-dpi') || '300';
+        syncUnitUI();
+        widthInput.value = btn.getAttribute('data-preset-w');
+        heightInput.value = btn.getAttribute('data-preset-h');
+        fitSelect.value = 'cover';
+        padColorWrap.classList.add('hidden');
+        presetDimBtns.forEach((b) => b.classList.remove('bg-ink', 'text-canvas', 'border-ink'));
+        btn.classList.add('bg-ink', 'text-canvas', 'border-ink');
+        if (sourceEntries.length) processAll();
+      });
+    });
+
+    resetDimsBtn.addEventListener('click', () => {
+      setMode('dimensions');
+      unitSelect.value = 'px';
+      syncUnitUI();
+      widthInput.value = '';
+      heightInput.value = '';
+      shapeSelect.value = 'rect';
+      radiusWrap.classList.add('hidden');
+      fitSelect.value = 'cover';
+      padColorWrap.classList.add('hidden');
+      rotationDeg = 0;
+      rotateLabel.textContent = '0°';
+      flipHorizontal = false;
+      flipHBtn.classList.remove('bg-ink', 'text-canvas', 'border-ink');
+      presetDimBtns.forEach((b) => b.classList.remove('bg-ink', 'text-canvas', 'border-ink'));
+      if (sourceEntries.length) processAll();
+    });
+
+    // Dropzone & Paste
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('bg-neutral-200');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('bg-neutral-200'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('bg-neutral-200');
+      if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.length) {
+        handleFiles(fileInput.files);
+        fileInput.value = '';
+      }
+    });
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const pasted = [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) pasted.push(f);
+        }
+      }
+      if (pasted.length) handleFiles(pasted);
+    });
+
+    applyBtn.addEventListener('click', () => {
+      if (sourceEntries.length) processAll();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      revokeOutputs();
+      sourceEntries.forEach((e) => URL.revokeObjectURL(e.origUrl));
+      sourceEntries = [];
+      processedItems = [];
+      resultsList.innerHTML = '';
+      summaryBar.classList.add('hidden');
+      applyBtn.disabled = true;
+    });
+
+    function loadImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const origUrl = URL.createObjectURL(file);
+        img.onload = () => resolve({ file, img, origUrl, crop: null });
+        img.onerror = () => {
+          URL.revokeObjectURL(origUrl);
+          reject(new Error('Invalid image'));
+        };
+        img.src = origUrl;
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const incoming = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+      if (!incoming.length) return;
+      for (const file of incoming) {
+        try {
+          const entry = await loadImageFile(file);
+          sourceEntries.push(entry);
+        } catch {
+          // skip unreadable
+        }
+      }
+      if (sourceEntries.length) {
+        applyBtn.disabled = false;
+        processAll();
+      }
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function renderResized(entry) {
+      return new Promise((resolve, reject) => {
+        const { img, file, crop } = entry;
+
+        // Step 1: Extract cropped region + apply Rotate/Flip onto an intermediate canvas
+        const sx = crop ? Math.round(crop.x * img.naturalWidth) : 0;
+        const sy = crop ? Math.round(crop.y * img.naturalHeight) : 0;
+        const sw = crop ? Math.max(1, Math.round(crop.w * img.naturalWidth)) : img.naturalWidth;
+        const sh = crop ? Math.max(1, Math.round(crop.h * img.naturalHeight)) : img.naturalHeight;
+
+        const isQuarterTurn = rotationDeg === 90 || rotationDeg === 270;
+        const prepW = isQuarterTurn ? sh : sw;
+        const prepH = isQuarterTurn ? sw : sh;
+
+        const prepCanvas = document.createElement('canvas');
+        prepCanvas.width = prepW;
+        prepCanvas.height = prepH;
+        const pctx = prepCanvas.getContext('2d');
+        pctx.translate(prepW / 2, prepH / 2);
+        pctx.rotate((rotationDeg * Math.PI) / 180);
+        if (flipHorizontal) pctx.scale(-1, 1);
+        pctx.drawImage(img, sx, sy, sw, sh, -sw / 2, -sh / 2, sw, sh);
+
+        // Step 2: Determine Target Dimensions
+        const shape = shapeSelect.value;
+        let targetW = prepW;
+        let targetH = prepH;
+
+        if (resizeMode === 'percent') {
+          const scale = Number(percentRange.value) / 100;
+          targetW = Math.max(1, Math.round(prepW * scale));
+          targetH = Math.max(1, Math.round(prepH * scale));
+        } else {
+          const unit = unitSelect.value;
+          const dpi = Number(dpiSelect.value) || 300;
+          const reqW = toPixels(Number(widthInput.value), unit, dpi);
+          const reqH = toPixels(Number(heightInput.value), unit, dpi);
+          if (reqW && reqH) {
+            targetW = reqW;
+            targetH = reqH;
+          } else if (reqW && !reqH) {
+            targetW = reqW;
+            targetH = lockRatioCheckbox.checked ? Math.max(1, Math.round((prepH * reqW) / prepW)) : prepH;
+          } else if (!reqW && reqH) {
+            targetH = reqH;
+            targetW = lockRatioCheckbox.checked ? Math.max(1, Math.round((prepW * reqH) / prepH)) : prepW;
+          }
+        }
+
+        // If Circle shape & no custom height entered, enforce clean square 1:1
+        if (shape === 'circle' && !Number(heightInput.value) && !Number(widthInput.value)) {
+          const side = Math.min(targetW, targetH);
+          targetW = side;
+          targetH = side;
+        }
+
+        const mime = resolveMime(formatSelect.value, file.type, shape);
+        const quality = Number(qualityRange.value) / 100;
+        const fit = fitSelect.value;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // JPEG cannot store transparency
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetW, targetH);
+        }
+
+        // Optional Shape Clipping Mask
+        ctx.save();
+        if (shape === 'circle') {
+          ctx.beginPath();
+          ctx.ellipse(targetW / 2, targetH / 2, targetW / 2, targetH / 2, 0, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+        } else if (shape === 'rounded') {
+          const rPct = Number(radiusRange.value) / 100;
+          const rad = Math.min(targetW, targetH) * rPct;
+          drawRoundedRectPath(ctx, 0, 0, targetW, targetH, rad);
+          ctx.clip();
+        }
+
+        // Pad background for Contain mode
+        if (fit === 'contain') {
+          const padChoice = padColorSelect.value;
+          const bg = padChoice === 'custom' ? padColorCustom.value : padChoice;
+          if (bg !== 'transparent') {
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, targetW, targetH);
+          }
+        }
+
+        if (fit === 'stretch' || prepW / prepH === targetW / targetH) {
+          ctx.drawImage(prepCanvas, 0, 0, prepW, prepH, 0, 0, targetW, targetH);
+        } else if (fit === 'cover') {
+          const srcRatio = prepW / prepH;
+          const dstRatio = targetW / targetH;
+          let drawSx = 0, drawSy = 0, drawSw = prepW, drawSh = prepH;
+          if (srcRatio > dstRatio) {
+            drawSw = prepH * dstRatio;
+            drawSx = (prepW - drawSw) / 2;
+          } else {
+            drawSh = prepW / dstRatio;
+            drawSy = (prepH - drawSh) / 2;
+          }
+          ctx.drawImage(prepCanvas, drawSx, drawSy, drawSw, drawSh, 0, 0, targetW, targetH);
+        } else {
+          const scale = Math.min(targetW / prepW, targetH / prepH);
+          const dw = prepW * scale;
+          const dh = prepH * scale;
+          const dx = (targetW - dw) / 2;
+          const dy = (targetH - dh) / 2;
+          ctx.drawImage(prepCanvas, 0, 0, prepW, prepH, dx, dy, dw, dh);
+        }
+        ctx.restore();
+
+        canvas.toBlob(
+          (blob) => (blob ? resolve({ blob, width: targetW, height: targetH, mime, shape }) : reject(new Error('Failed'))),
+          mime,
+          mime === 'image/png' ? undefined : quality
+        );
+      });
+    }
+
+    async function processAll() {
+      revokeOutputs();
+      processedItems = [];
+      resultsList.innerHTML = '';
+
+      let totalBytes = 0;
+
+      for (let i = 0; i < sourceEntries.length; i++) {
+        const entry = sourceEntries[i];
+        try {
+          const { blob, width, height, mime, shape } = await renderResized(entry);
+          totalBytes += blob.size;
+          const outUrl = URL.createObjectURL(blob);
+          outputUrls.push(outUrl);
+
+          const ext = getExtension(mime);
+          const baseName = entry.file.name.replace(/\.[^/.]+$/, '');
+          const shapeSuffix = shape === 'circle' ? '-circle' : shape === 'rounded' ? '-rounded' : '';
+          const outName = `${baseName}-${width}x${height}${shapeSuffix}.${ext}`;
+          processedItems.push({ outName, blob });
+
+          const row = document.createElement('div');
+          row.className =
+            'border border-hairline bg-canvas p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+          row.innerHTML = `
+            <div class="flex items-center gap-4 min-w-0">
+              <img src="${outUrl}" alt="${baseName} resized preview" class="w-16 h-16 object-contain border border-hairline shrink-0 bg-surface" />
+              <div class="min-w-0">
+                <p class="text-[14px] font-bold text-ink truncate">
+                  ${outName} ${entry.crop ? '<span class="ml-1 text-[11px] font-medium uppercase px-1.5 py-0.5 bg-surface border border-hairline">Cropped</span>' : ''}
+                </p>
+                <p class="text-[12px] text-muted mt-1">
+                  ${entry.img.naturalWidth}&times;${entry.img.naturalHeight}px &rarr; <strong class="text-ink">${width}&times;${height}px</strong> &middot; ${formatBytes(blob.size)} &middot; ${ext.toUpperCase()}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                data-crop-idx="${i}"
+                class="open-crop-btn border border-ink text-ink text-[13px] font-medium px-4 py-2.5 rounded-none hover:bg-surface transition-colors cursor-pointer"
+              >
+                Crop
+              </button>
+              <a
+                href="${outUrl}"
+                download="${outName}"
+                class="inline-flex items-center justify-center gap-2 bg-ink text-canvas text-[13px] font-medium px-5 py-2.5 rounded-none hover:bg-neutral-800 transition-colors"
+              >
+                Download &darr;
+              </a>
+            </div>
+          `;
+          resultsList.appendChild(row);
+        } catch {
+          const errRow = document.createElement('div');
+          errRow.className = 'border border-hairline bg-surface p-4 text-[13px] text-ink';
+          errRow.textContent = `Could not resize "${entry.file.name}".`;
+          resultsList.appendChild(errRow);
+        }
+      }
+
+      document.querySelectorAll('.open-crop-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openCropModal(Number(btn.getAttribute('data-crop-idx')));
+        });
+      });
+
+      if (processedItems.length) {
+        summaryCount.textContent = String(processedItems.length);
+        summarySize.textContent = formatBytes(totalBytes);
+        summaryBar.classList.remove('hidden');
+      }
+    }
+
+    // Visual Cropper Logic
+    function syncCropBoxUI() {
+      cropBox.style.left = boxRect.x + 'px';
+      cropBox.style.top = boxRect.y + 'px';
+      cropBox.style.width = boxRect.w + 'px';
+      cropBox.style.height = boxRect.h + 'px';
+
+      const entry = sourceEntries[activeCropIdx];
+      const stageW = cropImg.clientWidth || 1;
+      const stageH = cropImg.clientHeight || 1;
+      if (entry) {
+        const realW = Math.round((boxRect.w / stageW) * entry.img.naturalWidth);
+        const realH = Math.round((boxRect.h / stageH) * entry.img.naturalHeight);
+        cropReadout.textContent = `Crop selection: ${realW} × ${realH} px`;
+      }
+    }
+
+    function fitBoxToRatio(ratio) {
+      const stageW = cropImg.clientWidth;
+      const stageH = cropImg.clientHeight;
+      if (!ratio) {
+        boxRect = { x: stageW * 0.1, y: stageH * 0.1, w: stageW * 0.8, h: stageH * 0.8 };
+      } else {
+        let w = stageW * 0.85;
+        let h = w / ratio;
+        if (h > stageH * 0.85) {
+          h = stageH * 0.85;
+          w = h * ratio;
+        }
+        boxRect = { x: (stageW - w) / 2, y: (stageH - h) / 2, w, h };
+      }
+      syncCropBoxUI();
+    }
+
+    function openCropModal(idx) {
+      const entry = sourceEntries[idx];
+      if (!entry) return;
+      activeCropIdx = idx;
+      activeRatio = null;
+      cropRatioBtns.forEach((b, i) => {
+        b.className = i === 0
+          ? 'crop-ratio-btn border px-3 py-1.5 font-medium cursor-pointer transition-colors bg-ink text-canvas border-ink'
+          : 'crop-ratio-btn border px-3 py-1.5 font-medium cursor-pointer transition-colors border-hairline bg-canvas text-ink hover:border-ink';
+      });
+      cropModal.classList.remove('hidden');
+      cropImg.src = entry.origUrl;
+
+      const initBox = () => {
+        const stageW = cropImg.clientWidth;
+        const stageH = cropImg.clientHeight;
+        if (entry.crop) {
+          boxRect = {
+            x: entry.crop.x * stageW,
+            y: entry.crop.y * stageH,
+            w: entry.crop.w * stageW,
+            h: entry.crop.h * stageH,
+          };
+        } else {
+          boxRect = { x: stageW * 0.08, y: stageH * 0.08, w: stageW * 0.84, h: stageH * 0.84 };
+        }
+        syncCropBoxUI();
+      };
+
+      if (cropImg.complete && cropImg.clientWidth) {
+        initBox();
+      } else {
+        cropImg.onload = initBox;
+      }
+    }
+
+    cropRatioBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-ratio');
+        activeRatio = val === 'free' ? null : Number(val);
+        cropRatioBtns.forEach((b) => {
+          b.className = 'crop-ratio-btn border px-3 py-1.5 font-medium cursor-pointer transition-colors border-hairline bg-canvas text-ink hover:border-ink';
+        });
+        btn.className = 'crop-ratio-btn border px-3 py-1.5 font-medium cursor-pointer transition-colors bg-ink text-canvas border-ink';
+        fitBoxToRatio(activeRatio);
+      });
+    });
+
+    function startDrag(type, clientX, clientY) {
+      dragState = { type, startX: clientX, startY: clientY, orig: { ...boxRect } };
+    }
+
+    cropBox.addEventListener('pointerdown', (e) => {
+      if (e.target === cropHandleBr) return;
+      e.preventDefault();
+      startDrag('move', e.clientX, e.clientY);
+    });
+
+    cropHandleBr.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startDrag('resize', e.clientX, e.clientY);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragState) return;
+      const stageW = cropImg.clientWidth;
+      const stageH = cropImg.clientHeight;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+
+      if (dragState.type === 'move') {
+        boxRect.x = Math.max(0, Math.min(stageW - dragState.orig.w, dragState.orig.x + dx));
+        boxRect.y = Math.max(0, Math.min(stageH - dragState.orig.h, dragState.orig.y + dy));
+      } else {
+        let newW = Math.max(32, Math.min(stageW - dragState.orig.x, dragState.orig.w + dx));
+        let newH = activeRatio
+          ? newW / activeRatio
+          : Math.max(32, Math.min(stageH - dragState.orig.y, dragState.orig.h + dy));
+        if (dragState.orig.y + newH > stageH) {
+          newH = stageH - dragState.orig.y;
+          if (activeRatio) newW = newH * activeRatio;
+        }
+        boxRect.w = newW;
+        boxRect.h = newH;
+      }
+      syncCropBoxUI();
+    });
+
+    window.addEventListener('pointerup', () => {
+      dragState = null;
+    });
+
+    resetCropBtn.addEventListener('click', () => {
+      if (activeCropIdx >= 0) {
+        sourceEntries[activeCropIdx].crop = null;
+        cropModal.classList.add('hidden');
+        processAll();
+      }
+    });
+
+    applyCropBtn.addEventListener('click', () => {
+      if (activeCropIdx >= 0) {
+        const stageW = cropImg.clientWidth || 1;
+        const stageH = cropImg.clientHeight || 1;
+        sourceEntries[activeCropIdx].crop = {
+          x: Math.max(0, boxRect.x / stageW),
+          y: Math.max(0, boxRect.y / stageH),
+          w: Math.min(1, boxRect.w / stageW),
+          h: Math.min(1, boxRect.h / stageH),
+        };
+        cropModal.classList.add('hidden');
+        processAll();
+      }
+    });
+
+    closeCropBtn.addEventListener('click', () => cropModal.classList.add('hidden'));
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !cropModal.classList.contains('hidden')) {
+        cropModal.classList.add('hidden');
+      }
+    });
+
+    // Zero-Dependency Client-Side ZIP Builder
+    const crcTable = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      crcTable[n] = c >>> 0;
+    }
+
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    async function createZipBlob(items) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const item of items) {
+        const nameBytes = encoder.encode(item.outName);
+        const dataBytes = new Uint8Array(await item.blob.arrayBuffer());
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        localHeader.set(nameBytes, 30);
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+        centralParts.push(centralHeader);
+        offset += localHeader.length + size;
+      }
+
+      const centralSize = centralParts.reduce((sum, p) => sum + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, items.length, true);
+      ev.setUint16(10, items.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+    }
+
+    downloadZipBtn.addEventListener('click', async () => {
+      if (!processedItems.length) return;
+      downloadZipBtn.disabled = true;
+      const originalText = downloadZipBtn.textContent;
+      downloadZipBtn.textContent = 'Building ZIP...';
+      try {
+        const zipBlob = await createZipBlob(processedItems);
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = zipUrl;
+        a.download = '300tools-resized-images.zip';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 5000);
+      } finally {
+        downloadZipBtn.disabled = false;
+        downloadZipBtn.textContent = originalText;
+      }
+    });
+  </script>
+</ImageToolsLayout>

@@ -17,19 +17,21 @@ export const liveImageTools: ImageToolItem[] = [
     href: '/image-tools/image-compressor',
     tags: 'WebP · JPEG · PNG · Batch · Zero Uploads',
     description:
-      'Compress and convert JPG, PNG, and WebP images locally in your browser. Adjust quality, resize max width, and strip EXIF metadata instantly.',
+      'Compress and convert JPG, PNG, and WebP images locally in your browser. Hit exact KB targets, compare before/after, and strip EXIF metadata.',
+  },
+  {
+    slug: 'image-resizer',
+    index: '[02]',
+    name: 'Image Resizer & Cropper',
+    shortName: 'Image Resizer',
+    href: '/image-tools/image-resizer',
+    tags: 'Exact Pixels · Percentage · Visual Crop · Social Presets',
+    description:
+      'Resize images to exact pixel dimensions or percentages, apply social media presets, and visually crop to 1:1, 16:9, or 4:5 ratios locally.',
   },
 ];
 
-// Shown as non-clickable roadmap previews only until you have 3+ live tools (zero dead links)
 export const upcomingImageTools = [
-  {
-    index: '[02]',
-    name: 'Image Resizer & Cropper',
-    tags: 'Exact Pixels · Aspect Ratios · Social Presets',
-    description:
-      'Resize images to exact pixel dimensions or crop to 1:1, 16:9, and 4:5 ratios locally without losing sharpness.',
-  },
   {
     index: '[03]',
     name: 'EXIF Metadata Viewer & Scrubber',
@@ -43,5 +45,12 @@ export const upcomingImageTools = [
     tags: 'Next-Gen Formats · Core Web Vitals',
     description:
       'Bulk convert heavy PNG and JPG assets into lightweight WebP files ready for fast websites.',
+  },
+  {
+    index: '[05]',
+    name: 'Image Rotate, Flip & Straighten',
+    tags: '90° Rotate · Mirror · Lossless',
+    description:
+      'Rotate, flip horizontally or vertically, and batch-orient photos locally without server uploads.',
   },
 ];
