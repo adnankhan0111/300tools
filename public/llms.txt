@@ -12,6 +12,7 @@
 - [Image & Media Studio](https://300tools.app/image-tools): Client-side image optimization and conversion hub.
 - [Image Compressor & Converter](https://300tools.app/image-tools/image-compressor): Batch compress JPG, PNG, and WebP images locally in the browser, convert to WebP/JPEG/PNG, resize max width, and strip EXIF metadata.
 - [Image Resizer & Cropper](https://300tools.app/image-tools/image-resizer): 100% client-side image resizer and cropper supporting px, cm, mm, inches (72–300 DPI), percentage scaling, rectangle/circle/rounded-corner shapes, rotate/flip, social and passport presets, and batch ZIP downloads with zero uploads.
+- [EXIF Viewer & Metadata Remover](https://300tools.app/image-tools/exif-remover): 100% client-side EXIF, XMP, IPTC, WebP, and PNG text/AI-prompt inspector and remover with GPS risk detection, photographer exposure readouts, lossless JPEG scrubbing, automatic 0-tag clean verification, CSV/JSON metadata reports, and batch ZIP downloads with zero uploads.
 
 ## Planned Tool Hubs (Releasing Daily)
 - Image & Media Studio: Client-side WebP/AVIF conversion, compression, EXIF metadata removal, and cropping.
