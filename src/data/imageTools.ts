@@ -49,28 +49,38 @@ export const liveImageTools: ImageToolItem[] = [
     description:
       'Bulk convert PNG, JPG, and SVG images into lightweight WebP or AVIF assets locally in your browser for faster Core Web Vitals.',
   },
+  {
+    slug: 'image-rotator',
+    index: '[05]',
+    name: 'Image Rotate, Flip & Straighten',
+    shortName: 'Image Rotator',
+    href: '/image-tools/image-rotator',
+    tags: '90° Rotate · Mirror · Horizon Straighten · Batch ZIP',
+    description:
+      'Rotate photos 90°/180°, flip horizontally or vertically, and straighten crooked horizons with custom angles 100% locally.',
+  },
 ];
 
 export const upcomingImageTools = [
   {
-    index: '[05]',
-    name: 'Image Rotate, Flip & Straighten',
-    tags: '90° Rotate · Mirror · Lossless',
-    description:
-      'Rotate, flip horizontally or vertically, and batch-orient photos locally without server uploads.',
-  },
-  {
     index: '[06]',
-    name: 'Image to Base64 & Data URI Encoder',
-    tags: 'CSS / HTML Embed · Instant Copy',
+    name: 'Images to PDF (JPG / PNG to PDF)',
+    tags: 'Multi-Page PDF · A4 / Letter · Drag Reorder',
     description:
-      'Convert small icons and graphics into Base64 strings and ready-to-paste CSS or HTML data URIs locally.',
+      'Combine multiple JPG, PNG, and WebP photos into a clean, print-ready PDF document locally with zero file uploads.',
   },
   {
     index: '[07]',
-    name: 'Image Color Palette Extractor',
-    tags: 'HEX · RGB · Tailwind · Dominant Colors',
+    name: 'JPG ↔ PNG Instant Converter',
+    tags: 'PNG to JPG · JPG to PNG · Batch ZIP',
     description:
-      'Extract dominant color palettes and copy HEX/RGB values from any photo or UI screenshot locally.',
+      'Convert between JPG and PNG locally in one click with custom white/solid matte fill and batch ZIP export.',
+  },
+  {
+    index: '[08]',
+    name: 'Merge & Combine Images',
+    tags: 'Side-by-Side · Vertical · ID Front & Back',
+    description:
+      'Stitch two or more photos horizontally or vertically—ideal for ID card front/back scans, comparisons, and screenshots.',
   },
 ];

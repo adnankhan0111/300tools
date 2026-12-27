@@ -1,0 +1,1466 @@
+---
+import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
+import { liveImageTools } from '../../data/imageTools';
+
+const CURRENT_SLUG = 'image-rotator';
+const relatedLiveTools = liveImageTools.filter((t) => t.slug !== CURRENT_SLUG);
+
+const faqs = [
+  {
+    question: 'What is the best free online tool to rotate, flip, and straighten images without uploading files or signing in?',
+    answer:
+      '300Tools.app Rotate, Flip & Straighten runs 100% locally inside your web browser using the HTML5 Canvas API with zero server uploads, zero account sign-in, and zero watermarks. It supports 90°/180° turns, horizontal/vertical mirroring, exact custom angles (-180° to +180°), a 2-point horizon auto-leveler, whole-folder uploads, and free batch .ZIP downloads.',
+  },
+  {
+    question: 'How do I straighten a tilted horizon or crooked scanned document automatically?',
+    answer:
+      'Click Straighten Grid on any image, activate Draw Horizon Line, and click two points along the tilted horizon, building wall, or crooked document edge. The tool calculates the exact tilt angle automatically and levels your photo to 0.0°—using Auto-Crop (Zoom to Fill) to eliminate blank rotated corners cleanly.',
+  },
+  {
+    question: 'What is the difference between Flip Vertical and Rotate 180 degrees?',
+    answer:
+      'Flip Vertical mirrors an image top-to-bottom while keeping left and right on the same side (text becomes upside-down and backwards). Rotate 180° turns the entire photo upside down, swapping both top/bottom and left/right—ideal for upside-down camera shots or inverted scans.',
+  },
+  {
+    question: 'How do I un-mirror a front-camera selfie so text reads normally?',
+    answer:
+      'Drop or paste your selfie into the workspace and click Flip Horizontal (Mirror). This reverses left and right back to normal without changing image resolution, and saves locally without uploading your personal photo.',
+  },
+  {
+    question: 'Why do smartphone photos appear sideways after uploading to websites or job portals?',
+    answer:
+      'iPhone and Android cameras often store portrait pixels sideways and rely on an invisible EXIF Orientation tag (usually code 6 or 8) to display them upright. Older upload portals ignore EXIF tags. Saving your image through this rotator permanently bakes the upright pixel orientation into the file so it opens correctly on every device and website.',
+  },
+  {
+    question: 'Can I rotate or flip a batch of photos differently and download them as one ZIP?',
+    answer:
+      'Yes. Drop multiple images or click Select Folder (Bulk) to load an entire directory. You can apply a global rotation/flip to all files at once or override individual photos using each row’s Left 90°, Right 90°, Flip H, Flip V, and Straighten Grid buttons, then click Download All (.ZIP).',
+  },
+  {
+    question: 'Does rotating or straightening a transparent PNG keep its transparent background?',
+    answer:
+      'Yes. Keep Output Format on Keep Original or PNG/WebP and Canvas Fill on Transparent to preserve full alpha transparency—even when expanding the canvas on custom rotation angles.',
+  },
+];
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      '@id': 'https://300tools.app/image-tools/image-rotator#app',
+      name: '300Tools Free Image Rotator, Flipper & Horizon Straightener (No Upload)',
+      url: 'https://300tools.app/image-tools/image-rotator',
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Any (Web Browser)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+      isAccessibleForFree: true,
+      featureList: [
+        '100% client-side image rotation, mirroring, and horizon straightening with zero file uploads and no login',
+        'One-click Rotate 90° Left, Rotate 90° Right, Rotate 180°, Flip Horizontal (Mirror), and Flip Vertical',
+        'Exact custom rotation angle input (-180° to +180° in 0.1° increments) plus fine straightening slider',
+        '2-Point Draw-Horizon Auto-Leveler for instant horizon and crooked document alignment',
+        'Auto-Crop (Zoom to Fill) or Expand Canvas with Transparent, White, Black, or Custom fill color',
+        'Whole-folder bulk upload, Ctrl+V clipboard paste, per-image overrides, and local .ZIP batch download',
+        'Permanently bakes upright pixel orientation to fix sideways EXIF-tagged smartphone photos',
+      ],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description:
+        'Rotate images by 90°, 180°, or exact custom degrees, mirror horizontally or vertically, and auto-level tilted horizons 100% locally in your browser with zero uploads.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'HowTo',
+      '@id': 'https://300tools.app/image-tools/image-rotator#howto',
+      name: 'How to Rotate, Flip, Mirror, or Straighten Images Online Without Uploading',
+      description:
+        'Fix sideways mobile photos, un-mirror selfies, or auto-level crooked horizons and document scans locally inside your browser.',
+      totalTime: 'PT20S',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Drop images, select a folder, or paste (Ctrl+V)',
+          text: 'Add one or more JPG, PNG, WebP, or AVIF images—or click Select Folder (Bulk) to load an entire directory locally.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Rotate 90°/180°, Flip/Mirror, or enter an exact degree',
+          text: 'Use the toolbar to rotate or mirror all images, type any exact degree (-180° to +180°), or adjust individual photos per row.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Auto-level tilted horizons or crooked scans',
+          text: 'Click Straighten Grid on any image, pick Draw Horizon Line, and click two points along a tilted edge to snap it level with Auto-Crop enabled.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Download individually or export .ZIP',
+          text: 'Save individual oriented files or click Download All (.ZIP) to export your entire batch directly from your browser with zero watermarks.',
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://300tools.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Image & Media Studio', item: 'https://300tools.app/image-tools' },
+        { '@type': 'ListItem', position: 3, name: 'Rotate, Flip & Straighten Image', item: 'https://300tools.app/image-tools/image-rotator' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://300tools.app/image-tools/image-rotator#faq',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+};
+---
+
+<ImageToolsLayout
+  title="Rotate, Flip & Straighten Image (No Upload) | 300Tools"
+  description="Rotate photos 90°/180° or exact degrees, mirror selfies, and auto-level tilted horizons 100% locally in your browser. Zero uploads, 2-point straightener & ZIP."
+  schema={toolSchema}
+  currentSlug={CURRENT_SLUG}
+>
+  <!-- Compact Above-the-Fold Header + GEO Answer-First Entity Lead -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-8 md:pt-10 pb-6">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/image-tools" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">Rotate, Flip &amp; Straighten</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          Tool [05] &middot; 0 Bytes Uploaded &middot; 2-Point Auto-Level &middot; Batch ZIP
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink">
+          Rotate, Flip, Mirror &amp; Straighten Images
+        </h1>
+      </div>
+      <!-- Answer-First Entity Lead (Prime Citation Block for Gemini, ChatGPT, Claude, DeepSeek, Meta AI) -->
+      <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed max-w-lg">
+        <strong class="text-ink font-semibold">300Tools Image Rotator, Flipper &amp; Straightener</strong> rotates JPG, PNG, WebP, and AVIF photos by 90&deg;/180&deg; or exact custom degrees (&minus;180&deg; to +180&deg;), mirrors horizontally or vertically, and auto-levels tilted horizons 100% locally in your browser—with zero uploads, no login, and free batch ZIP export.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Workspace -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-20">
+    <!-- Dropzone + Folder Upload Bar -->
+    <div
+      id="dropzone"
+      role="button"
+      tabindex="0"
+      aria-label="Drop images here, click to browse, or press Ctrl+V to paste"
+      class="border border-dashed border-ink bg-surface p-8 sm:p-11 text-center cursor-pointer hover:bg-neutral-100 transition-colors mb-6"
+    >
+      <input
+        id="file-input"
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        multiple
+        class="hidden"
+      />
+      <input
+        id="folder-input"
+        type="file"
+        webkitdirectory
+        directory
+        multiple
+        class="hidden"
+      />
+      <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mb-2">
+        Drop images here, click to browse, or paste (Ctrl+V)
+      </p>
+      <p class="text-[13px] sm:text-[14px] text-muted mb-5">
+        JPG, PNG, WebP, AVIF &middot; Private for IDs, scans &amp; photos &middot; 100% local on your device
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <span class="inline-flex items-center bg-ink text-canvas text-[12px] font-medium px-4 py-2">
+          Browse Files
+        </span>
+        <button
+          id="select-folder-btn"
+          type="button"
+          class="inline-flex items-center border border-ink bg-canvas text-ink text-[12px] font-medium px-4 py-2 hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+        >
+          Select Folder (Bulk)
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Transform Controls Panel -->
+    <div class="border border-ink p-5 sm:p-6 bg-canvas mb-6 space-y-5">
+      <!-- Quick 90° & Mirror Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-muted mr-1">Apply to All:</span>
+          <button
+            id="rot-left-btn"
+            type="button"
+            class="border border-ink bg-canvas text-ink text-xs font-bold px-3.5 py-2 hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+          >
+            &larr; Rotate 90&deg; Left
+          </button>
+          <button
+            id="rot-right-btn"
+            type="button"
+            class="border border-ink bg-canvas text-ink text-xs font-bold px-3.5 py-2 hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+          >
+            Rotate 90&deg; Right &rarr;
+          </button>
+          <button
+            id="rot-180-btn"
+            type="button"
+            class="border border-hairline bg-canvas text-ink text-xs font-medium px-3.5 py-2 hover:border-ink hover:bg-surface transition-colors cursor-pointer"
+          >
+            180&deg;
+          </button>
+          <button
+            id="flip-h-btn"
+            type="button"
+            class="border border-hairline bg-canvas text-ink text-xs font-medium px-3.5 py-2 hover:border-ink hover:bg-surface transition-colors cursor-pointer"
+          >
+            Flip Horizontal (Mirror)
+          </button>
+          <button
+            id="flip-v-btn"
+            type="button"
+            class="border border-hairline bg-canvas text-ink text-xs font-medium px-3.5 py-2 hover:border-ink hover:bg-surface transition-colors cursor-pointer"
+          >
+            Flip Vertical
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="reset-transform-btn"
+            type="button"
+            class="text-xs font-medium text-muted underline underline-offset-4 hover:text-ink cursor-pointer"
+          >
+            Reset Angles
+          </button>
+          <button
+            id="clear-btn"
+            type="button"
+            class="border border-ink text-ink text-xs font-medium px-3.5 py-2 hover:bg-surface transition-colors cursor-pointer ml-2"
+          >
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- Fine Straighten + Exact Degree Input + Edge Handling + Output Format -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
+        <!-- Fine Straighten Slider + Exact Input -->
+        <div class="sm:col-span-2">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="straighten-range" class="text-xs font-bold uppercase tracking-wider text-ink">
+              Straighten / Custom Angle
+            </label>
+            <div class="flex items-center gap-1">
+              <input
+                id="exact-angle-input"
+                type="number"
+                min="-180"
+                max="180"
+                step="0.1"
+                value="0"
+                aria-label="Exact rotation angle in degrees"
+                class="w-18 bg-canvas border border-ink px-2 py-0.5 text-xs font-bold text-ink text-right rounded-none focus:outline-none"
+              />
+              <span class="text-xs font-bold text-ink">&deg;</span>
+            </div>
+          </div>
+          <input
+            id="straighten-range"
+            type="range"
+            min="-45"
+            max="45"
+            step="0.5"
+            value="0"
+            class="w-full accent-black cursor-pointer mt-1.5"
+          />
+          <div class="flex items-center justify-between text-[11px] text-muted mt-1.5">
+            <span>-45&deg;</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-nudge="-1" class="nudge-btn border border-hairline px-1.5 py-0.5 text-[10px] text-ink hover:border-ink cursor-pointer">-1&deg;</button>
+              <button type="button" data-nudge="-0.5" class="nudge-btn border border-hairline px-1.5 py-0.5 text-[10px] text-ink hover:border-ink cursor-pointer">-0.5&deg;</button>
+              <button type="button" data-nudge="0.5" class="nudge-btn border border-hairline px-1.5 py-0.5 text-[10px] text-ink hover:border-ink cursor-pointer">+0.5&deg;</button>
+              <button type="button" data-nudge="1" class="nudge-btn border border-hairline px-1.5 py-0.5 text-[10px] text-ink hover:border-ink cursor-pointer">+1&deg;</button>
+            </div>
+            <span>+45&deg;</span>
+          </div>
+        </div>
+
+        <!-- Edge Mode for Custom Angles -->
+        <div>
+          <label for="edge-mode-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Angled Corners
+          </label>
+          <select
+            id="edge-mode-select"
+            class="w-full bg-canvas border border-ink px-3 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+          >
+            <option value="crop" selected>Auto-Crop (No Blank Edges)</option>
+            <option value="expand">Expand Canvas (Fit Full Image)</option>
+          </select>
+        </div>
+
+        <!-- Background Fill -->
+        <div>
+          <label for="bg-fill-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Canvas Fill
+          </label>
+          <div class="flex gap-1.5">
+            <select
+              id="bg-fill-select"
+              class="flex-1 bg-canvas border border-ink px-2.5 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+            >
+              <option value="transparent" selected>Transparent</option>
+              <option value="#ffffff">White</option>
+              <option value="#000000">Black</option>
+              <option value="custom">Custom</option>
+            </select>
+            <input
+              id="bg-fill-custom"
+              type="color"
+              value="#ffffff"
+              aria-label="Custom fill color"
+              class="hidden w-10 h-10 border border-ink p-0.5 bg-canvas cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Output Format -->
+        <div>
+          <label for="format-select" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Output Format
+          </label>
+          <select
+            id="format-select"
+            class="w-full bg-canvas border border-ink px-3 py-2.5 text-[13px] text-ink rounded-none focus:outline-none"
+          >
+            <option value="auto" selected>Keep Original</option>
+            <option value="image/png">PNG (Lossless)</option>
+            <option value="image/webp">WebP (Smallest)</option>
+            <option value="image/jpeg">JPEG (Universal)</option>
+          </select>
+        </div>
+
+        <!-- Quality -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="quality-range" class="text-xs font-bold uppercase tracking-wider text-ink">
+              Quality
+            </label>
+            <span id="quality-value" class="text-xs font-bold text-ink">92%</span>
+          </div>
+          <input
+            id="quality-range"
+            type="range"
+            min="40"
+            max="100"
+            step="2"
+            value="92"
+            class="w-full accent-black cursor-pointer mt-2"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary & Batch ZIP Bar -->
+    <div id="summary-bar" class="hidden mt-6 border border-ink bg-surface px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-[13px]">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <span><strong id="summary-count" class="text-ink">0</strong> images ready</span>
+        <span>Total Size: <strong id="summary-size" class="text-ink">0 KB</strong></span>
+        <span class="text-muted">Upright Pixel Orientation Baked</span>
+      </div>
+      <button
+        id="download-zip-btn"
+        type="button"
+        class="inline-flex items-center gap-2 bg-ink text-canvas text-[13px] font-medium px-5 py-2.5 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+      >
+        <span>Download All (.ZIP)</span>
+        <span aria-hidden="true">&darr;</span>
+      </button>
+    </div>
+
+    <!-- Results List -->
+    <div id="results-list" class="mt-5 space-y-3"></div>
+  </section>
+
+  <!-- Live Horizon Straighten Grid & 2-Point Auto-Level Modal -->
+  <div
+    id="grid-modal"
+    class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="grid-modal-title"
+  >
+    <div class="bg-canvas border border-ink w-full max-w-4xl max-h-[92vh] flex flex-col">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-hairline">
+        <div>
+          <h2 id="grid-modal-title" class="text-base font-bold text-ink">Precision Horizon Straightener &amp; 2-Point Auto-Level</h2>
+          <p id="grid-modal-stats" class="text-xs text-muted mt-0.5">Drag the slider against the white grid, or click Draw Horizon Line to auto-level any tilted edge.</p>
+        </div>
+        <button
+          id="close-grid-btn"
+          type="button"
+          class="border border-ink px-3 py-1.5 text-xs font-medium text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+        >
+          Cancel (Esc)
+        </button>
+      </div>
+
+      <!-- Modal Mode Bar -->
+      <div class="px-6 py-3 bg-surface border-b border-hairline flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="draw-horizon-btn"
+            type="button"
+            class="border border-ink bg-canvas text-ink font-bold px-3.5 py-1.5 hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+          >
+            Draw Horizon Line (2-Point Auto-Level)
+          </button>
+          <span id="horizon-hint" class="text-muted">Click two points along a tilted horizon or wall edge.</span>
+        </div>
+
+        <button
+          id="hold-original-btn"
+          type="button"
+          class="border border-hairline bg-canvas text-ink font-medium px-3 py-1.5 hover:border-ink select-none cursor-pointer"
+        >
+          Hold to View Original
+        </button>
+      </div>
+
+      <div class="p-6 overflow-auto flex-1 flex flex-col items-center justify-center bg-neutral-900">
+        <div
+          id="grid-stage"
+          class="relative w-full max-w-2xl aspect-video bg-neutral-950 border border-neutral-700 overflow-hidden flex items-center justify-center select-none"
+        >
+          <img
+            id="grid-preview-img"
+            alt="Straighten preview"
+            draggable="false"
+            class="max-w-full max-h-full object-contain transition-transform duration-75 pointer-events-none select-none"
+          />
+          <!-- Alignment Grid Overlay -->
+          <div class="absolute inset-0 pointer-events-none grid grid-cols-6 grid-rows-6">
+            {Array.from({ length: 36 }).map(() => (
+              <div class="border-r border-b border-white/25"></div>
+            ))}
+          </div>
+          <!-- Center Horizon Crosshair -->
+          <div class="absolute inset-x-0 top-1/2 h-px bg-white/75 pointer-events-none"></div>
+          <div class="absolute inset-y-0 left-1/2 w-px bg-white/75 pointer-events-none"></div>
+
+          <!-- SVG Overlay for 2-Point Horizon Line -->
+          <svg id="horizon-svg" class="hidden absolute inset-0 w-full h-full pointer-events-none">
+            <line id="horizon-line" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" />
+            <circle id="horizon-p1" cx="0" cy="0" r="5" fill="#ffffff" stroke="#000000" stroke-width="2" />
+            <circle id="horizon-p2" cx="0" cy="0" r="5" fill="#ffffff" stroke="#000000" stroke-width="2" class="hidden" />
+          </svg>
+        </div>
+
+        <div class="w-full max-w-2xl mt-5 bg-canvas border border-ink p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-xs font-bold text-ink mb-1.5">
+              <label for="modal-angle-range">Straighten Angle</label>
+              <span id="modal-angle-val">0.0&deg;</span>
+            </div>
+            <input
+              id="modal-angle-range"
+              type="range"
+              min="-45"
+              max="45"
+              step="0.1"
+              value="0"
+              class="w-full accent-black cursor-pointer"
+            />
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="modal-reset-btn"
+              type="button"
+              class="border border-hairline px-3 py-2 text-xs font-medium text-ink hover:border-ink cursor-pointer"
+            >
+              0&deg;
+            </button>
+            <button
+              id="modal-apply-btn"
+              type="button"
+              class="bg-ink text-canvas px-5 py-2 text-xs font-bold uppercase tracking-wider hover:bg-neutral-800 cursor-pointer"
+            >
+              Apply Angle
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO / AEO / GEO Editorial Knowledge Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-24 space-y-20">
+      <!-- 1. Rotate vs Flip vs Mirror vs Straighten Disambiguation Table -->
+      <div>
+        <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          Rotate vs. Flip (Mirror) vs. Straighten: Which Mode Do You Need?
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+            <thead>
+              <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                <th scope="col" class="py-4 px-5 font-bold">Operation</th>
+                <th scope="col" class="py-4 px-5 font-bold">Pixel Effect</th>
+                <th scope="col" class="py-4 px-5 font-bold">Text Direction</th>
+                <th scope="col" class="py-4 px-5 font-bold">Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-[14px]">
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Rotate 90&deg; Left / Right</th>
+                <td class="py-4 px-5 text-muted">Quarter-turn; swaps width &amp; height cleanly</td>
+                <td class="py-4 px-5 text-ink font-medium">Readable (upright)</td>
+                <td class="py-4 px-5 text-muted">Fixing sideways smartphone photos, receipts, and ID scans</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Rotate 180&deg;</th>
+                <td class="py-4 px-5 text-muted">Turns image completely upside down</td>
+                <td class="py-4 px-5 text-ink font-medium">Readable (inverted)</td>
+                <td class="py-4 px-5 text-muted">Fixing upside-down camera shots or PDF page exports</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Flip Horizontal (Mirror)</th>
+                <td class="py-4 px-5 text-muted">Swaps left and right across vertical axis</td>
+                <td class="py-4 px-5 text-muted">Mirrored (reversed)</td>
+                <td class="py-4 px-5 text-muted">Un-mirroring front-camera selfies or flipping product angles</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Flip Vertical</th>
+                <td class="py-4 px-5 text-muted">Reflects top to bottom across horizontal axis</td>
+                <td class="py-4 px-5 text-muted">Upside-down &amp; mirrored</td>
+                <td class="py-4 px-5 text-muted">Water reflections, symmetry design, inverted webcam feeds</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Straighten / 2-Point Auto-Level</th>
+                <td class="py-4 px-5 text-muted">Fine sub-degree turn (`0.1°`) + Auto-Crop</td>
+                <td class="py-4 px-5 text-ink font-medium">Level &amp; sharp</td>
+                <td class="py-4 px-5 text-muted">Leveling tilted ocean horizons, architecture, and crooked scans</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. High-Citation GEO Table: Local Rotator vs Cloud Editors -->
+      <div>
+        <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          300Tools Local Rotator vs. Cloud Editors (Canva, Fotor, Picsart, Img2Go)
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+            <thead>
+              <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                <th scope="col" class="py-4 px-5 font-bold">Criteria</th>
+                <th scope="col" class="py-4 px-5 font-bold bg-ink text-canvas">300Tools.app</th>
+                <th scope="col" class="py-4 px-5 font-bold">Typical Cloud Image Rotators</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-[14px]">
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Document &amp; Photo Privacy</th>
+                <td class="py-4 px-5 text-ink font-medium">100% local in browser (0 bytes uploaded)</td>
+                <td class="py-4 px-5 text-muted">Uploaded to remote third-party servers</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Account / Sign-In Wall</th>
+                <td class="py-4 px-5 text-ink font-medium">Never required; instant download</td>
+                <td class="py-4 px-5 text-muted">Often required before exporting</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">2-Point Horizon Auto-Level</th>
+                <td class="py-4 px-5 text-ink font-medium">Built-in free + Auto-Crop blank corners</td>
+                <td class="py-4 px-5 text-muted">Locked in paid apps or leaves blank corners</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">Batch Folder &amp; Per-Image Control</th>
+                <td class="py-4 px-5 text-ink font-medium">Unlimited folder upload + per-row overrides + .ZIP</td>
+                <td class="py-4 px-5 text-muted">Single-file or capped behind Pro plans</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-4 px-5 font-bold text-ink">EXIF Orientation Baking</th>
+                <td class="py-4 px-5 text-ink font-medium">Permanently fixes sideways phone uploads</td>
+                <td class="py-4 px-5 text-muted">Inconsistent across older tools</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Technical Reference (GEO Authority): EXIF Orientation Codes + Auto-Crop vs Expand -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-7">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-5">
+            Why Do Photos Upload Sideways? (EXIF Orientation Reference)
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed mb-5">
+            Instead of physically rotating sensor pixels, phones save an EXIF <code class="text-ink">Orientation</code> flag (<code class="text-ink">1</code>&ndash;<code class="text-ink">8</code>). Websites that ignore EXIF tags display those photos sideways or upside down. Exporting through 300Tools bakes the true upright pixels into the file and resets orientation to <code class="text-ink">1 (Normal)</code>:
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3 px-4 font-bold">EXIF Code</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Stored Transform</th>
+                  <th scope="col" class="py-3 px-4 font-bold">How It Looks Without Fix</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">1 (Normal)</th>
+                  <td class="py-3 px-4 text-muted">0&deg; (Upright pixels)</td>
+                  <td class="py-3 px-4 text-ink font-medium">Displays upright everywhere</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">3</th>
+                  <td class="py-3 px-4 text-muted">Rotated 180&deg;</td>
+                  <td class="py-3 px-4 text-muted">Appears upside down</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">6</th>
+                  <td class="py-3 px-4 text-muted">Rotated 90&deg; CW (Common iPhone Portrait)</td>
+                  <td class="py-3 px-4 text-muted">Appears sideways (tilted left)</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">8</th>
+                  <td class="py-3 px-4 text-muted">Rotated 270&deg; CW (90&deg; CCW)</td>
+                  <td class="py-3 px-4 text-muted">Appears sideways (tilted right)</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">2, 4, 5, 7</th>
+                  <td class="py-3 px-4 text-muted">Mirrored + optional 90&deg;/180&deg;/270&deg;</td>
+                  <td class="py-3 px-4 text-muted">Reversed text or sideways mirror</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+              Auto-Crop vs. Expand Canvas
+            </h2>
+            <div class="space-y-4 text-[14px] text-muted leading-relaxed">
+              <div class="border-b border-hairline pb-4">
+                <h3 class="font-bold text-ink mb-1">Auto-Crop (Zoom to Fill) &mdash; Best for Horizons</h3>
+                <p>When straightening a landscape or portrait by 1&deg;&ndash;15&deg;, Auto-Crop mathematically computes the tightest inscribed rectangle so your final image keeps its clean rectangular frame with zero blank corner triangles.</p>
+              </div>
+              <div class="border-b border-hairline pb-4">
+                <h3 class="font-bold text-ink mb-1">Expand Canvas (Fit Full Image) &mdash; Best for Scans &amp; Logos</h3>
+                <p>Preserves 100% of your original edges by expanding the output dimensions to fit the rotated bounding box, filling corner gaps with transparency (PNG/WebP), white, black, or any custom hex color.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-[13px] text-muted leading-relaxed">
+            <p class="font-bold text-ink mb-2">Next Steps in Image &amp; Media Studio:</p>
+            <p>
+              Crop to exact social or passport dimensions with{' '}
+              <a href="/image-tools/image-resizer" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+                Image Resizer &amp; Cropper
+              </a>, hit strict file limits with{' '}
+              <a href="/image-tools/image-compressor" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+                Target-KB Image Compressor
+              </a>, convert to next-gen formats with{' '}
+              <a href="/image-tools/webp-avif-converter" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+                PNG to WebP / AVIF Converter
+              </a>, or verify privacy with{' '}
+              <a href="/image-tools/exif-remover" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+                EXIF Metadata Viewer &amp; Scrubber
+              </a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. FAQ Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-4 border-t border-hairline">
+        <div class="lg:col-span-4 pt-6">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.02] text-ink mb-4">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Direct answers about rotating sideways mobile photos, un-mirroring selfies, 2-point horizon leveling, and local privacy.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 pt-2 divide-y divide-hairline border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Image Tools Section -->
+  <section class="bg-canvas border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-6 mb-10">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">
+            More in Image &amp; Media Studio
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+            Related Image Tools
+          </h2>
+        </div>
+        <a
+          href="/image-tools"
+          class="text-[13px] font-medium text-ink underline underline-offset-4 hover:opacity-60 transition-opacity"
+        >
+          View All Image Tools &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-dashed border-hairline">
+        {relatedLiveTools.slice(0, 3).map((tool) => (
+          <a
+            href={tool.href}
+            class="group p-7 border-r border-b border-dashed border-hairline bg-canvas hover:bg-ink hover:text-canvas transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-medium">{tool.index}</span>
+                <span class="text-xs font-medium uppercase tracking-wider">Open &rarr;</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-[-0.03em] mb-2">{tool.name}</h3>
+              <p class="text-[13px] text-muted group-hover:text-neutral-300 leading-relaxed">
+                {tool.description}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const folderInput = document.getElementById('folder-input');
+    const selectFolderBtn = document.getElementById('select-folder-btn');
+    const rotLeftBtn = document.getElementById('rot-left-btn');
+    const rotRightBtn = document.getElementById('rot-right-btn');
+    const rot180Btn = document.getElementById('rot-180-btn');
+    const flipHBtn = document.getElementById('flip-h-btn');
+    const flipVBtn = document.getElementById('flip-v-btn');
+    const resetTransformBtn = document.getElementById('reset-transform-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const straightenRange = document.getElementById('straighten-range');
+    const exactAngleInput = document.getElementById('exact-angle-input');
+    const nudgeBtns = document.querySelectorAll('.nudge-btn');
+    const edgeModeSelect = document.getElementById('edge-mode-select');
+    const bgFillSelect = document.getElementById('bg-fill-select');
+    const bgFillCustom = document.getElementById('bg-fill-custom');
+    const formatSelect = document.getElementById('format-select');
+    const qualityRange = document.getElementById('quality-range');
+    const qualityValue = document.getElementById('quality-value');
+    const summaryBar = document.getElementById('summary-bar');
+    const summaryCount = document.getElementById('summary-count');
+    const summarySize = document.getElementById('summary-size');
+    const downloadZipBtn = document.getElementById('download-zip-btn');
+    const resultsList = document.getElementById('results-list');
+
+    // Horizon Grid Modal Elements
+    const gridModal = document.getElementById('grid-modal');
+    const gridStage = document.getElementById('grid-stage');
+    const gridPreviewImg = document.getElementById('grid-preview-img');
+    const modalAngleRange = document.getElementById('modal-angle-range');
+    const modalAngleVal = document.getElementById('modal-angle-val');
+    const modalResetBtn = document.getElementById('modal-reset-btn');
+    const modalApplyBtn = document.getElementById('modal-apply-btn');
+    const closeGridBtn = document.getElementById('close-grid-btn');
+    const drawHorizonBtn = document.getElementById('draw-horizon-btn');
+    const horizonHint = document.getElementById('horizon-hint');
+    const holdOriginalBtn = document.getElementById('hold-original-btn');
+    const horizonSvg = document.getElementById('horizon-svg');
+    const horizonLine = document.getElementById('horizon-line');
+    const horizonP1 = document.getElementById('horizon-p1');
+    const horizonP2 = document.getElementById('horizon-p2');
+
+    // Each entry: { file, img, origUrl, rot90: 0|90|180|270, fineAngle: -180..180, flipH: bool, flipV: bool }
+    let entries = [];
+    let processedItems = [];
+    let outputUrls = [];
+
+    // Modal state
+    let activeGridIdx = -1;
+    let drawMode = false;
+    let horizonPt1 = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function resolveMime(selected, fileType) {
+      if (selected !== 'auto') return selected;
+      if (fileType === 'image/png' || fileType === 'image/webp' || fileType === 'image/jpeg') {
+        return fileType;
+      }
+      return 'image/jpeg';
+    }
+
+    function getExtension(mime) {
+      if (mime === 'image/webp') return 'webp';
+      if (mime === 'image/jpeg') return 'jpg';
+      return 'png';
+    }
+
+    function revokeOutputs() {
+      outputUrls.forEach((u) => URL.revokeObjectURL(u));
+      outputUrls = [];
+    }
+
+    function setGlobalAngle(val, triggerRender) {
+      const clamped = Math.max(-180, Math.min(180, Number(val) || 0));
+      exactAngleInput.value = String(Number(clamped.toFixed(1)));
+      straightenRange.value = String(Math.max(-45, Math.min(45, clamped)));
+      entries.forEach((e) => (e.fineAngle = clamped));
+      if (triggerRender && entries.length) processAll();
+    }
+
+    // Global Toolbar Actions
+    rotLeftBtn.addEventListener('click', () => {
+      entries.forEach((e) => (e.rot90 = (e.rot90 + 270) % 360));
+      if (entries.length) processAll();
+    });
+
+    rotRightBtn.addEventListener('click', () => {
+      entries.forEach((e) => (e.rot90 = (e.rot90 + 90) % 360));
+      if (entries.length) processAll();
+    });
+
+    rot180Btn.addEventListener('click', () => {
+      entries.forEach((e) => (e.rot90 = (e.rot90 + 180) % 360));
+      if (entries.length) processAll();
+    });
+
+    flipHBtn.addEventListener('click', () => {
+      entries.forEach((e) => (e.flipH = !e.flipH));
+      if (entries.length) processAll();
+    });
+
+    flipVBtn.addEventListener('click', () => {
+      entries.forEach((e) => (e.flipV = !e.flipV));
+      if (entries.length) processAll();
+    });
+
+    straightenRange.addEventListener('input', () => {
+      exactAngleInput.value = String(Number(straightenRange.value));
+    });
+
+    straightenRange.addEventListener('change', () => {
+      setGlobalAngle(straightenRange.value, true);
+    });
+
+    exactAngleInput.addEventListener('change', () => {
+      setGlobalAngle(exactAngleInput.value, true);
+    });
+
+    nudgeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.getAttribute('data-nudge')) || 0;
+        const next = (Number(exactAngleInput.value) || 0) + delta;
+        setGlobalAngle(next, true);
+      });
+    });
+
+    qualityRange.addEventListener('input', () => {
+      qualityValue.textContent = qualityRange.value + '%';
+    });
+
+    qualityRange.addEventListener('change', () => {
+      if (entries.length) processAll();
+    });
+
+    resetTransformBtn.addEventListener('click', () => {
+      exactAngleInput.value = '0';
+      straightenRange.value = '0';
+      entries.forEach((e) => {
+        e.rot90 = 0;
+        e.fineAngle = 0;
+        e.flipH = false;
+        e.flipV = false;
+      });
+      if (entries.length) processAll();
+    });
+
+    edgeModeSelect.addEventListener('change', () => {
+      if (entries.length) processAll();
+    });
+
+    bgFillSelect.addEventListener('change', () => {
+      bgFillCustom.classList.toggle('hidden', bgFillSelect.value !== 'custom');
+      if (entries.length) processAll();
+    });
+
+    bgFillCustom.addEventListener('change', () => {
+      if (entries.length) processAll();
+    });
+
+    formatSelect.addEventListener('change', () => {
+      qualityRange.disabled = formatSelect.value === 'image/png';
+      if (entries.length) processAll();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      revokeOutputs();
+      entries.forEach((e) => URL.revokeObjectURL(e.origUrl));
+      entries = [];
+      processedItems = [];
+      resultsList.innerHTML = '';
+      summaryBar.classList.add('hidden');
+      exactAngleInput.value = '0';
+      straightenRange.value = '0';
+    });
+
+    // Dropzone, Folder & Paste
+    selectFolderBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      folderInput.click();
+    });
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('bg-neutral-200');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('bg-neutral-200'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('bg-neutral-200');
+      if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.length) {
+        handleFiles(fileInput.files);
+        fileInput.value = '';
+      }
+    });
+    folderInput.addEventListener('change', () => {
+      if (folderInput.files?.length) {
+        handleFiles(folderInput.files);
+        folderInput.value = '';
+      }
+    });
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const pasted = [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) pasted.push(f);
+        }
+      }
+      if (pasted.length) handleFiles(pasted);
+    });
+
+    function loadImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const origUrl = URL.createObjectURL(file);
+        img.onload = () =>
+          resolve({
+            file,
+            img,
+            origUrl,
+            rot90: 0,
+            fineAngle: Number(exactAngleInput.value) || 0,
+            flipH: false,
+            flipV: false,
+          });
+        img.onerror = () => {
+          URL.revokeObjectURL(origUrl);
+          reject(new Error('Invalid image'));
+        };
+        img.src = origUrl;
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const incoming = Array.from(fileList).filter(
+        (f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|avif)$/i.test(f.name)
+      );
+      if (!incoming.length) return;
+      for (const file of incoming) {
+        try {
+          const entry = await loadImageFile(file);
+          entries.push(entry);
+        } catch {
+          // skip unreadable file
+        }
+      }
+      if (entries.length) processAll();
+    }
+
+    // Exact inscribed-viewport zoom factor for any arbitrary angle
+    function computeAutoCropScale(w, h, angleRad) {
+      const cosA = Math.abs(Math.cos(angleRad));
+      const sinA = Math.abs(Math.sin(angleRad));
+      if (sinA < 1e-6) return 1;
+      const scaleW = (w * cosA + h * sinA) / w;
+      const scaleH = (w * sinA + h * cosA) / h;
+      return Math.max(scaleW, scaleH);
+    }
+
+    function renderTransformed(entry) {
+      return new Promise((resolve, reject) => {
+        const { img, file, rot90, fineAngle, flipH, flipV } = entry;
+        const mime = resolveMime(formatSelect.value, file.type);
+        const quality = Number(qualityRange.value) / 100;
+        const edgeMode = edgeModeSelect.value;
+        const fillChoice = bgFillSelect.value;
+        const fillHex = fillChoice === 'custom' ? bgFillCustom.value : fillChoice;
+
+        // Combine rot90 + fineAngle; handle exact multiples of 90° losslessly in dimensions
+        const combinedDeg = (((rot90 + fineAngle) % 360) + 360) % 360;
+        const isExactQuarter = Math.abs(combinedDeg - 90) < 0.01 || Math.abs(combinedDeg - 270) < 0.01;
+        const isExactHalf = Math.abs(combinedDeg) < 0.01 || Math.abs(combinedDeg - 180) < 0.01;
+
+        const baseQuarter = rot90 === 90 || rot90 === 270;
+        const baseW = baseQuarter ? img.naturalHeight : img.naturalWidth;
+        const baseH = baseQuarter ? img.naturalWidth : img.naturalHeight;
+
+        const totalRad = (combinedDeg * Math.PI) / 180;
+        const fineRad = (fineAngle * Math.PI) / 180;
+
+        let outW = baseW;
+        let outH = baseH;
+        let zoom = 1;
+
+        if (isExactQuarter) {
+          outW = img.naturalHeight;
+          outH = img.naturalWidth;
+        } else if (isExactHalf) {
+          outW = img.naturalWidth;
+          outH = img.naturalHeight;
+        } else if (Math.abs(fineAngle) > 0.01) {
+          if (edgeMode === 'expand') {
+            const cosA = Math.abs(Math.cos(totalRad));
+            const sinA = Math.abs(Math.sin(totalRad));
+            outW = Math.round(img.naturalWidth * cosA + img.naturalHeight * sinA);
+            outH = Math.round(img.naturalWidth * sinA + img.naturalHeight * cosA);
+          } else {
+            zoom = computeAutoCropScale(baseW, baseH, fineRad);
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = fillHex === 'transparent' ? '#ffffff' : fillHex;
+          ctx.fillRect(0, 0, outW, outH);
+        } else if (fillHex !== 'transparent') {
+          ctx.fillStyle = fillHex;
+          ctx.fillRect(0, 0, outW, outH);
+        }
+
+        ctx.translate(outW / 2, outH / 2);
+        if (zoom !== 1) ctx.scale(zoom, zoom);
+        ctx.rotate(totalRad);
+        ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+        ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+
+        canvas.toBlob(
+          (blob) => (blob ? resolve({ blob, width: outW, height: outH, mime }) : reject(new Error('Export failed'))),
+          mime,
+          mime === 'image/png' ? undefined : quality
+        );
+      });
+    }
+
+    async function processAll() {
+      revokeOutputs();
+      processedItems = [];
+      resultsList.innerHTML = '';
+
+      if (!entries.length) {
+        summaryBar.classList.add('hidden');
+        return;
+      }
+
+      let totalBytes = 0;
+
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        try {
+          const { blob, width, height, mime } = await renderTransformed(entry);
+          totalBytes += blob.size;
+          const outUrl = URL.createObjectURL(blob);
+          outputUrls.push(outUrl);
+
+          const ext = getExtension(mime);
+          const baseName = entry.file.name.replace(/\.[^/.]+$/, '');
+          const totalAngle = entry.rot90 + entry.fineAngle;
+          const outName = `${baseName}-oriented.${ext}`;
+          processedItems.push({ outName, blob });
+
+          const statusTags = [];
+          if (Math.abs(totalAngle) > 0.01) {
+            statusTags.push(`${totalAngle > 0 ? '+' : ''}${Number(totalAngle.toFixed(1))}°`);
+          }
+          if (entry.flipH) statusTags.push('Mirror H');
+          if (entry.flipV) statusTags.push('Flip V');
+          const statusLabel = statusTags.length ? statusTags.join(' · ') : 'Upright (0°)';
+
+          const row = document.createElement('div');
+          row.className =
+            'border border-hairline bg-canvas p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4';
+
+          row.innerHTML = `
+            <div class="flex items-center gap-4 min-w-0">
+              <img src="${outUrl}" alt="${escapeHtml(baseName)} rotated preview" class="w-16 h-16 object-contain border border-hairline shrink-0 bg-surface" />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="text-[14px] font-bold text-ink truncate">${escapeHtml(outName)}</p>
+                  <span class="border border-hairline bg-surface text-ink text-[11px] font-medium px-2 py-0.5">${statusLabel}</span>
+                </div>
+                <p class="text-[12px] text-muted mt-1">
+                  ${width}&times;${height}px &middot; ${formatBytes(blob.size)} &middot; ${ext.toUpperCase()}
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" data-act="left" data-idx="${i}" class="row-act-btn border border-hairline px-2.5 py-2 text-xs font-medium text-ink hover:border-ink hover:bg-surface cursor-pointer" title="Rotate 90° Left">&larr; 90&deg;</button>
+              <button type="button" data-act="right" data-idx="${i}" class="row-act-btn border border-hairline px-2.5 py-2 text-xs font-medium text-ink hover:border-ink hover:bg-surface cursor-pointer" title="Rotate 90° Right">90&deg; &rarr;</button>
+              <button type="button" data-act="fliph" data-idx="${i}" class="row-act-btn border border-hairline px-2.5 py-2 text-xs font-medium text-ink hover:border-ink hover:bg-surface cursor-pointer" title="Flip Horizontal">Flip H</button>
+              <button type="button" data-act="flipv" data-idx="${i}" class="row-act-btn border border-hairline px-2.5 py-2 text-xs font-medium text-ink hover:border-ink hover:bg-surface cursor-pointer" title="Flip Vertical">Flip V</button>
+              <button type="button" data-act="grid" data-idx="${i}" class="row-act-btn border border-ink px-3 py-2 text-xs font-bold text-ink hover:bg-surface cursor-pointer">Straighten Grid</button>
+              <a
+                href="${outUrl}"
+                download="${escapeHtml(outName)}"
+                class="inline-flex items-center justify-center gap-1.5 bg-ink text-canvas text-[12px] font-medium px-4 py-2 rounded-none hover:bg-neutral-800 transition-colors"
+              >
+                Download &darr;
+              </a>
+              <button type="button" data-act="remove" data-idx="${i}" aria-label="Remove ${escapeHtml(entry.file.name)}" class="row-act-btn border border-hairline px-2.5 py-2 text-xs text-muted hover:border-ink hover:text-ink cursor-pointer">&times;</button>
+            </div>
+          `;
+          resultsList.appendChild(row);
+        } catch {
+          const errRow = document.createElement('div');
+          errRow.className = 'border border-hairline bg-surface p-4 text-[13px] text-ink';
+          errRow.textContent = `Could not process "${entry.file.name}".`;
+          resultsList.appendChild(errRow);
+        }
+      }
+
+      document.querySelectorAll('.row-act-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          const act = btn.getAttribute('data-act');
+          const entry = entries[idx];
+          if (!entry) return;
+          if (act === 'left') {
+            entry.rot90 = (entry.rot90 + 270) % 360;
+            processAll();
+          } else if (act === 'right') {
+            entry.rot90 = (entry.rot90 + 90) % 360;
+            processAll();
+          } else if (act === 'fliph') {
+            entry.flipH = !entry.flipH;
+            processAll();
+          } else if (act === 'flipv') {
+            entry.flipV = !entry.flipV;
+            processAll();
+          } else if (act === 'grid') {
+            openGridModal(idx);
+          } else if (act === 'remove') {
+            URL.revokeObjectURL(entry.origUrl);
+            entries.splice(idx, 1);
+            processAll();
+          }
+        });
+      });
+
+      if (processedItems.length) {
+        summaryCount.textContent = String(processedItems.length);
+        summarySize.textContent = formatBytes(totalBytes);
+        summaryBar.classList.remove('hidden');
+      }
+    }
+
+    // --- Horizon Straighten Grid & 2-Point Auto-Level Logic ---
+    function setDrawMode(enabled) {
+      drawMode = enabled;
+      horizonPt1 = null;
+      horizonSvg.classList.add('hidden');
+      horizonP2.classList.add('hidden');
+      gridStage.classList.toggle('cursor-crosshair', enabled);
+      drawHorizonBtn.className = enabled
+        ? 'border border-ink bg-ink text-canvas font-bold px-3.5 py-1.5 transition-colors cursor-pointer'
+        : 'border border-ink bg-canvas text-ink font-bold px-3.5 py-1.5 hover:bg-ink hover:text-canvas transition-colors cursor-pointer';
+      horizonHint.textContent = enabled
+        ? 'Point 1: Click one end of the tilted horizon or vertical wall edge.'
+        : 'Click two points along a tilted horizon or wall edge.';
+    }
+
+    drawHorizonBtn.addEventListener('click', () => setDrawMode(!drawMode));
+
+    gridStage.addEventListener('click', (e) => {
+      if (!drawMode || activeGridIdx < 0) return;
+      const rect = gridStage.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      if (!horizonPt1) {
+        horizonPt1 = { x, y };
+        horizonP1.setAttribute('cx', String(x));
+        horizonP1.setAttribute('cy', String(y));
+        horizonLine.setAttribute('x1', String(x));
+        horizonLine.setAttribute('y1', String(y));
+        horizonLine.setAttribute('x2', String(x));
+        horizonLine.setAttribute('y2', String(y));
+        horizonP2.classList.add('hidden');
+        horizonSvg.classList.remove('hidden');
+        horizonHint.textContent = 'Point 2: Now click the other end of the same horizon or edge.';
+      } else {
+        const dx = x - horizonPt1.x;
+        const dy = y - horizonPt1.y;
+        if (Math.hypot(dx, dy) < 8) return;
+
+        horizonP2.setAttribute('cx', String(x));
+        horizonP2.setAttribute('cy', String(y));
+        horizonLine.setAttribute('x2', String(x));
+        horizonLine.setAttribute('y2', String(y));
+        horizonP2.classList.remove('hidden');
+
+        // Calculate tilt from nearest horizontal or vertical reference axis
+        let lineDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        let correction = 0;
+        if (Math.abs(lineDeg) <= 45) {
+          correction = -lineDeg;
+        } else if (lineDeg > 135) {
+          correction = -(lineDeg - 180);
+        } else if (lineDeg < -135) {
+          correction = -(lineDeg + 180);
+        } else if (lineDeg > 0) {
+          // Vertical edge (around +90°)
+          correction = -(lineDeg - 90);
+        } else {
+          // Vertical edge (around -90°)
+          correction = -(lineDeg + 90);
+        }
+
+        const currentFine = Number(modalAngleRange.value) || 0;
+        const nextFine = Math.max(-45, Math.min(45, Number((currentFine + correction).toFixed(1))));
+        modalAngleRange.value = String(nextFine);
+        updateModalTransform();
+
+        setTimeout(() => {
+          setDrawMode(false);
+          horizonHint.textContent = `Auto-leveled to ${nextFine > 0 ? '+' : ''}${nextFine.toFixed(1)}°. Click Apply Angle to save.`;
+        }, 350);
+      }
+    });
+
+    function updateModalTransform(showOriginal = false) {
+      const entry = entries[activeGridIdx];
+      if (!entry) return;
+      if (showOriginal) {
+        gridPreviewImg.style.transform = 'none';
+        return;
+      }
+      const fine = Number(modalAngleRange.value);
+      modalAngleVal.textContent = (fine > 0 ? '+' : '') + fine.toFixed(1) + '°';
+      const total = entry.rot90 + fine;
+      const sx = entry.flipH ? -1 : 1;
+      const sy = entry.flipV ? -1 : 1;
+      gridPreviewImg.style.transform = `rotate(${total}deg) scale(${sx}, ${sy})`;
+    }
+
+    function openGridModal(idx) {
+      const entry = entries[idx];
+      if (!entry) return;
+      activeGridIdx = idx;
+      setDrawMode(false);
+      gridPreviewImg.src = entry.origUrl;
+      modalAngleRange.value = String(Math.max(-45, Math.min(45, entry.fineAngle)));
+      updateModalTransform();
+      gridModal.classList.remove('hidden');
+    }
+
+    modalAngleRange.addEventListener('input', () => updateModalTransform(false));
+
+    holdOriginalBtn.addEventListener('pointerdown', () => updateModalTransform(true));
+    holdOriginalBtn.addEventListener('pointerup', () => updateModalTransform(false));
+    holdOriginalBtn.addEventListener('pointerleave', () => updateModalTransform(false));
+
+    modalResetBtn.addEventListener('click', () => {
+      modalAngleRange.value = '0';
+      updateModalTransform(false);
+    });
+
+    modalApplyBtn.addEventListener('click', () => {
+      if (activeGridIdx >= 0 && entries[activeGridIdx]) {
+        entries[activeGridIdx].fineAngle = Number(modalAngleRange.value);
+        gridModal.classList.add('hidden');
+        processAll();
+      }
+    });
+
+    closeGridBtn.addEventListener('click', () => gridModal.classList.add('hidden'));
+    gridModal.addEventListener('click', (e) => {
+      if (e.target === gridModal) gridModal.classList.add('hidden');
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !gridModal.classList.contains('hidden')) {
+        gridModal.classList.add('hidden');
+      }
+    });
+
+    // Zero-Dependency Client-Side ZIP Builder
+    const crcTable = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      crcTable[n] = c >>> 0;
+    }
+
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    async function createZipBlob(items) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+      const usedNames = new Map();
+
+      for (const item of items) {
+        let finalName = item.outName;
+        const count = usedNames.get(finalName) || 0;
+        usedNames.set(finalName, count + 1);
+        if (count > 0) {
+          finalName = finalName.replace(/(\.[^/.]+)$/, `-${count}$1`);
+        }
+
+        const nameBytes = encoder.encode(finalName);
+        const dataBytes = new Uint8Array(await item.blob.arrayBuffer());
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        localHeader.set(nameBytes, 30);
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+        centralParts.push(centralHeader);
+        offset += localHeader.length + size;
+      }
+
+      const centralSize = centralParts.reduce((sum, p) => sum + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, items.length, true);
+      ev.setUint16(10, items.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+    }
+
+    downloadZipBtn.addEventListener('click', async () => {
+      if (!processedItems.length) return;
+      downloadZipBtn.disabled = true;
+      const originalText = downloadZipBtn.textContent;
+      downloadZipBtn.textContent = 'Building ZIP...';
+      try {
+        const zipBlob = await createZipBlob(processedItems);
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = zipUrl;
+        a.download = '300tools-rotated-images.zip';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 5000);
+      } finally {
+        downloadZipBtn.disabled = false;
+        downloadZipBtn.textContent = originalText;
+      }
+    });
+  </script>
+</ImageToolsLayout>
