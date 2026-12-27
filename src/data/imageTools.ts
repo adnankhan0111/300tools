@@ -39,16 +39,19 @@ export const liveImageTools: ImageToolItem[] = [
     description:
       'Inspect hidden GPS coordinates, camera model, and timestamps inside photos, then strip all EXIF metadata losslessly in one click.',
   },
+  {
+    slug: 'webp-avif-converter',
+    index: '[04]',
+    name: 'PNG to WebP / AVIF Batch Converter',
+    shortName: 'WebP / AVIF Converter',
+    href: '/image-tools/webp-avif-converter',
+    tags: 'WebP · AVIF · PNG · JPG · SVG · Batch ZIP',
+    description:
+      'Bulk convert PNG, JPG, and SVG images into lightweight WebP or AVIF assets locally in your browser for faster Core Web Vitals.',
+  },
 ];
 
 export const upcomingImageTools = [
-  {
-    index: '[04]',
-    name: 'PNG to WebP / AVIF Batch Converter',
-    tags: 'Next-Gen Formats · Core Web Vitals',
-    description:
-      'Bulk convert heavy PNG and JPG assets into lightweight WebP files ready for fast websites.',
-  },
   {
     index: '[05]',
     name: 'Image Rotate, Flip & Straighten',
@@ -62,5 +65,12 @@ export const upcomingImageTools = [
     tags: 'CSS / HTML Embed · Instant Copy',
     description:
       'Convert small icons and graphics into Base64 strings and ready-to-paste CSS or HTML data URIs locally.',
+  },
+  {
+    index: '[07]',
+    name: 'Image Color Palette Extractor',
+    tags: 'HEX · RGB · Tailwind · Dominant Colors',
+    description:
+      'Extract dominant color palettes and copy HEX/RGB values from any photo or UI screenshot locally.',
   },
 ];
