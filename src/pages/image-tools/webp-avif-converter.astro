@@ -50,7 +50,7 @@ const toolSchema = {
       '@type': 'WebApplication',
       '@id': 'https://300tools.app/image-tools/webp-avif-converter#app',
       name: '300Tools Free PNG to WebP & AVIF Batch Converter (No Upload)',
-      url: 'https://300tools.app/image-tools/webp-avif-converter',
+      url: 'https://300tools.app/image-tools/webp-avif-converter/',
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'Any (Web Browser)',
       browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
@@ -109,8 +109,8 @@ const toolSchema = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://300tools.app/' },
-        { '@type': 'ListItem', position: 2, name: 'Image & Media Studio', item: 'https://300tools.app/image-tools' },
-        { '@type': 'ListItem', position: 3, name: 'PNG to WebP / AVIF Converter', item: 'https://300tools.app/image-tools/webp-avif-converter' },
+        { '@type': 'ListItem', position: 2, name: 'Image & Media Studio', item: 'https://300tools.app/image-tools/' },
+        { '@type': 'ListItem', position: 3, name: 'PNG to WebP / AVIF Converter', item: 'https://300tools.app/image-tools/webp-avif-converter/' },
       ],
     },
     {
@@ -137,7 +137,7 @@ const toolSchema = {
     <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
       <a href="/" class="hover:text-ink transition-colors">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="/image-tools" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <a href="/image-tools/" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
       <span aria-hidden="true">/</span>
       <span class="text-ink">PNG to WebP &amp; AVIF Converter</span>
     </nav>
@@ -604,14 +604,14 @@ const toolSchema = {
             <p class="font-bold text-ink mb-2">Recommended Local Workflow:</p>
             <p>
               Resize exact dimensions first with{' '}
-              <a href="/image-tools/image-resizer" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              <a href="/image-tools/image-resizer/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
                 Image Resizer &amp; Cropper
               </a>, batch convert to WebP/AVIF here, or hit strict portal KB caps with our{' '}
-              <a href="/image-tools/image-compressor" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              <a href="/image-tools/image-compressor/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
                 Target-KB Image Compressor
               </a>{' '}
               and{' '}
-              <a href="/image-tools/exif-remover" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              <a href="/image-tools/exif-remover/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
                 EXIF Metadata Scrubber
               </a>.
             </p>
@@ -664,7 +664,7 @@ const toolSchema = {
           </h2>
         </div>
         <a
-          href="/image-tools"
+          href="/image-tools/"
           class="text-[13px] font-medium text-ink underline underline-offset-4 hover:opacity-60 transition-opacity"
         >
           View All Image Tools &rarr;

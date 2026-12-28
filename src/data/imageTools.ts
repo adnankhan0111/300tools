@@ -14,7 +14,7 @@ export const liveImageTools: ImageToolItem[] = [
     index: '[01]',
     name: 'Image Compressor & Converter',
     shortName: 'Image Compressor',
-    href: '/image-tools/image-compressor',
+    href: '/image-tools/image-compressor/',
     tags: 'WebP · JPEG · PNG · Target KB · Batch ZIP',
     description:
       'Compress and convert JPG, PNG, and WebP images locally in your browser. Hit exact KB targets, compare before/after, and strip EXIF metadata.',
@@ -24,7 +24,7 @@ export const liveImageTools: ImageToolItem[] = [
     index: '[02]',
     name: 'Image Resizer & Cropper',
     shortName: 'Image Resizer',
-    href: '/image-tools/image-resizer',
+    href: '/image-tools/image-resizer/',
     tags: 'px / cm / in (DPI) · Circle Crop · Presets',
     description:
       'Resize images by exact pixels, cm/mm/inches (DPI), or percentage, and crop to rectangle, circle, or rounded corners locally.',
@@ -34,7 +34,7 @@ export const liveImageTools: ImageToolItem[] = [
     index: '[03]',
     name: 'EXIF Metadata Viewer & Scrubber',
     shortName: 'EXIF Remover',
-    href: '/image-tools/exif-remover',
+    href: '/image-tools/exif-remover/',
     tags: 'GPS Removal · Lossless JPG · Camera Info · Privacy',
     description:
       'Inspect hidden GPS coordinates, camera model, and timestamps inside photos, then strip all EXIF metadata losslessly in one click.',
@@ -44,7 +44,7 @@ export const liveImageTools: ImageToolItem[] = [
     index: '[04]',
     name: 'PNG to WebP / AVIF Batch Converter',
     shortName: 'WebP / AVIF Converter',
-    href: '/image-tools/webp-avif-converter',
+    href: '/image-tools/webp-avif-converter/',
     tags: 'WebP · AVIF · PNG · JPG · SVG · Batch ZIP',
     description:
       'Bulk convert PNG, JPG, and SVG images into lightweight WebP or AVIF assets locally in your browser for faster Core Web Vitals.',
@@ -54,7 +54,7 @@ export const liveImageTools: ImageToolItem[] = [
     index: '[05]',
     name: 'Image Rotate, Flip & Straighten',
     shortName: 'Image Rotator',
-    href: '/image-tools/image-rotator',
+    href: '/image-tools/image-rotator/',
     tags: '90° Rotate · Mirror · Horizon Straighten · Batch ZIP',
     description:
       'Rotate photos 90°/180°, flip horizontally or vertically, and straighten crooked horizons with custom angles 100% locally.',

@@ -10,7 +10,10 @@ interface Props {
 }
 
 const { title, description, schema, currentSlug } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const pathname = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -48,9 +51,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional"
-  rel="stylesheet"
-/>
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional"
+      rel="stylesheet"
+    />
 
     <!-- Structured Data (JSON-LD) -->
     {schema && (
@@ -68,7 +71,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             300Tools
           </a>
           <span class="text-hairline select-none" aria-hidden="true">/</span>
-          <a href="/image-tools" class="text-sm sm:text-base font-semibold tracking-[-0.02em] text-ink">
+          <a href="/image-tools/" class="text-sm sm:text-base font-semibold tracking-[-0.02em] text-ink">
             Image Studio
           </a>
         </div>
@@ -76,7 +79,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <!-- Image Hub Navigation -->
         <nav aria-label="Image Studio Navigation" class="hidden md:flex items-center gap-7 text-[14px] font-medium text-ink">
           <a
-            href="/image-tools"
+            href="/image-tools/"
             class:list={[
               'hover:opacity-50 transition-opacity',
               !currentSlug && 'underline underline-offset-8 decoration-ink',
@@ -121,7 +124,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-hairline/70">
           <!-- Column 1: Hub Identity -->
           <div class="md:col-span-5">
-            <a href="/image-tools" class="text-lg font-bold tracking-[-0.04em] text-ink">
+            <a href="/image-tools/" class="text-lg font-bold tracking-[-0.04em] text-ink">
               300Tools / Image &amp; Media Studio
             </a>
             <p class="mt-3 text-[13px] leading-relaxed text-muted max-w-sm">
@@ -136,7 +139,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             </p>
             <ul class="space-y-2.5 text-[13px] text-muted">
               <li>
-                <a href="/image-tools" class="hover:text-ink transition-colors">
+                <a href="/image-tools/" class="hover:text-ink transition-colors">
                   Image &amp; Media Studio Hub
                 </a>
               </li>
@@ -157,10 +160,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             </p>
             <ul class="space-y-2.5 text-[13px] text-muted">
               <li><a href="/" class="hover:text-ink transition-colors">Home</a></li>
-              <li><a href="/about" class="hover:text-ink transition-colors">About</a></li>
-              <li><a href="/contact" class="hover:text-ink transition-colors">Contact &amp; Tool Requests</a></li>
-              <li><a href="/privacy-policy" class="hover:text-ink transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms" class="hover:text-ink transition-colors">Terms of Service</a></li>
+              <li><a href="/about/" class="hover:text-ink transition-colors">About</a></li>
+              <li><a href="/contact/" class="hover:text-ink transition-colors">Contact &amp; Tool Requests</a></li>
+              <li><a href="/privacy-policy/" class="hover:text-ink transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms/" class="hover:text-ink transition-colors">Terms of Service</a></li>
             </ul>
           </div>
         </div>

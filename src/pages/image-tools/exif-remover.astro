@@ -45,7 +45,7 @@ const toolSchema = {
       '@type': 'WebApplication',
       '@id': 'https://300tools.app/image-tools/exif-remover#app',
       name: '300Tools Free EXIF Viewer & Metadata Remover (No Upload)',
-      url: 'https://300tools.app/image-tools/exif-remover',
+      url: 'https://300tools.app/image-tools/exif-remover/',
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'Any (Web Browser)',
       browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
@@ -102,8 +102,8 @@ const toolSchema = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://300tools.app/' },
-        { '@type': 'ListItem', position: 2, name: 'Image & Media Studio', item: 'https://300tools.app/image-tools' },
-        { '@type': 'ListItem', position: 3, name: 'EXIF Viewer & Metadata Remover', item: 'https://300tools.app/image-tools/exif-remover' },
+        { '@type': 'ListItem', position: 2, name: 'Image & Media Studio', item: 'https://300tools.app/image-tools/' },
+        { '@type': 'ListItem', position: 3, name: 'EXIF Viewer & Metadata Remover', item: 'https://300tools.app/image-tools/exif-remover/' },
       ],
     },
     {
@@ -130,7 +130,7 @@ const toolSchema = {
     <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
       <a href="/" class="hover:text-ink transition-colors">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="/image-tools" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <a href="/image-tools/" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
       <span aria-hidden="true">/</span>
       <span class="text-ink">EXIF Viewer &amp; Metadata Remover</span>
     </nav>
@@ -306,11 +306,11 @@ const toolSchema = {
           </div>
           <p class="mt-4 text-[13px] text-muted leading-relaxed">
             Need smaller file sizes or exact dimensions after removing metadata? Pair this with our{' '}
-            <a href="/image-tools/image-compressor" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+            <a href="/image-tools/image-compressor/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
               Target-KB Image Compressor
             </a>{' '}
             or{' '}
-            <a href="/image-tools/image-resizer" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+            <a href="/image-tools/image-resizer/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
               Image Resizer &amp; Cropper
             </a>.
           </p>
@@ -493,7 +493,7 @@ const toolSchema = {
           </h2>
         </div>
         <a
-          href="/image-tools"
+          href="/image-tools/"
           class="text-[13px] font-medium text-ink underline underline-offset-4 hover:opacity-60 transition-opacity"
         >
           View All Image Tools &rarr;
@@ -501,7 +501,7 @@ const toolSchema = {
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-dashed border-hairline">
-        {relatedLiveTools.map((tool) => (
+        {relatedLiveTools.slice(0, 3).map((tool) => (
           <a
             href={tool.href}
             class="group p-7 border-r border-b border-dashed border-hairline bg-canvas hover:bg-ink hover:text-canvas transition-colors flex flex-col justify-between"
