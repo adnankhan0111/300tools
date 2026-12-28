@@ -59,16 +59,19 @@ export const liveImageTools: ImageToolItem[] = [
     description:
       'Rotate photos 90°/180°, flip horizontally or vertically, and straighten crooked horizons with custom angles 100% locally.',
   },
+  {
+    slug: 'images-to-pdf',
+    index: '[06]',
+    name: 'Images to PDF (JPG / PNG to PDF)',
+    shortName: 'Images to PDF',
+    href: '/image-tools/images-to-pdf/',
+    tags: 'Multi-Page PDF · A4 / Letter · Drag Reorder · Zero Uploads',
+    description:
+      'Combine multiple JPG, PNG, and WebP photos into a clean, print-ready PDF document locally with custom page sizes, margins, and compression.',
+  },
 ];
 
 export const upcomingImageTools = [
-  {
-    index: '[06]',
-    name: 'Images to PDF (JPG / PNG to PDF)',
-    tags: 'Multi-Page PDF · A4 / Letter · Drag Reorder',
-    description:
-      'Combine multiple JPG, PNG, and WebP photos into a clean, print-ready PDF document locally with zero file uploads.',
-  },
   {
     index: '[07]',
     name: 'JPG ↔ PNG Instant Converter',
@@ -82,5 +85,12 @@ export const upcomingImageTools = [
     tags: 'Side-by-Side · Vertical · ID Front & Back',
     description:
       'Stitch two or more photos horizontally or vertically—ideal for ID card front/back scans, comparisons, and screenshots.',
+  },
+  {
+    index: '[09]',
+    name: 'Blur, Pixelate & Redact Image',
+    tags: 'Hide Faces · Redact Text · Privacy Brush',
+    description:
+      'Blur or pixelate sensitive faces, phone numbers, addresses, and license plates on photos locally before sharing.',
   },
 ];
