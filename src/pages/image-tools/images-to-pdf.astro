@@ -220,15 +220,26 @@ const toolSchema = {
       <!-- Left Column: Dropzone + Live Paper Preview Page Grid (8 cols) -->
       <div class="lg:col-span-8 space-y-6">
         <!-- Upload Dropzone -->
-        <div
+    <div
           id="pdf-dropzone"
           class="border-2 border-dashed border-hairline bg-surface p-8 sm:p-10 text-center transition-colors cursor-pointer hover:border-ink"
-          role="button"
-          tabindex="0"
-          aria-label="Drop JPG, PNG, or WebP images here or click to select files"
         >
-          <input id="pdf-file-input" type="file" accept="image/*" multiple class="sr-only" />
-          <input id="pdf-folder-input" type="file" webkitdirectory multiple class="sr-only" />
+          <input
+            id="pdf-file-input"
+            type="file"
+            accept="image/*"
+            multiple
+            aria-label="Select image files to convert to PDF"
+            class="hidden"
+          />
+          <input
+            id="pdf-folder-input"
+            type="file"
+            webkitdirectory
+            multiple
+            aria-label="Select a folder of images to convert to PDF"
+            class="hidden"
+          />
 
           <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted mb-2">
             Drop JPG, PNG, WebP, AVIF, BMP, GIF or SVG &middot; Or Paste with Ctrl+V
