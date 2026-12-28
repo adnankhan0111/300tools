@@ -1,9 +1,9 @@
 ---
 import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
-import { liveImageTools } from '../../data/imageTools';
+import { liveImageTools , getRelatedImageTools } from '../../data/imageTools';
 
 const CURRENT_SLUG = 'image-rotator';
-const relatedLiveTools = liveImageTools.filter((t) => t.slug !== CURRENT_SLUG);
+const relatedLiveTools = getRelatedImageTools(CURRENT_SLUG, 3);
 
 const faqs = [
   {

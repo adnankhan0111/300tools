@@ -6,6 +6,7 @@ export interface ImageToolItem {
   href: string;
   tags: string;
   description: string;
+  relatedSlugs?: string[];
 }
 
 export const liveImageTools: ImageToolItem[] = [
@@ -18,6 +19,7 @@ export const liveImageTools: ImageToolItem[] = [
     tags: 'WebP · JPEG · PNG · Target KB · Batch ZIP',
     description:
       'Compress and convert JPG, PNG, and WebP images locally in your browser. Hit exact KB targets, compare before/after, and strip EXIF metadata.',
+    relatedSlugs: ['webp-avif-converter', 'image-resizer', 'jpg-png-converter'],
   },
   {
     slug: 'image-resizer',
@@ -28,6 +30,7 @@ export const liveImageTools: ImageToolItem[] = [
     tags: 'px / cm / in (DPI) · Circle Crop · Presets',
     description:
       'Resize images by exact pixels, cm/mm/inches (DPI), or percentage, and crop to rectangle, circle, or rounded corners locally.',
+    relatedSlugs: ['image-rotator', 'image-compressor', 'images-to-pdf'],
   },
   {
     slug: 'exif-remover',
@@ -38,6 +41,7 @@ export const liveImageTools: ImageToolItem[] = [
     tags: 'GPS Removal · Lossless JPG · Camera Info · Privacy',
     description:
       'Inspect hidden GPS coordinates, camera model, and timestamps inside photos, then strip all EXIF metadata losslessly in one click.',
+    relatedSlugs: ['image-compressor', 'images-to-pdf', 'image-rotator'],
   },
   {
     slug: 'webp-avif-converter',
@@ -48,6 +52,7 @@ export const liveImageTools: ImageToolItem[] = [
     tags: 'WebP · AVIF · PNG · JPG · SVG · Batch ZIP',
     description:
       'Bulk convert PNG, JPG, and SVG images into lightweight WebP or AVIF assets locally in your browser for faster Core Web Vitals.',
+    relatedSlugs: ['jpg-png-converter', 'image-compressor', 'image-resizer'],
   },
   {
     slug: 'image-rotator',
@@ -58,6 +63,7 @@ export const liveImageTools: ImageToolItem[] = [
     tags: '90° Rotate · Mirror · Horizon Straighten · Batch ZIP',
     description:
       'Rotate photos 90°/180°, flip horizontally or vertically, and straighten crooked horizons with custom angles 100% locally.',
+    relatedSlugs: ['image-resizer', 'images-to-pdf', 'exif-remover'],
   },
   {
     slug: 'images-to-pdf',
@@ -68,6 +74,7 @@ export const liveImageTools: ImageToolItem[] = [
     tags: 'Multi-Page PDF · A4 / Letter · Target KB · 2-Up ID',
     description:
       'Combine multiple JPG, PNG, and WebP photos into a clean, print-ready PDF locally with drag reorder, 2-up ID mode, and target KB/MB compression.',
+    relatedSlugs: ['image-compressor', 'image-rotator', 'jpg-png-converter'],
   },
   {
     slug: 'jpg-png-converter',
@@ -78,8 +85,57 @@ export const liveImageTools: ImageToolItem[] = [
     tags: 'PNG to JPG · JPG to PNG · Matte Fill · Batch ZIP',
     description:
       'Convert between JPG and PNG locally in one click with custom transparency matte fill, optional white-background cutout, and batch ZIP export.',
+    relatedSlugs: ['webp-avif-converter', 'image-compressor', 'images-to-pdf'],
   },
 ];
+
+/**
+ * Returns `count` related live tools using a Hybrid Semantic + Circular Ring strategy:
+ * 1. Top curated workflow match (`relatedSlugs[0]`) for visitor relevance.
+ * 2. Circular Next & Prev neighbors so every tool (including the newest launch)
+ *    receives guaranteed internal links—Tool [01] automatically links to Tool [N].
+ * 3. Remaining curated slugs / forward ring fallback if `count > 3`.
+ */
+export function getRelatedImageTools(currentSlug: string, count = 3): ImageToolItem[] {
+  const total = liveImageTools.length;
+  if (total <= 1) return [];
+
+  const idx = liveImageTools.findIndex((t) => t.slug === currentSlug);
+  if (idx === -1) return liveImageTools.slice(0, count);
+
+  const current = liveImageTools[idx];
+  const picked: ImageToolItem[] = [];
+  const seen = new Set<string>([currentSlug]);
+
+  const addTool = (tool?: ImageToolItem) => {
+    if (!tool || seen.has(tool.slug) || picked.length >= count) return;
+    seen.add(tool.slug);
+    picked.push(tool);
+  };
+
+  const curated = (current.relatedSlugs ?? [])
+    .map((slug) => liveImageTools.find((t) => t.slug === slug))
+    .filter((t): t is ImageToolItem => Boolean(t));
+
+  // Slot 1: Primary semantic workflow match
+  addTool(curated[0]);
+
+  // Slots 2 & 3: Guaranteed bidirectional ring neighbors (eliminates orphans as hub scales)
+  addTool(liveImageTools[(idx + 1) % total]);
+  addTool(liveImageTools[(idx - 1 + total) % total]);
+
+  // Additional curated matches (if count > 3 or a curated slot overlapped with a neighbor)
+  for (const tool of curated.slice(1)) {
+    addTool(tool);
+  }
+
+  // Fallback ring walk to fill any remaining slots
+  for (let step = 2; step < total && picked.length < count; step++) {
+    addTool(liveImageTools[(idx + step) % total]);
+  }
+
+  return picked;
+}
 
 export const upcomingImageTools = [
   {

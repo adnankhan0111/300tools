@@ -1,0 +1,72 @@
+---
+import { getRelatedImageTools, upcomingImageTools } from '../data/imageTools';
+
+interface Props {
+  currentSlug: string;
+  count?: number;
+}
+
+const { currentSlug, count = 3 } = Astro.props;
+const relatedLiveTools = getRelatedImageTools(currentSlug, count);
+---
+
+<section class="bg-canvas border-t border-hairline/70">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          More in Image &amp; Media Studio
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+          Related Image Tools
+        </h2>
+      </div>
+      <a
+        href="/image-tools/"
+        class="inline-flex items-center gap-2 text-[13px] font-medium text-ink underline underline-offset-4 hover:opacity-60 transition-opacity"
+      >
+        <span>View All Image Tools</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-dashed border-hairline">
+      {relatedLiveTools.map((tool) => (
+        <a
+          href={tool.href}
+          class="group p-7 border-r border-b border-dashed border-hairline bg-canvas hover:bg-ink hover:text-canvas transition-colors flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-medium">{tool.index}</span>
+              <span class="text-xs font-medium uppercase tracking-wider">Open &rarr;</span>
+            </div>
+            <h3 class="text-xl font-bold tracking-[-0.03em] mb-2">{tool.name}</h3>
+            <p class="text-[11px] font-medium opacity-75 mb-3">{tool.tags}</p>
+            <p class="text-[13px] text-muted group-hover:text-neutral-300 leading-relaxed">
+              {tool.description}
+            </p>
+          </div>
+        </a>
+      ))}
+
+      {relatedLiveTools.length < count &&
+        upcomingImageTools.slice(0, count - relatedLiveTools.length).map((item) => (
+          <article class="p-7 border-r border-b border-dashed border-hairline bg-surface flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-medium text-ink">{item.index}</span>
+                <span class="text-[11px] font-medium uppercase tracking-wider text-muted">
+                  Coming Next
+                </span>
+              </div>
+              <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-2">{item.name}</h3>
+              <p class="text-[13px] text-muted leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          </article>
+        ))}
+    </div>
+  </div>
+</section>

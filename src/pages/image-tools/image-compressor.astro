@@ -1,9 +1,9 @@
 ---
 import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
-import { liveImageTools, upcomingImageTools } from '../../data/imageTools';
+import { liveImageTools, upcomingImageTools, getRelatedImageTools } from '../../data/imageTools';
 
 const CURRENT_SLUG = 'image-compressor';
-const relatedLiveTools = liveImageTools.filter((t) => t.slug !== CURRENT_SLUG);
+const relatedLiveTools = getRelatedImageTools(CURRENT_SLUG, 3);
 
 const faqs = [
   {
