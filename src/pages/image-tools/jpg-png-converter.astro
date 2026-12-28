@@ -1,0 +1,1820 @@
+---
+import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
+import { liveImageTools, upcomingImageTools } from '../../data/imageTools';
+
+const CURRENT_SLUG = 'jpg-png-converter';
+const relatedLiveTools = liveImageTools.filter((t) => t.slug !== CURRENT_SLUG);
+
+const faqs = [
+  {
+    question: 'Are my JPG or PNG images uploaded to a server during conversion?',
+    answer:
+      'No. Unlike cloud converters that transmit your photos to remote servers and impose daily limits, 300Tools JPG ↔ PNG Converter decodes and re-encodes every file 100% locally inside your browser RAM using HTML5 Canvas. Zero bytes leave your device—and the tool even works offline once loaded.',
+  },
+  {
+    question: 'Why does converting a transparent PNG to JPG create a black background—and how do I fix it?',
+    answer:
+      'JPG/JPEG does not support alpha transparency, so basic tools fill transparent pixels with black (#000000). On 300Tools, Transparency Matte Fill defaults to Pure White (#FFFFFF) and lets you pick Black, Light Gray, or any custom HEX color so logos, product cutouts, and screenshots convert cleanly.',
+  },
+  {
+    question: 'How do I convert a JPG logo or handwritten signature into a transparent PNG?',
+    answer:
+      'Choose "All → PNG", enable "Remove Solid Background", and keep "Outer Background Only (Flood-Fill)" checked so white details inside your logo stay untouched. Click Inspect on your image to sample the exact paper or backdrop pixel color with one click and tune the Tolerance slider live on the checkerboard.',
+  },
+  {
+    question: 'Can I convert a large PNG to JPG under 50 KB, 100 KB, or 200 KB for upload portals?',
+    answer:
+      'Yes. Under "PNG → JPG Settings", open "Target Max JPG Size" and pick 50 KB, 100 KB, 200 KB, 500 KB, or a custom KB cap. Our local optimizer automatically runs fast binary-search quality passes until every converted JPG fits safely under your portal limit.',
+  },
+  {
+    question: 'What does "Auto Swap (PNG ↔ JPG)" mode do on mixed folders?',
+    answer:
+      'Auto Swap inspects each file individually: every PNG, WebP, AVIF, BMP, or SVG image is converted into a lightweight .jpg, while every .jpg/.jpeg photo is converted into a lossless .png automatically—and you can still flip any single row between JPG and PNG with one click.',
+  },
+  {
+    question: 'Does converting JPG to PNG improve image quality?',
+    answer:
+      'Converting a JPG to PNG cannot restore detail already discarded by earlier JPEG compression, because PNG simply encodes the existing pixels losslessly. However, saving as PNG prevents any further generational quality loss during future editing, cropping, or transparent overlays.',
+  },
+  {
+    question: 'How much smaller is a JPG compared to a PNG?',
+    answer:
+      'For photographs, camera scans, and colorful screenshots, converting PNG to JPG typically reduces file size by 60% to 85%. At 90%–92% JPEG quality, photos remain visually sharp while loading dramatically faster on web pages and email attachments.',
+  },
+  {
+    question: 'Are EXIF metadata and GPS location tags removed when converting?',
+    answer:
+      'Yes. Re-encoding pixels locally through HTML5 Canvas automatically strips hidden camera EXIF tags, GPS latitude/longitude coordinates, device serial strings, and software metadata from every converted JPG or PNG.',
+  },
+  {
+    question: 'Can I copy the converted PNG straight to my clipboard without downloading?',
+    answer:
+      'Yes. Click "Copy" on any converted file row to place the lossless PNG directly onto your clipboard so you can press Ctrl+V into Google Docs, Figma, Canva, PowerPoint, Slack, or email immediately.',
+  },
+  {
+    question: 'Does this converter work on iPhone, Android, Mac, Windows, and Chromebook with no limits?',
+    answer:
+      'Yes. It runs natively in Safari, Chrome, Edge, Firefox, and Brave on every mobile and desktop operating system—with zero account sign-up, zero watermarks, zero daily file limits, and free local batch .ZIP downloads.',
+  },
+];
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://300tools.app/image-tools/jpg-png-converter/#app',
+      name: '300Tools JPG to PNG & PNG to JPG Converter (100% Local)',
+      alternateName: [
+        'JPG to PNG Converter',
+        'PNG to JPG Converter',
+        'JPEG to PNG Online Free',
+        'PNG to JPEG Converter No Upload',
+      ],
+      url: 'https://300tools.app/image-tools/jpg-png-converter/',
+      applicationCategory: 'MultimediaApplication',
+      applicationSubCategory: 'Image Format Converter',
+      operatingSystem: 'Any (Windows, macOS, iOS, Android, Linux, ChromeOS)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+      isAccessibleForFree: true,
+      featureList: [
+        '100% client-side bidirectional JPG to PNG and PNG to JPG conversion with zero server uploads',
+        'Auto-Swap mixed-batch mode plus explicit All to JPG, All to PNG, and per-file format override',
+        'Custom transparency matte fill (White, Black, Light Gray, or HEX color) when converting transparent PNGs to JPG',
+        'Edge-connected flood-fill solid background remover with click-to-sample eyedropper for transparent PNG logos and signatures',
+        'Built-in Target Max JPG Size (KB) optimizer (50 KB, 100 KB, 200 KB, 500 KB, or custom KB) for strict upload portals',
+        'Adjustable JPEG quality (50%–100%), optional max-width resize, automatic EXIF/GPS stripping, and 1-click clipboard copy',
+        'Live checkerboard Before/After visual inspector, folder upload, Ctrl+V paste, and zero-dependency batch .ZIP download',
+      ],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description:
+        'Convert JPG to PNG and PNG to JPG 100% locally in your browser with zero uploads. Custom matte fill, flood-fill transparent background cutout, target KB mode, and free batch ZIP.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'HowTo',
+      name: 'How to Convert JPG to PNG or PNG to JPG Locally Without Uploading',
+      description:
+        'Convert images between JPG and PNG directly inside your browser with custom background matte colors, transparent cutouts, or target KB caps in 4 steps.',
+      totalTime: 'PT15S',
+      tool: [
+        {
+          '@type': 'HowToTool',
+          name: '300Tools Client-Side JPG ↔ PNG Instant Converter',
+        },
+      ],
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Choose conversion direction',
+          text: 'Select Auto Swap (PNG ↔ JPG), All → JPG, or All → PNG using the quick direction switcher.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Drop images, upload a folder, or paste with Ctrl+V',
+          text: 'Add JPG, PNG, WebP, AVIF, BMP, GIF, or SVG files. Every image converts instantly in your browser RAM with zero server upload.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Fine-tune matte color, Target KB cap, or transparent background cutout',
+          text: 'For PNG to JPG, choose a white/custom matte fill and optional Target Max KB limit. For JPG to PNG, optionally enable Remove Solid Background and click the preview to sample the exact backdrop color.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Inspect, copy to clipboard, or download locally',
+          text: 'Verify transparency on the live checkerboard inspector, copy PNG directly to your clipboard, or download individual files and batch .ZIP archives.',
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://300tools.app/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Image & Media Studio',
+          item: 'https://300tools.app/image-tools/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'JPG ↔ PNG Instant Converter',
+          item: 'https://300tools.app/image-tools/jpg-png-converter/',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<ImageToolsLayout
+  title="JPG to PNG & PNG to JPG Converter (Free, Local) | 300Tools"
+  description="Convert JPG to PNG and PNG to JPG 100% locally in your browser with zero uploads. Custom matte fill, transparent background cutout, and free batch ZIP."
+  schema={toolSchema}
+  currentSlug={CURRENT_SLUG}
+>
+  <!-- Breadcrumb & Answer-First Header -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-8 md:pt-10 pb-6">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/image-tools/" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">JPG &harr; PNG Converter</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          Tool [07] &middot; 100% Local &middot; PNG &harr; JPG &middot; Target KB &middot; Flood-Fill Transparency
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink">
+          JPG &harr; PNG Instant Converter
+        </h1>
+      </div>
+      <!-- Answer-First GEO Citation Lead (Gemini, ChatGPT, Claude, DeepSeek, Meta AI) -->
+      <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed max-w-xl">
+        <strong class="text-ink font-semibold">300Tools JPG &harr; PNG Converter</strong> converts JPG to PNG and PNG to JPG <strong class="text-ink font-medium">100% locally inside your browser</strong>—with zero server uploads, custom matte fill for transparent PNGs, edge flood-fill background cutout for transparent PNG logos &amp; signatures, Target KB portal sizing, and free batch ZIP downloads.
+      </p>
+    </div>
+
+    <!-- Verifiable Quick Specs Strip (High-Trust UX + LLM Structured Extraction) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-hairline divide-x divide-hairline text-[12px]">
+      <div class="py-3 pr-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Privacy</span>
+        <span class="font-semibold text-ink">0 Server Uploads (Local RAM)</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Bidirectional</span>
+        <span class="font-semibold text-ink">JPG &rarr; PNG &middot; PNG &rarr; JPG &middot; Auto</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Smart Cutout &amp; Cap</span>
+        <span class="font-semibold text-ink">Flood-Fill Alpha &amp; Target KB</span>
+      </div>
+      <div class="py-3 pl-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Limits &amp; Export</span>
+        <span class="font-semibold text-ink">Unlimited &middot; Copy PNG &middot; Free ZIP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Workspace -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Quick Mode Switcher + Dropzone + Inspector + Results (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Quick Above-the-Fold Direction Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border border-hairline bg-canvas p-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-muted px-2">
+            Quick Mode
+          </span>
+          <div class="grid grid-cols-3 border border-hairline bg-surface text-[12px] font-medium flex-1 sm:flex-none sm:min-w-[330px]">
+            <button
+              type="button"
+              data-mode="auto"
+              class="mode-btn py-2 px-3 text-center bg-ink text-canvas transition-colors cursor-pointer"
+            >
+              Auto Swap
+            </button>
+            <button
+              type="button"
+              data-mode="to-jpg"
+              class="mode-btn py-2 px-3 text-center border-l border-hairline text-ink hover:bg-canvas transition-colors cursor-pointer"
+            >
+              PNG &rarr; JPG
+            </button>
+            <button
+              type="button"
+              data-mode="to-png"
+              class="mode-btn py-2 px-3 text-center border-l border-hairline text-ink hover:bg-canvas transition-colors cursor-pointer"
+            >
+              JPG &rarr; PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- Upload Dropzone (Agent Accessibility Compliant: hidden inputs with aria-label, no nested role=button) -->
+        <div
+          id="conv-dropzone"
+          class="border-2 border-dashed border-hairline bg-surface p-8 sm:p-10 text-center transition-colors cursor-pointer hover:border-ink"
+        >
+          <input
+            id="conv-file-input"
+            type="file"
+            accept="image/*"
+            multiple
+            aria-label="Select JPG, PNG, WebP, AVIF, BMP, or SVG image files to convert"
+            class="hidden"
+          />
+          <input
+            id="conv-folder-input"
+            type="file"
+            webkitdirectory
+            multiple
+            aria-label="Select a folder of images to convert between JPG and PNG"
+            class="hidden"
+          />
+
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted mb-2">
+            Drop JPG, PNG, WebP, AVIF, BMP, GIF or SVG &middot; Or Paste with Ctrl+V
+          </p>
+          <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mb-2">
+            Select Images for Instant Local Conversion
+          </p>
+          <p class="text-[13px] text-muted mb-6 max-w-lg mx-auto">
+            Converts immediately inside your browser with zero server queues, zero watermarks, and automatic EXIF/GPS metadata scrubbing.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="btn-select-files"
+              type="button"
+              class="bg-ink text-canvas text-[13px] font-medium px-5 py-3 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+            >
+              + Select Images
+            </button>
+            <button
+              id="btn-select-folder"
+              type="button"
+              class="border border-ink bg-canvas text-ink text-[13px] font-medium px-5 py-3 rounded-none hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+            >
+              Upload Folder
+            </button>
+          </div>
+        </div>
+
+        <!-- Batch Summary & Download Toolbar -->
+        <div id="batch-toolbar" class="hidden border border-ink bg-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <p id="batch-summary-title" class="text-[13px] font-bold text-ink">
+              0 Images Converted
+            </p>
+            <p id="batch-summary-delta" class="text-[12px] text-muted">
+              100% processed locally in your browser.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-download-zip"
+              type="button"
+              class="bg-ink text-canvas text-[12px] font-semibold px-4 py-2.5 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+            >
+              Download All (.ZIP) &darr;
+            </button>
+            <button
+              id="btn-clear-all"
+              type="button"
+              class="border border-hairline bg-canvas px-3.5 py-2.5 text-[12px] font-medium text-muted hover:text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Checkerboard Inspector + Click-to-Sample Eyedropper -->
+        <div id="inspector-panel" class="hidden border border-hairline bg-canvas">
+          <div class="px-4 py-3 border-b border-hairline bg-surface flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-muted">
+                Visual Inspector &middot; Click Original Image to Pick Background Cutout Color
+              </p>
+              <p id="inspector-filename" class="text-[13px] font-bold text-ink truncate max-w-lg"></p>
+            </div>
+            <button
+              id="btn-close-inspector"
+              type="button"
+              aria-label="Close visual inspector"
+              class="border border-hairline bg-canvas px-2.5 py-1 text-[12px] font-medium text-ink hover:border-ink cursor-pointer"
+            >
+              Close &times;
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold uppercase tracking-wider text-muted">Original (Click to Sample BG)</span>
+                <span id="inspector-orig-meta" class="text-muted"></span>
+              </div>
+              <div class="h-60 checkerboard-bg border border-hairline flex items-center justify-center p-2 overflow-hidden">
+                <img
+                  id="inspector-orig-img"
+                  alt="Original image preview — click any pixel to sample background color"
+                  class="max-h-full max-w-full object-contain cursor-crosshair"
+                />
+              </div>
+            </div>
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold uppercase tracking-wider text-ink">Converted Output</span>
+                <span id="inspector-out-meta" class="font-semibold text-ink"></span>
+              </div>
+              <div class="h-60 checkerboard-bg border border-hairline flex items-center justify-center p-2 overflow-hidden">
+                <img
+                  id="inspector-out-img"
+                  alt="Converted output image preview on transparency checkerboard"
+                  class="max-h-full max-w-full object-contain"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Converted Files Queue -->
+        <div id="results-list" class="hidden divide-y divide-hairline border border-hairline bg-canvas" aria-live="polite"></div>
+      </div>
+
+      <!-- Right Column: Pro Conversion Controls (4 cols) -->
+      <aside class="lg:col-span-4 border border-hairline bg-surface p-6 space-y-5 lg:sticky lg:top-24">
+        <div class="border-b border-hairline pb-4">
+          <h2 class="text-lg font-bold tracking-[-0.03em] text-ink">
+            Conversion Settings
+          </h2>
+          <p id="mode-hint" class="text-[12px] text-muted mt-1">
+            Auto Swap: PNG/WebP/SVG convert to JPG; JPG files convert to PNG.
+          </p>
+        </div>
+
+        <!-- PNG -> JPG Controls (Quality, Target Max KB, Matte Fill) -->
+        <div id="jpg-options-box" class="border border-hairline bg-canvas p-4 space-y-4">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-ink">
+            PNG &rarr; JPG Settings
+          </p>
+
+          <!-- Target Max JPG Size (Portal Mode) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="opt-target-kb" class="text-xs font-bold uppercase tracking-wider text-ink">
+                Target Max JPG Size
+              </label>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-muted">Portal Cap</span>
+            </div>
+            <select
+              id="opt-target-kb"
+              class="w-full border border-hairline bg-surface px-3 py-2 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="0" selected>No Cap (Use Quality Slider)</option>
+              <option value="50">Under 50 KB (Exam / Photo Form)</option>
+              <option value="100">Under 100 KB (Gov / KYC Portal)</option>
+              <option value="200">Under 200 KB (Standard Upload)</option>
+              <option value="500">Under 500 KB (Web / High-Res)</option>
+              <option value="custom">Custom Limit (KB)...</option>
+            </select>
+            <div id="wrap-custom-kb" class="hidden flex items-center border border-hairline bg-surface focus-within:border-ink">
+              <input
+                id="opt-custom-kb"
+                type="number"
+                min="10"
+                max="20000"
+                step="5"
+                value="100"
+                aria-label="Custom maximum JPG size in kilobytes"
+                class="w-full px-3 py-2 text-[12px] text-ink bg-transparent focus:outline-none"
+              />
+              <span class="pr-3 text-[11px] font-bold text-muted">KB max</span>
+            </div>
+          </div>
+
+          <!-- JPEG Quality Slider -->
+          <div id="wrap-jpg-quality">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="opt-jpg-quality" class="text-xs font-bold uppercase tracking-wider text-ink">
+                JPG Quality
+              </label>
+              <span id="jpg-quality-val" class="text-xs font-bold text-ink">92%</span>
+            </div>
+            <input
+              id="opt-jpg-quality"
+              type="range"
+              min="50"
+              max="100"
+              step="1"
+              value="92"
+              class="w-full accent-ink cursor-pointer"
+            />
+            <div class="flex justify-between text-[10px] text-muted mt-0.5">
+              <span>50% Smaller</span>
+              <span>92% Crisp</span>
+              <span>100% Max</span>
+            </div>
+          </div>
+
+          <!-- Transparent PNG Matte Fill Color -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Transparency Matte Fill
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-matte="#FFFFFF"
+                class="matte-btn border border-ink bg-ink text-canvas px-2.5 py-1.5 text-[11px] font-medium cursor-pointer"
+              >
+                White
+              </button>
+              <button
+                type="button"
+                data-matte="#000000"
+                class="matte-btn border border-hairline bg-canvas text-ink px-2.5 py-1.5 text-[11px] font-medium hover:border-ink cursor-pointer"
+              >
+                Black
+              </button>
+              <button
+                type="button"
+                data-matte="#F4F4F5"
+                class="matte-btn border border-hairline bg-canvas text-ink px-2.5 py-1.5 text-[11px] font-medium hover:border-ink cursor-pointer"
+              >
+                Light Gray
+              </button>
+              <label class="inline-flex items-center gap-1.5 border border-hairline px-2 py-1 text-[11px] text-ink cursor-pointer hover:border-ink">
+                <input
+                  id="opt-matte-custom"
+                  type="color"
+                  value="#FFFFFF"
+                  aria-label="Pick custom matte background fill color"
+                  class="h-4 w-5 border-0 bg-transparent p-0 cursor-pointer"
+                />
+                <span>Custom</span>
+              </label>
+            </div>
+            <p class="text-[11px] text-muted mt-1.5">
+              Replaces PNG/WebP/SVG transparency with a clean solid color instead of black.
+            </p>
+          </div>
+        </div>
+
+        <!-- JPG -> PNG Controls (Smart Flood-Fill Solid Background Cutout) -->
+        <div id="png-options-box" class="border border-hairline bg-canvas p-4 space-y-3">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-ink">
+            JPG &rarr; PNG Settings
+          </p>
+
+          <label class="flex items-start gap-2.5 text-[12px] text-ink cursor-pointer select-none">
+            <input
+              id="opt-remove-bg"
+              type="checkbox"
+              class="mt-0.5 h-4 w-4 accent-ink rounded-none cursor-pointer"
+            />
+            <span>
+              <strong class="font-semibold">Remove solid background &rarr; Transparent</strong>
+              <span class="block text-[11px] text-muted">Ideal for logos, stamps, and handwritten signatures on white paper.</span>
+            </span>
+          </label>
+
+          <div id="remove-bg-controls" class="hidden pt-2.5 border-t border-hairline space-y-3">
+            <label class="flex items-start gap-2 text-[11px] text-ink cursor-pointer select-none">
+              <input
+                id="opt-contiguous-bg"
+                type="checkbox"
+                checked
+                class="mt-0.5 h-3.5 w-3.5 accent-ink rounded-none cursor-pointer"
+              />
+              <span>
+                <strong class="font-semibold">Outer background only (Flood-Fill)</strong>
+                <span class="block text-muted">Protects white text or highlights inside your subject.</span>
+              </span>
+            </label>
+
+            <div class="flex items-center justify-between gap-2">
+              <label for="opt-bg-key-color" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Backdrop Color
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  id="opt-bg-key-color"
+                  type="color"
+                  value="#FFFFFF"
+                  class="h-6 w-8 border border-hairline bg-transparent p-0 cursor-pointer"
+                />
+                <span id="bg-key-hex" class="text-[11px] font-mono text-muted">#FFFFFF</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="opt-bg-tolerance" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                  Edge Tolerance
+                </label>
+                <span id="bg-tolerance-val" class="text-[11px] font-bold text-ink">34</span>
+              </div>
+              <input
+                id="opt-bg-tolerance"
+                type="range"
+                min="5"
+                max="120"
+                step="1"
+                value="34"
+                class="w-full accent-ink cursor-pointer"
+              />
+            </div>
+
+            <p class="text-[11px] text-muted">
+              Tip: Click <strong class="text-ink">Inspect</strong> on any image and click its background to auto-sample the exact color.
+            </p>
+          </div>
+        </div>
+
+        <!-- Optional Max Width & Extension (Compact 2-col row) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="opt-max-width" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Max Width
+            </label>
+            <select
+              id="opt-max-width"
+              class="w-full border border-hairline bg-canvas px-3 py-2.5 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="0" selected>Original Size</option>
+              <option value="2560">2560 px (2K)</option>
+              <option value="1920">1920 px (HD)</option>
+              <option value="1280">1280 px (Web)</option>
+              <option value="800">800 px (Small)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="opt-jpg-ext" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              JPG Extension
+            </label>
+            <select
+              id="opt-jpg-ext"
+              class="w-full border border-hairline bg-canvas px-3 py-2.5 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="jpg" selected>.jpg (Standard)</option>
+              <option value="jpeg">.jpeg (Long)</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Editorial SEO & AI-Search (GEO) Authority Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20 space-y-16">
+      <!-- 1. How It Works + 300Tools Local vs Cloud Converters Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">
+            Zero-Upload Browser Architecture
+          </p>
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink">
+            How to Convert JPG to PNG or PNG to JPG Privately Online
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            Most popular JPG-to-PNG and PNG-to-JPG websites upload your files to remote cloud servers, queue jobs behind rate limits (like 25 conversions per day), or lock transparent cutouts behind sign-in walls. <strong class="text-ink font-medium">300Tools JPG &harr; PNG Converter</strong> executes the entire pixel pipeline inside your browser tab—delivering instant speed and absolute file privacy.
+          </p>
+          <ol class="space-y-3 text-[14px] text-muted list-decimal list-inside">
+            <li>
+              <strong class="text-ink font-medium">Pick your direction:</strong> Choose <strong class="text-ink font-medium">Auto Swap</strong> for mixed batches, <strong class="text-ink font-medium">PNG &rarr; JPG</strong> to shrink heavy screenshots, or <strong class="text-ink font-medium">JPG &rarr; PNG</strong> for lossless editing and transparency.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Add photos or folders:</strong> Drop JPG, PNG, WebP, AVIF, BMP, or SVG files, upload an entire folder, or press <code class="text-ink bg-canvas border border-hairline px-1.5 py-0.5 text-[12px]">Ctrl+V</code> to paste screenshots directly.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Customize matte, cutout, or KB cap:</strong> Pick pure white matte fill for PNG &rarr; JPG, enable <strong class="text-ink font-medium">Target Max JPG Size</strong> (50 KB / 100 KB / 200 KB), or use <strong class="text-ink font-medium">Outer Flood-Fill</strong> + eyedropper to turn JPG signatures into transparent PNGs.
+            </li>
+          </ol>
+          <p class="text-[13px] text-muted leading-relaxed pt-1">
+            Optimizing images for Core Web Vitals? Convert directly to next-gen formats with our{' '}
+            <a href="/image-tools/webp-avif-converter/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              WebP &amp; AVIF Batch Converter
+            </a>
+            , or combine your converted photos into a single document using{' '}
+            <a href="/image-tools/images-to-pdf/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Images to PDF Converter
+            </a>
+            .
+          </p>
+        </div>
+
+        <!-- Prime GEO Citation Table: 300Tools vs Cloud Upload Converters -->
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            300Tools Local Converter vs. Cloud Upload Sites
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3.5 px-4 font-bold">Criteria</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold bg-ink text-canvas">300Tools (100% Local)</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold">Cloud Converters</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">File Privacy</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Zero uploads (stays in browser RAM)</td>
+                  <td class="py-3.5 px-4 text-muted">Uploaded to third-party servers</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Transparent Cutout</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Free Flood-Fill + Eyedropper (no login)</td>
+                  <td class="py-3.5 px-4 text-muted">Locked behind paid Pro / login walls</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">PNG &rarr; JPG Matte</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">White default + custom HEX picker</td>
+                  <td class="py-3.5 px-4 text-muted">Often defaults to black or fixed white</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Target KB Portal Mode</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Built-in (≤ 50KB / 100KB / 200KB)</td>
+                  <td class="py-3.5 px-4 text-muted">Requires a separate compressor tool</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Daily Caps &amp; Batch ZIP</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Unlimited files, folder upload &amp; free ZIP</td>
+                  <td class="py-3.5 px-4 text-muted">Often capped at 10–25 files/day</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">EXIF &amp; GPS Scrubbing</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Automatic on every converted image</td>
+                  <td class="py-3.5 px-4 text-muted">Varies by tool and tier</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Technical JPG vs PNG Comparison Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10 border-t border-hairline">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink">
+            JPG vs. PNG: Technical Differences Explained
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            <strong class="text-ink font-medium">JPG (Joint Photographic Experts Group)</strong> uses lossy discrete cosine transform (DCT) compression tuned for smooth color gradients—making it 60–85% lighter for photographs, passport photos, and scanned receipts.
+          </p>
+          <p class="text-[14px] leading-relaxed text-muted">
+            <strong class="text-ink font-medium">PNG (Portable Network Graphics)</strong> uses lossless DEFLATE compression with full 8-bit alpha transparency—preserving razor-sharp edges on UI screenshots, typography, logos, and digital signatures with zero ringing artifacts.
+          </p>
+          <p class="text-[13px] text-muted leading-relaxed">
+            Need exact pixel/cm dimensions or circle cropping? Open{' '}
+            <a href="/image-tools/image-resizer/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Image Resizer &amp; Cropper
+            </a>
+            , or inspect camera EXIF tags before sharing in our{' '}
+            <a href="/image-tools/exif-remover/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              EXIF Metadata Viewer &amp; Scrubber
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3 px-4 font-bold">Technical Spec</th>
+                  <th scope="col" class="py-3 px-4 font-bold bg-ink text-canvas">JPG / JPEG</th>
+                  <th scope="col" class="py-3 px-4 font-bold">PNG (24/32-bit)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Compression Type</th>
+                  <td class="py-3 px-4 text-ink font-medium">Lossy (adjustable 50%–100%)</td>
+                  <td class="py-3 px-4 text-muted">Lossless (bit-exact pixel fidelity)</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Alpha Transparency</th>
+                  <td class="py-3 px-4 text-muted">Unsupported (requires matte fill)</td>
+                  <td class="py-3 px-4 text-ink font-medium">Full 256-level alpha channel</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Photo File Size</th>
+                  <td class="py-3 px-4 text-ink font-medium">Small (ideal for portals &amp; email)</td>
+                  <td class="py-3 px-4 text-muted">3&times;–6&times; larger on camera photos</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Text, Logos &amp; Line Art</th>
+                  <td class="py-3 px-4 text-muted">Can blur sharp edges at low quality</td>
+                  <td class="py-3 px-4 text-ink font-medium">Razor-sharp with zero artifacts</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Repeated Re-Saving</th>
+                  <td class="py-3 px-4 text-muted">Gradual generational quality loss</td>
+                  <td class="py-3 px-4 text-ink font-medium">Zero degradation across edits</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Practical Everyday Use Cases (Long-Tail Search Coverage) -->
+      <div class="pt-10 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          4 Everyday Workflows Solved in One Click
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-dashed border-hairline bg-canvas">
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">01 &middot; Signatures &amp; Logos</p>
+            <h3 class="text-base font-bold text-ink mb-2">JPG Signature to Transparent PNG</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Sign on white paper, snap a JPG photo, enable <strong class="text-ink font-medium">Remove solid background</strong> with Flood-Fill, and click <strong class="text-ink font-medium">Copy</strong> to paste a clean transparent signature onto any PDF or Word doc.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">02 &middot; Forms &amp; Portals</p>
+            <h3 class="text-base font-bold text-ink mb-2">PNG Screenshot to JPG Under 100 KB</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Exam, job, and KYC upload portals often reject PNG files or cap uploads at 50–200 KB. Set <strong class="text-ink font-medium">PNG &rarr; JPG</strong> + <strong class="text-ink font-medium">Target Max JPG Size</strong> to hit exact KB limits instantly.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">03 &middot; E-Commerce</p>
+            <h3 class="text-base font-bold text-ink mb-2">Transparent PNG to White-BG JPG</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Marketplace listings (Amazon, Shopify, Etsy) require pure white JPGs. Drop transparent product PNGs with <strong class="text-ink font-medium">White Matte Fill (#FFFFFF)</strong> and export the entire catalog as a single ZIP.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">04 &middot; Universal Fix</p>
+            <h3 class="text-base font-bold text-ink mb-2">WebP / AVIF / SVG to JPG or PNG</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Downloaded a <code class="text-ink bg-surface border border-hairline px-1 text-[11px]">.webp</code> or <code class="text-ink bg-surface border border-hairline px-1 text-[11px]">.avif</code> file that older apps won&apos;t open? Drop it here to convert into universal <strong class="text-ink font-medium">.jpg</strong> or <strong class="text-ink font-medium">.png</strong> locally.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Expanded 10-Question FAQ Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-6 border-t border-hairline">
+        <div class="lg:col-span-4 pt-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.02] text-ink mb-4">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Answers about client-side JPG to PNG transparency, PNG to JPG white matte fill, under-100KB portal conversion, clipboard copy, and zero-upload privacy.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 pt-2 divide-y divide-hairline border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Image Tools (Standardized 3-Card Row) -->
+  <section class="bg-canvas border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+            More in Image &amp; Media Studio
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+            Related Image Tools
+          </h2>
+        </div>
+        <a
+          href="/image-tools/"
+          class="inline-flex items-center gap-2 text-[13px] font-medium text-ink underline underline-offset-4 hover:opacity-60 transition-opacity"
+        >
+          <span>View All Image Tools</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-dashed border-hairline">
+        {relatedLiveTools.slice(0, 3).map((tool) => (
+          <a
+            href={tool.href}
+            class="group p-7 border-r border-b border-dashed border-hairline bg-canvas hover:bg-ink hover:text-canvas transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-medium">{tool.index}</span>
+                <span class="text-xs font-medium uppercase tracking-wider">Open &rarr;</span>
+              </div>
+              <h3 class="text-xl font-bold tracking-[-0.03em] mb-2">{tool.name}</h3>
+              <p class="text-[13px] text-muted group-hover:text-neutral-300 leading-relaxed">
+                {tool.description}
+              </p>
+            </div>
+          </a>
+        ))}
+
+        {relatedLiveTools.length < 3 &&
+          upcomingImageTools.slice(0, 3 - relatedLiveTools.length).map((item) => (
+            <article class="p-7 border-r border-b border-dashed border-hairline bg-surface flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-medium text-ink">{item.index}</span>
+                  <span class="text-[11px] font-medium uppercase tracking-wider text-muted">
+                    Coming Next
+                  </span>
+                </div>
+                <h3 class="text-xl font-bold tracking-[-0.03em] text-ink mb-2">{item.name}</h3>
+                <p class="text-[13px] text-muted leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </article>
+          ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .checkerboard-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+  </style>
+
+  <!-- 100% Client-Side Bidirectional JPG <-> PNG Engine + Flood-Fill Cutout + Target KB Solver + ZIP -->
+  <script>
+    interface ConvertItem {
+      id: string;
+      file: File;
+      origName: string;
+      origMime: string;
+      origSize: number;
+      origUrl: string;
+      width: number;
+      height: number;
+      overrideFormat: 'jpg' | 'png' | null;
+      outFormat: 'jpg' | 'png';
+      outName: string;
+      outUrl: string | null;
+      outBlob: Blob | null;
+      outSize: number;
+      outWidth: number;
+      outHeight: number;
+      hitTargetKb: boolean | null;
+    }
+
+    const items: ConvertItem[] = [];
+    let mode: 'auto' | 'to-jpg' | 'to-png' = 'auto';
+    let matteHex = '#FFFFFF';
+    let activeInspectorId: string | null = null;
+    let reconvertTimer: number | null = null;
+
+    // DOM References
+    const dropzone = document.getElementById('conv-dropzone') as HTMLDivElement;
+    const fileInput = document.getElementById('conv-file-input') as HTMLInputElement;
+    const folderInput = document.getElementById('conv-folder-input') as HTMLInputElement;
+    const btnSelectFiles = document.getElementById('btn-select-files') as HTMLButtonElement;
+    const btnSelectFolder = document.getElementById('btn-select-folder') as HTMLButtonElement;
+
+    const batchToolbar = document.getElementById('batch-toolbar') as HTMLDivElement;
+    const batchSummaryTitle = document.getElementById('batch-summary-title') as HTMLParagraphElement;
+    const batchSummaryDelta = document.getElementById('batch-summary-delta') as HTMLParagraphElement;
+    const btnDownloadZip = document.getElementById('btn-download-zip') as HTMLButtonElement;
+    const btnClearAll = document.getElementById('btn-clear-all') as HTMLButtonElement;
+    const resultsList = document.getElementById('results-list') as HTMLDivElement;
+
+    const inspectorPanel = document.getElementById('inspector-panel') as HTMLDivElement;
+    const inspectorFilename = document.getElementById('inspector-filename') as HTMLParagraphElement;
+    const inspectorOrigMeta = document.getElementById('inspector-orig-meta') as HTMLSpanElement;
+    const inspectorOutMeta = document.getElementById('inspector-out-meta') as HTMLSpanElement;
+    const inspectorOrigImg = document.getElementById('inspector-orig-img') as HTMLImageElement;
+    const inspectorOutImg = document.getElementById('inspector-out-img') as HTMLImageElement;
+    const btnCloseInspector = document.getElementById('btn-close-inspector') as HTMLButtonElement;
+
+    const modeBtns = Array.from(document.querySelectorAll('.mode-btn')) as HTMLButtonElement[];
+    const modeHint = document.getElementById('mode-hint') as HTMLParagraphElement;
+    const matteBtns = Array.from(document.querySelectorAll('.matte-btn')) as HTMLButtonElement[];
+    const optMatteCustom = document.getElementById('opt-matte-custom') as HTMLInputElement;
+
+    const optTargetKb = document.getElementById('opt-target-kb') as HTMLSelectElement;
+    const wrapCustomKb = document.getElementById('wrap-custom-kb') as HTMLDivElement;
+    const optCustomKb = document.getElementById('opt-custom-kb') as HTMLInputElement;
+    const wrapJpgQuality = document.getElementById('wrap-jpg-quality') as HTMLDivElement;
+    const optJpgQuality = document.getElementById('opt-jpg-quality') as HTMLInputElement;
+    const jpgQualityVal = document.getElementById('jpg-quality-val') as HTMLSpanElement;
+
+    const optRemoveBg = document.getElementById('opt-remove-bg') as HTMLInputElement;
+    const removeBgControls = document.getElementById('remove-bg-controls') as HTMLDivElement;
+    const optContiguousBg = document.getElementById('opt-contiguous-bg') as HTMLInputElement;
+    const optBgKeyColor = document.getElementById('opt-bg-key-color') as HTMLInputElement;
+    const bgKeyHex = document.getElementById('bg-key-hex') as HTMLSpanElement;
+    const optBgTolerance = document.getElementById('opt-bg-tolerance') as HTMLInputElement;
+    const bgToleranceVal = document.getElementById('bg-tolerance-val') as HTMLSpanElement;
+
+    const optMaxWidth = document.getElementById('opt-max-width') as HTMLSelectElement;
+    const optJpgExt = document.getElementById('opt-jpg-ext') as HTMLSelectElement;
+    const jpgOptionsBox = document.getElementById('jpg-options-box') as HTMLDivElement;
+    const pngOptionsBox = document.getElementById('png-options-box') as HTMLDivElement;
+
+    function formatBytes(bytes: number): string {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function hexToRgb(hex: string): [number, number, number] {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean.length === 3 ? clean.replace(/(.)/g, '$1$1') : clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function rgbToHex(r: number, g: number, b: number): string {
+      return (
+        '#' +
+        [r, g, b]
+          .map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0'))
+          .join('')
+          .toUpperCase()
+      );
+    }
+
+    function loadImage(src: string): Promise<HTMLImageElement> {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Image decode failed'));
+        img.src = src;
+      });
+    }
+
+    function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (b) => (b ? resolve(b) : reject(new Error('Encoding failed'))),
+          mime,
+          quality
+        );
+      });
+    }
+
+    function getTargetJpgBytes(): number {
+      if (optTargetKb.value === 'custom') {
+        const v = parseFloat(optCustomKb.value);
+        return Number.isFinite(v) && v >= 10 ? Math.round(v * 1024) : 0;
+      }
+      const kb = parseInt(optTargetKb.value, 10) || 0;
+      return kb > 0 ? kb * 1024 : 0;
+    }
+
+    function resolveTargetFormat(item: ConvertItem): 'jpg' | 'png' {
+      if (item.overrideFormat) return item.overrideFormat;
+      if (mode === 'to-jpg') return 'jpg';
+      if (mode === 'to-png') return 'png';
+      const isJpg = item.origMime === 'image/jpeg' || /\.(jpe?g)$/i.test(item.origName);
+      return isJpg ? 'png' : 'jpg';
+    }
+
+    function buildOutName(origName: string, target: 'jpg' | 'png'): string {
+      const stem = origName.replace(/\.[^/.]+$/, '') || 'converted-image';
+      const ext = target === 'png' ? 'png' : optJpgExt.value || 'jpg';
+      return `${stem}.${ext}`;
+    }
+
+    // Apply solid-background cutout (Contiguous Outer Flood-Fill OR Global Color Key) with soft feathering
+    function applyBackgroundCutout(
+      ctx: CanvasRenderingContext2D,
+      w: number,
+      h: number,
+      keyHex: string,
+      tolerance: number,
+      contiguous: boolean
+    ) {
+      const [kr, kg, kb] = hexToRgb(keyHex);
+      const feather = Math.max(10, Math.round(tolerance * 0.38));
+      const maxDistSq = (tolerance + feather) * (tolerance + feather);
+      const tolSq = tolerance * tolerance;
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+
+      if (!contiguous) {
+        for (let i = 0; i < d.length; i += 4) {
+          const dr = d[i] - kr;
+          const dg = d[i + 1] - kg;
+          const db = d[i + 2] - kb;
+          const distSq = dr * dr + dg * dg + db * db;
+          if (distSq <= tolSq) {
+            d[i + 3] = 0;
+          } else if (distSq < maxDistSq) {
+            const factor = (Math.sqrt(distSq) - tolerance) / feather;
+            d[i + 3] = Math.round(d[i + 3] * factor);
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        return;
+      }
+
+      // BFS Flood-Fill from all 4 outer image borders (preserves interior whites inside logos/text)
+      const total = w * h;
+      const visited = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      let head = 0;
+      let tail = 0;
+
+      const tryEnqueue = (idx: number) => {
+        if (visited[idx]) return;
+        const p = idx * 4;
+        const dr = d[p] - kr;
+        const dg = d[p + 1] - kg;
+        const db = d[p + 2] - kb;
+        if (dr * dr + dg * dg + db * db <= maxDistSq) {
+          visited[idx] = 1;
+          queue[tail++] = idx;
+        }
+      };
+
+      for (let x = 0; x < w; x++) {
+        tryEnqueue(x);
+        tryEnqueue((h - 1) * w + x);
+      }
+      for (let y = 1; y < h - 1; y++) {
+        tryEnqueue(y * w);
+        tryEnqueue(y * w + (w - 1));
+      }
+
+      while (head < tail) {
+        const idx = queue[head++];
+        const p = idx * 4;
+        const dr = d[p] - kr;
+        const dg = d[p + 1] - kg;
+        const db = d[p + 2] - kb;
+        const distSq = dr * dr + dg * dg + db * db;
+
+        if (distSq <= tolSq) {
+          d[p + 3] = 0;
+          const x = idx % w;
+          const y = (idx - x) / w;
+          if (x > 0) tryEnqueue(idx - 1);
+          if (x < w - 1) tryEnqueue(idx + 1);
+          if (y > 0) tryEnqueue(idx - w);
+          if (y < h - 1) tryEnqueue(idx + w);
+        } else {
+          // Soft anti-aliased edge feathering without leaking past boundary
+          const factor = (Math.sqrt(distSq) - tolerance) / feather;
+          d[p + 3] = Math.round(d[p + 3] * factor);
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    async function encodeJpgWithTargetKb(
+      img: HTMLImageElement,
+      startW: number,
+      startH: number,
+      targetBytes: number
+    ): Promise<{ blob: Blob; width: number; height: number; hit: boolean }> {
+      let curW = startW;
+      let curH = startH;
+
+      const renderCanvas = (w: number, h: number) => {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        if (!ctx) throw new Error('Canvas unavailable');
+        ctx.fillStyle = matteHex;
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        return c;
+      };
+
+      // Try up to 2 resolution steps if even low JPEG quality exceeds targetBytes
+      for (let scaleStep = 0; scaleStep < 3; scaleStep++) {
+        const canvas = renderCanvas(curW, curH);
+
+        // Quick check at 0.92 first
+        const highBlob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
+        if (highBlob.size <= targetBytes) {
+          return { blob: highBlob, width: curW, height: curH, hit: true };
+        }
+
+        // Binary search quality between 0.16 and 0.92
+        let low = 0.16;
+        let high = 0.92;
+        let bestUnder: Blob | null = null;
+        let smallestSeen = highBlob;
+
+        for (let iter = 0; iter < 6; iter++) {
+          const mid = (low + high) / 2;
+          const b = await canvasToBlob(canvas, 'image/jpeg', mid);
+          if (b.size < smallestSeen.size) smallestSeen = b;
+          if (b.size <= targetBytes) {
+            bestUnder = b;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+
+        if (bestUnder) {
+          return { blob: bestUnder, width: curW, height: curH, hit: true };
+        }
+
+        if (scaleStep === 2) {
+          return { blob: smallestSeen, width: curW, height: curH, hit: false };
+        }
+
+        // Gently scale down dimensions and retry
+        const ratio = Math.max(0.5, Math.min(0.82, Math.sqrt(targetBytes / smallestSeen.size)));
+        curW = Math.max(120, Math.round(curW * ratio));
+        curH = Math.max(120, Math.round(curH * ratio));
+      }
+
+      const fallbackCanvas = renderCanvas(curW, curH);
+      const fallbackBlob = await canvasToBlob(fallbackCanvas, 'image/jpeg', 0.5);
+      return { blob: fallbackBlob, width: curW, height: curH, hit: fallbackBlob.size <= targetBytes };
+    }
+
+    async function convertSingle(item: ConvertItem) {
+      const target = resolveTargetFormat(item);
+      const img = await loadImage(item.origUrl);
+
+      let outW = item.width;
+      let outH = item.height;
+      const maxW = parseInt(optMaxWidth.value, 10) || 0;
+      if (maxW > 0 && outW > maxW) {
+        const scale = maxW / outW;
+        outW = Math.max(1, Math.round(outW * scale));
+        outH = Math.max(1, Math.round(outH * scale));
+      }
+
+      let blob: Blob;
+      let hitTargetKb: boolean | null = null;
+
+      if (target === 'jpg') {
+        const targetBytes = getTargetJpgBytes();
+        if (targetBytes > 0) {
+          const res = await encodeJpgWithTargetKb(img, outW, outH, targetBytes);
+          blob = res.blob;
+          outW = res.width;
+          outH = res.height;
+          hitTargetKb = res.hit;
+        } else {
+          const canvas = document.createElement('canvas');
+          canvas.width = outW;
+          canvas.height = outH;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Canvas unavailable');
+          ctx.fillStyle = matteHex;
+          ctx.fillRect(0, 0, outW, outH);
+          ctx.drawImage(img, 0, 0, outW, outH);
+          const quality = (parseInt(optJpgQuality.value, 10) || 92) / 100;
+          blob = await canvasToBlob(canvas, 'image/jpeg', quality);
+        }
+      } else {
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d', { willReadFrequently: optRemoveBg.checked });
+        if (!ctx) throw new Error('Canvas unavailable');
+        ctx.clearRect(0, 0, outW, outH);
+        ctx.drawImage(img, 0, 0, outW, outH);
+
+        if (optRemoveBg.checked) {
+          applyBackgroundCutout(
+            ctx,
+            outW,
+            outH,
+            optBgKeyColor.value,
+            parseInt(optBgTolerance.value, 10) || 34,
+            optContiguousBg.checked
+          );
+        }
+
+        blob = await canvasToBlob(canvas, 'image/png');
+      }
+
+      if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+      item.outFormat = target;
+      item.outName = buildOutName(item.origName, target);
+      item.outBlob = blob;
+      item.outUrl = URL.createObjectURL(blob);
+      item.outSize = blob.size;
+      item.outWidth = outW;
+      item.outHeight = outH;
+      item.hitTargetKb = hitTargetKb;
+    }
+
+    async function reconvertAll() {
+      for (const item of items) {
+        await convertSingle(item);
+      }
+      renderList();
+      if (activeInspectorId) openInspector(activeInspectorId);
+    }
+
+    function scheduleReconvert() {
+      if (reconvertTimer) window.clearTimeout(reconvertTimer);
+      reconvertTimer = window.setTimeout(() => {
+        if (items.length) reconvertAll();
+      }, 90);
+    }
+
+    async function addFiles(fileList: FileList | File[]) {
+      const files = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      for (const file of files) {
+        const origUrl = URL.createObjectURL(file);
+        try {
+          const img = await loadImage(origUrl);
+          const item: ConvertItem = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            file,
+            origName: file.name,
+            origMime: file.type || 'image/png',
+            origSize: file.size,
+            origUrl,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+            overrideFormat: null,
+            outFormat: 'jpg',
+            outName: '',
+            outUrl: null,
+            outBlob: null,
+            outSize: 0,
+            outWidth: img.naturalWidth || img.width,
+            outHeight: img.naturalHeight || img.height,
+            hitTargetKb: null,
+          };
+          await convertSingle(item);
+          items.push(item);
+        } catch {
+          URL.revokeObjectURL(origUrl);
+        }
+      }
+
+      renderList();
+      if (items.length === 1 && !activeInspectorId) {
+        openInspector(items[0].id);
+      }
+    }
+
+    function openInspector(id: string) {
+      const item = items.find((x) => x.id === id);
+      if (!item || !item.outUrl) {
+        inspectorPanel.classList.add('hidden');
+        activeInspectorId = null;
+        return;
+      }
+      activeInspectorId = id;
+      inspectorFilename.textContent = `${item.origName} → ${item.outName}`;
+      inspectorOrigMeta.textContent = `${item.width}×${item.height} · ${formatBytes(item.origSize)}`;
+      inspectorOutMeta.textContent = `${item.outWidth}×${item.outHeight} · ${formatBytes(item.outSize)} (${item.outFormat.toUpperCase()})`;
+      inspectorOrigImg.src = item.origUrl;
+      inspectorOutImg.src = item.outUrl;
+      inspectorPanel.classList.remove('hidden');
+    }
+
+    // Click-to-Pick Eyedropper on Original Image inside Inspector
+    inspectorOrigImg.addEventListener('click', async (e) => {
+      if (!activeInspectorId) return;
+      const item = items.find((x) => x.id === activeInspectorId);
+      if (!item) return;
+
+      const rect = inspectorOrigImg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const normX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const normY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+
+      const img = await loadImage(item.origUrl);
+      const px = Math.min(img.naturalWidth - 1, Math.floor(normX * img.naturalWidth));
+      const py = Math.min(img.naturalHeight - 1, Math.floor(normY * img.naturalHeight));
+
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+      ctx.drawImage(img, 0, 0);
+      const pixel = ctx.getImageData(px, py, 1, 1).data;
+      const pickedHex = rgbToHex(pixel[0], pixel[1], pixel[2]);
+
+      optBgKeyColor.value = pickedHex;
+      bgKeyHex.textContent = pickedHex;
+      if (!optRemoveBg.checked) {
+        optRemoveBg.checked = true;
+        removeBgControls.classList.remove('hidden');
+      }
+      // Ensure this item outputs PNG so user immediately sees transparent cutout
+      if (item.outFormat !== 'png') {
+        item.overrideFormat = 'png';
+      }
+      await convertSingle(item);
+      renderList();
+      openInspector(item.id);
+    });
+
+    function triggerDownload(url: string, filename: string) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    async function copyItemToClipboard(item: ConvertItem, btn: HTMLButtonElement) {
+      if (!item.outUrl || typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+        btn.textContent = 'Unsupported';
+        window.setTimeout(() => (btn.textContent = 'Copy'), 1400);
+        return;
+      }
+
+      try {
+        let pngBlob: Blob;
+        if (item.outFormat === 'png' && item.outBlob) {
+          pngBlob = item.outBlob;
+        } else {
+          const img = await loadImage(item.outUrl);
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          const ctx = c.getContext('2d');
+          if (!ctx) throw new Error('Canvas unavailable');
+          ctx.drawImage(img, 0, 0);
+          pngBlob = await canvasToBlob(c, 'image/png');
+        }
+
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+        btn.textContent = 'Copied ✓';
+        window.setTimeout(() => (btn.textContent = 'Copy'), 1500);
+      } catch {
+        btn.textContent = 'Blocked';
+        window.setTimeout(() => (btn.textContent = 'Copy'), 1500);
+      }
+    }
+
+    function renderList() {
+      const hasItems = items.length > 0;
+      batchToolbar.classList.toggle('hidden', !hasItems);
+      resultsList.classList.toggle('hidden', !hasItems);
+
+      if (!hasItems) {
+        resultsList.innerHTML = '';
+        inspectorPanel.classList.add('hidden');
+        activeInspectorId = null;
+        return;
+      }
+
+      const totalOrig = items.reduce((s, x) => s + x.origSize, 0);
+      const totalOut = items.reduce((s, x) => s + x.outSize, 0);
+      const diffPct = Math.round(((totalOrig - totalOut) / Math.max(1, totalOrig)) * 100);
+
+      batchSummaryTitle.textContent = `${items.length} Image${items.length === 1 ? '' : 's'} Ready`;
+      batchSummaryDelta.textContent =
+        diffPct >= 0
+          ? `${formatBytes(totalOrig)} → ${formatBytes(totalOut)} (${diffPct}% smaller overall · EXIF stripped)`
+          : `${formatBytes(totalOrig)} → ${formatBytes(totalOut)} (Lossless PNG output · EXIF stripped)`;
+
+      btnDownloadZip.textContent =
+        items.length === 1 ? 'Download File ↓' : `Download All (${items.length}) as .ZIP ↓`;
+
+      resultsList.innerHTML = '';
+
+      items.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-canvas';
+
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-3.5 min-w-0';
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className =
+          'h-14 w-14 shrink-0 checkerboard-bg border border-hairline flex items-center justify-center overflow-hidden p-0.5 cursor-pointer';
+        thumbWrap.title = 'Click to inspect before/after';
+        thumbWrap.addEventListener('click', () => openInspector(item.id));
+        const thumb = document.createElement('img');
+        thumb.src = item.outUrl || item.origUrl;
+        thumb.alt = item.outName;
+        thumb.className = 'max-h-full max-w-full object-contain';
+        thumbWrap.appendChild(thumb);
+
+        const meta = document.createElement('div');
+        meta.className = 'min-w-0 space-y-1';
+
+        const title = document.createElement('p');
+        title.className = 'text-[13px] font-bold text-ink truncate';
+        title.title = item.outName;
+        title.textContent = item.outName;
+
+        const deltaPct = Math.round(((item.origSize - item.outSize) / Math.max(1, item.origSize)) * 100);
+        const badgeText =
+          deltaPct > 0 ? `−${deltaPct}%` : deltaPct < 0 ? `+${Math.abs(deltaPct)}%` : '0%';
+        const targetBadge =
+          item.hitTargetKb === true
+            ? ' &middot; <span class="font-semibold text-ink">Cap Met ✓</span>'
+            : item.hitTargetKb === false
+              ? ' &middot; <span class="text-muted">Min Size Reached</span>'
+              : '';
+
+        const sub = document.createElement('p');
+        sub.className = 'text-[12px] text-muted';
+        sub.innerHTML = `${item.outWidth}&times;${item.outHeight} &middot; ${formatBytes(item.origSize)} &rarr; <strong class="text-ink">${formatBytes(item.outSize)}</strong> (${badgeText}) &middot; <span class="uppercase font-semibold text-ink">${item.outFormat}</span>${targetBadge}`;
+
+        meta.append(title, sub);
+        left.append(thumbWrap, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap items-center gap-1.5 shrink-0';
+
+        const btnFlip = document.createElement('button');
+        btnFlip.type = 'button';
+        const nextFmt = item.outFormat === 'jpg' ? 'PNG' : 'JPG';
+        btnFlip.textContent = `→ ${nextFmt}`;
+        btnFlip.title = `Switch this file to ${nextFmt}`;
+        btnFlip.setAttribute('aria-label', `Switch ${item.origName} output format to ${nextFmt}`);
+        btnFlip.className =
+          'border border-hairline px-2.5 py-1.5 text-[11px] font-medium text-muted hover:text-ink hover:border-ink cursor-pointer';
+        btnFlip.addEventListener('click', async () => {
+          item.overrideFormat = item.outFormat === 'jpg' ? 'png' : 'jpg';
+          await convertSingle(item);
+          renderList();
+          if (activeInspectorId === item.id) openInspector(item.id);
+        });
+
+        const btnInspect = document.createElement('button');
+        btnInspect.type = 'button';
+        btnInspect.textContent = 'Inspect';
+        btnInspect.setAttribute('aria-label', `Inspect ${item.outName}`);
+        btnInspect.className =
+          'border border-hairline px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink cursor-pointer';
+        btnInspect.addEventListener('click', () => openInspector(item.id));
+
+        const btnCopy = document.createElement('button');
+        btnCopy.type = 'button';
+        btnCopy.textContent = 'Copy';
+        btnCopy.setAttribute('aria-label', `Copy ${item.outName} to clipboard`);
+        btnCopy.className =
+          'border border-hairline px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink cursor-pointer';
+        btnCopy.addEventListener('click', () => copyItemToClipboard(item, btnCopy));
+
+        const btnDl = document.createElement('button');
+        btnDl.type = 'button';
+        btnDl.textContent = `Save .${item.outFormat.toUpperCase()}`;
+        btnDl.setAttribute('aria-label', `Download ${item.outName}`);
+        btnDl.className =
+          'bg-ink text-canvas px-3 py-1.5 text-[12px] font-medium hover:bg-neutral-800 cursor-pointer';
+        btnDl.addEventListener('click', () => {
+          if (item.outUrl) triggerDownload(item.outUrl, item.outName);
+        });
+
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.textContent = '×';
+        btnDel.title = 'Remove';
+        btnDel.setAttribute('aria-label', `Remove ${item.origName}`);
+        btnDel.className =
+          'border border-hairline px-2.5 py-1.5 text-[12px] text-muted hover:text-ink hover:border-ink cursor-pointer';
+        btnDel.addEventListener('click', () => {
+          URL.revokeObjectURL(item.origUrl);
+          if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+          if (activeInspectorId === item.id) {
+            activeInspectorId = null;
+            inspectorPanel.classList.add('hidden');
+          }
+          items.splice(index, 1);
+          renderList();
+        });
+
+        actions.append(btnFlip, btnInspect, btnCopy, btnDl, btnDel);
+        row.append(left, actions);
+        resultsList.appendChild(row);
+      });
+    }
+
+    // Zero-Dependency Store-ZIP Packager
+    const crcTable = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes: Uint8Array): number {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function buildZipBlob(files: Array<{ name: string; data: Uint8Array }>): Blob {
+      const encoder = new TextEncoder();
+      const localParts: Uint8Array[] = [];
+      const centralParts: Uint8Array[] = [];
+      let offset = 0;
+
+      for (const f of files) {
+        const nameBytes = encoder.encode(f.name);
+        const crc = crc32(f.data);
+        const size = f.data.length;
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        localParts.push(lh, f.data);
+        centralParts.push(ch);
+        offset += lh.length + size;
+      }
+
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+    }
+
+    async function downloadAll() {
+      if (!items.length) return;
+      if (items.length === 1 && items[0].outUrl) {
+        triggerDownload(items[0].outUrl, items[0].outName);
+        return;
+      }
+
+      const entries: Array<{ name: string; data: Uint8Array }> = [];
+      const used = new Set<string>();
+
+      for (const item of items) {
+        if (!item.outBlob) continue;
+        let name = item.outName;
+        let counter = 2;
+        while (used.has(name.toLowerCase())) {
+          const dot = item.outName.lastIndexOf('.');
+          name = `${item.outName.slice(0, dot)}-${counter++}${item.outName.slice(dot)}`;
+        }
+        used.add(name.toLowerCase());
+        const buf = await item.outBlob.arrayBuffer();
+        entries.push({ name, data: new Uint8Array(buf) });
+      }
+
+      const zipBlob = buildZipBlob(entries);
+      const url = URL.createObjectURL(zipBlob);
+      triggerDownload(url, `300tools-jpg-png-${items.length}.zip`);
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    function syncOptionBoxState() {
+      jpgOptionsBox.classList.toggle('opacity-40', mode === 'to-png');
+      pngOptionsBox.classList.toggle('opacity-40', mode === 'to-jpg');
+
+      const hasTargetKb = optTargetKb.value !== '0';
+      wrapCustomKb.classList.toggle('hidden', optTargetKb.value !== 'custom');
+      wrapJpgQuality.classList.toggle('opacity-40', hasTargetKb);
+      wrapJpgQuality.classList.toggle('pointer-events-none', hasTargetKb);
+
+      if (mode === 'auto') {
+        modeHint.textContent = 'Auto Swap: PNG/WebP/SVG convert to JPG; JPG files convert to PNG.';
+      } else if (mode === 'to-jpg') {
+        modeHint.textContent = 'PNG → JPG Mode: Every uploaded image exports as JPG with your matte fill.';
+      } else {
+        modeHint.textContent = 'JPG → PNG Mode: Every uploaded image exports as lossless PNG.';
+      }
+    }
+
+    // Event Listeners
+    btnSelectFiles.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    btnSelectFolder.addEventListener('click', (e) => {
+      e.stopPropagation();
+      folderInput.click();
+    });
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files) addFiles(fileInput.files);
+      fileInput.value = '';
+    });
+    folderInput.addEventListener('change', () => {
+      if (folderInput.files) addFiles(folderInput.files);
+      folderInput.value = '';
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+      if (e.dataTransfer?.files) addFiles(e.dataTransfer.files);
+    });
+
+    window.addEventListener('paste', (e) => {
+      const list = e.clipboardData?.items;
+      if (!list) return;
+      const files: File[] = [];
+      for (const entry of Array.from(list)) {
+        if (entry.type.startsWith('image/')) {
+          const f = entry.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length) addFiles(files);
+    });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mode = (btn.dataset.mode as 'auto' | 'to-jpg' | 'to-png') || 'auto';
+        // Clear per-row overrides when user switches global mode
+        items.forEach((x) => (x.overrideFormat = null));
+        modeBtns.forEach((b) => {
+          const active = b.dataset.mode === mode;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-canvas', active);
+          b.classList.toggle('text-ink', !active);
+        });
+        syncOptionBoxState();
+        scheduleReconvert();
+      });
+    });
+
+    matteBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        matteHex = btn.dataset.matte || '#FFFFFF';
+        optMatteCustom.value = matteHex;
+        matteBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-canvas', active);
+          b.classList.toggle('border-ink', active);
+          b.classList.toggle('bg-canvas', !active);
+          b.classList.toggle('text-ink', !active);
+          b.classList.toggle('border-hairline', !active);
+        });
+        scheduleReconvert();
+      });
+    });
+
+    optMatteCustom.addEventListener('input', () => {
+      matteHex = optMatteCustom.value;
+      matteBtns.forEach((b) => {
+        b.classList.remove('bg-ink', 'text-canvas', 'border-ink');
+        b.classList.add('bg-canvas', 'text-ink', 'border-hairline');
+      });
+      scheduleReconvert();
+    });
+
+    optTargetKb.addEventListener('change', () => {
+      syncOptionBoxState();
+      scheduleReconvert();
+    });
+    optCustomKb.addEventListener('input', scheduleReconvert);
+
+    optJpgQuality.addEventListener('input', () => {
+      jpgQualityVal.textContent = `${optJpgQuality.value}%`;
+      scheduleReconvert();
+    });
+
+    optRemoveBg.addEventListener('change', () => {
+      removeBgControls.classList.toggle('hidden', !optRemoveBg.checked);
+      scheduleReconvert();
+    });
+
+    optContiguousBg.addEventListener('change', scheduleReconvert);
+
+    optBgKeyColor.addEventListener('input', () => {
+      bgKeyHex.textContent = optBgKeyColor.value.toUpperCase();
+      scheduleReconvert();
+    });
+
+    optBgTolerance.addEventListener('input', () => {
+      bgToleranceVal.textContent = optBgTolerance.value;
+      scheduleReconvert();
+    });
+
+    optMaxWidth.addEventListener('change', scheduleReconvert);
+    optJpgExt.addEventListener('change', scheduleReconvert);
+
+    btnDownloadZip.addEventListener('click', downloadAll);
+    btnClearAll.addEventListener('click', () => {
+      items.forEach((x) => {
+        URL.revokeObjectURL(x.origUrl);
+        if (x.outUrl) URL.revokeObjectURL(x.outUrl);
+      });
+      items.length = 0;
+      renderList();
+    });
+    btnCloseInspector.addEventListener('click', () => {
+      activeInspectorId = null;
+      inspectorPanel.classList.add('hidden');
+    });
+
+    syncOptionBoxState();
+  </script>
+</ImageToolsLayout>

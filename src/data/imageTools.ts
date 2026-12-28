@@ -65,20 +65,23 @@ export const liveImageTools: ImageToolItem[] = [
     name: 'Images to PDF (JPG / PNG to PDF)',
     shortName: 'Images to PDF',
     href: '/image-tools/images-to-pdf/',
-    tags: 'Multi-Page PDF · A4 / Letter · Drag Reorder · Zero Uploads',
+    tags: 'Multi-Page PDF · A4 / Letter · Target KB · 2-Up ID',
     description:
-      'Combine multiple JPG, PNG, and WebP photos into a clean, print-ready PDF document locally with custom page sizes, margins, and compression.',
+      'Combine multiple JPG, PNG, and WebP photos into a clean, print-ready PDF locally with drag reorder, 2-up ID mode, and target KB/MB compression.',
+  },
+  {
+    slug: 'jpg-png-converter',
+    index: '[07]',
+    name: 'JPG ↔ PNG Instant Converter',
+    shortName: 'JPG ↔ PNG Converter',
+    href: '/image-tools/jpg-png-converter/',
+    tags: 'PNG to JPG · JPG to PNG · Matte Fill · Batch ZIP',
+    description:
+      'Convert between JPG and PNG locally in one click with custom transparency matte fill, optional white-background cutout, and batch ZIP export.',
   },
 ];
 
 export const upcomingImageTools = [
-  {
-    index: '[07]',
-    name: 'JPG ↔ PNG Instant Converter',
-    tags: 'PNG to JPG · JPG to PNG · Batch ZIP',
-    description:
-      'Convert between JPG and PNG locally in one click with custom white/solid matte fill and batch ZIP export.',
-  },
   {
     index: '[08]',
     name: 'Merge & Combine Images',
@@ -92,5 +95,12 @@ export const upcomingImageTools = [
     tags: 'Hide Faces · Redact Text · Privacy Brush',
     description:
       'Blur or pixelate sensitive faces, phone numbers, addresses, and license plates on photos locally before sharing.',
+  },
+  {
+    index: '[10]',
+    name: 'Image Watermark & Logo Stamper',
+    tags: 'Text / Logo · Tile Grid · Batch ZIP',
+    description:
+      'Add custom text or transparent logo watermarks across single images or bulk folders locally with exact opacity and angle control.',
   },
 ];
