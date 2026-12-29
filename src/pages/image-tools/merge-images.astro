@@ -1,0 +1,2191 @@
+---
+import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
+import RelatedImageTools from '../../components/RelatedImageTools.astro';
+
+const CURRENT_SLUG = 'merge-images';
+
+const faqs = [
+  {
+    question: 'Are my photos or ID card scans uploaded to a server when merging?',
+    answer:
+      'No. Unlike cloud editors and legacy server tools that transmit your files online, 300Tools Merge & Combine Images composites every pixel 100% locally inside your browser RAM using HTML5 Canvas. Your ID front-and-back scans, signatures, financial records, and private photos never leave your device—and the tool works offline once loaded.',
+  },
+  {
+    question: 'How do I join ID card front and back photos—or a passport photo and signature—under 100 KB or 200 KB?',
+    answer:
+      'Upload both images, click the "ID Front & Back" or "Photo + Signature" quick preset, then open "Target Max File Size" in the right panel and select Under 100 KB, Under 200 KB, or a custom KB limit. Our local binary-search optimizer compresses your merged JPG or single-page PDF automatically until it fits your portal limit.',
+  },
+  {
+    question: 'Can I combine more than 2 photos at once?',
+    answer:
+      'Yes. Unlike basic 2-image-only combiners, 300Tools merges 2, 3, 4, 9, or 20+ photos in a single horizontal strip, vertical stack, or 2/3/4-column grid—with drag-and-drop reordering, per-image rotation/flip, and zero watermarks.',
+  },
+  {
+    question: 'How do I add "Before" and "After" labels to a side-by-side comparison photo?',
+    answer:
+      'Upload your two photos, click the "Before & After" preset, and set "Image Labels" to "Before / After" (or choose "Custom Text" to type your own captions on each card). Labels render cleanly inside each panel in Top-Left, Bottom-Left, or Top-Center position.',
+  },
+  {
+    question: 'What happens if my images have different dimensions or aspect ratios?',
+    answer:
+      'Pick from four Size Matching modes: "Equal Cell Crop (Cover)" trims edges cleanly so every panel has identical dimensions (ideal for Before/After and grids); "Match Smallest" prevents upscaling blur; "Match Largest" scales smaller photos up; and "Keep Original" preserves every pixel with Start, Center, or End alignment.',
+  },
+  {
+    question: 'Can I export a merged collage in 1:1 Instagram, 4:5 Portrait, 16:9 Wide, or A4 print dimensions?',
+    answer:
+      'Yes. Change "Canvas Aspect Ratio" from "Auto (Fit Images)" to 1:1 Square, 4:5 Portrait, 16:9 Widescreen, or A4 Print. Every uploaded image automatically snaps into balanced, symmetrical slots with your chosen gap, border padding, and corner radius.',
+  },
+  {
+    question: 'Can I merge images with a transparent background or export directly as a PDF?',
+    answer:
+      'Yes. Select "Transparent" under Background Color and export as PNG or WebP to keep gaps and rounded corners transparent. If you need a printable document instead of an image, select "PDF (Single Page)" in the Export Format dropdown to download a standards-compliant PDF locally.',
+  },
+  {
+    question: 'How do I stitch long scrolling screenshots vertically without text blur?',
+    answer:
+      'Click the "Screenshot Stitch" preset—it sets Vertical layout, 0px gap, 0px outer padding, Match Largest width, and lossless PNG output so chat logs, web pages, and code screenshots stay razor-sharp.',
+  },
+  {
+    question: 'Can I copy the combined image straight to my clipboard without downloading?',
+    answer:
+      'Yes. Click "Copy PNG" in the live preview header to copy the merged composite directly to your clipboard so you can paste it with Ctrl+V into WhatsApp Web, Slack, Google Docs, Word, Figma, or PowerPoint immediately.',
+  },
+  {
+    question: 'Does this photo joiner work on iPhone, Android, Mac, Windows, and Chromebook for free?',
+    answer:
+      'Yes. It runs natively inside Safari, Chrome, Edge, Firefox, and Brave on all phones and computers with no app install, no sign-up wall, no daily file caps, and zero watermarks.',
+  },
+];
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://300tools.app/image-tools/merge-images/#app',
+      name: '300Tools Merge & Combine Images Online (100% Local Photo Joiner)',
+      alternateName: [
+        'Combine Images Side by Side',
+        'Photo Joiner Online Free',
+        'Merge Two Photos Into One',
+        'ID Card Front and Back Combiner',
+        'Photo and Signature Joiner',
+        'Image Stitcher Online',
+      ],
+      url: 'https://300tools.app/image-tools/merge-images/',
+      applicationCategory: 'MultimediaApplication',
+      applicationSubCategory: 'Image Combiner & Photo Joiner',
+      operatingSystem: 'Any (Windows, macOS, iOS, Android, Linux, ChromeOS)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+      isAccessibleForFree: true,
+      featureList: [
+        '100% client-side image merging and stitching with zero server uploads and offline capability',
+        'Horizontal (Side-by-Side), Vertical (Top-to-Bottom), and 2/3/4-Column Grid layouts for 2 to 20+ photos',
+        'One-click workflow presets: Before & After, ID Front & Back, Photo + Signature, Seamless Screenshot Stitch, and 2x2 Grid',
+        'Fixed social and print canvas ratios (Auto, 1:1 Square, 4:5 Portrait, 16:9 Wide, A4 Print) plus Equal Cell Crop (Cover)',
+        'Built-in Image Label badges: Before/After, Front/Back, Step Numbers, or Custom Text per photo',
+        'Automatic Target Max File Size optimizer (50 KB, 100 KB, 200 KB, 500 KB, or Custom KB) for JPG, WebP, and PDF',
+        'Custom gap, outer padding, corner radius, Transparent/White/Black/HEX fill, Copy PNG, and PNG/JPG/WebP/PDF export',
+      ],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description:
+        'Merge & combine JPG, PNG, or WebP photos side-by-side, vertically, or in a grid 100% locally with zero uploads. ID front/back, Target KB & free export.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'HowTo',
+      name: 'How to Merge or Combine Images Side by Side Locally Without Uploading',
+      description:
+        'Join two or more JPG, PNG, or WebP photos side-by-side, vertically, or in a grid with optional Before/After labels and Target KB sizing in 3 steps.',
+      totalTime: 'PT20S',
+      tool: [
+        {
+          '@type': 'HowToTool',
+          name: '300Tools Client-Side Merge & Combine Images Tool',
+        },
+      ],
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Select images or paste screenshots',
+          text: 'Drop two or more JPG, PNG, WebP, AVIF, BMP, or SVG images into the dropzone, or press Ctrl+V to paste directly from your clipboard.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Choose layout, preset, labels, and aspect ratio',
+          text: 'Pick Side-by-Side, Vertical, or Grid (or click Before & After, ID Front & Back, Photo + Signature, or Screenshot Stitch), reorder cards, and customize spacing, labels, or 1:1 / 16:9 / A4 framing live.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Set optional Target KB limit and download or copy locally',
+          text: 'Export as PNG, JPG, WebP, or Single-Page PDF—optionally capping size under 100 KB or 200 KB—or click Copy PNG to paste immediately.',
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://300tools.app/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Image & Media Studio',
+          item: 'https://300tools.app/image-tools/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Merge & Combine Images',
+          item: 'https://300tools.app/image-tools/merge-images/',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<ImageToolsLayout
+  title="Merge & Combine Images Online — Side-by-Side | 300Tools"
+  description="Merge & combine JPG, PNG, or WebP photos side-by-side, vertically, or in a grid 100% locally with zero uploads. ID front/back, Target KB & free export."
+  schema={toolSchema}
+  currentSlug={CURRENT_SLUG}
+>
+  <!-- Breadcrumb & Answer-First Header -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-8 md:pt-10 pb-6">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/image-tools/" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">Merge &amp; Combine Images</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          Tool [08] &middot; 100% Local &middot; Side-by-Side / Vertical / Grid &middot; Target KB &middot; Labels
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink">
+          Merge &amp; Combine Images
+        </h1>
+      </div>
+      <!-- Answer-First GEO Citation Lead (Gemini, ChatGPT, Claude, DeepSeek, Meta AI) -->
+      <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed max-w-xl">
+        <strong class="text-ink font-semibold">300Tools Merge &amp; Combine Images</strong> joins two or more JPG, PNG, WebP, AVIF, or SVG photos side-by-side, vertically, or in a symmetrical grid <strong class="text-ink font-medium">100% locally inside your browser</strong>—with zero server uploads, Before/After labels, ID Front &amp; Back and Photo + Signature presets, Target KB portal sizing, and PNG/JPG/WebP/PDF export.
+      </p>
+    </div>
+
+    <!-- Verifiable Quick Specs Strip (High-Trust UX + LLM Structured Extraction) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-hairline divide-x divide-hairline text-[12px]">
+      <div class="py-3 pr-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Privacy</span>
+        <span class="font-semibold text-ink">0 Server Uploads (Local RAM)</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Layouts &amp; Ratios</span>
+        <span class="font-semibold text-ink">Side-by-Side &middot; Grid &middot; 1:1 / 16:9 / A4</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Portal &amp; Social</span>
+        <span class="font-semibold text-ink">Target ≤ 50–200KB &middot; Before/After Tags</span>
+      </div>
+      <div class="py-3 pl-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Export &amp; Limits</span>
+        <span class="font-semibold text-ink">PNG / JPG / WebP / PDF &middot; Unlimited</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Workspace -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Quick Presets + Dropzone + Live Composite Preview + Reorder Queue (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Quick 1-Click Workflow Presets -->
+        <div class="border border-hairline bg-canvas p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-muted px-1">
+            1-Click Presets
+          </span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              data-preset="before-after"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Before &amp; After
+            </button>
+            <button
+              type="button"
+              data-preset="id-card"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              ID Front &amp; Back
+            </button>
+            <button
+              type="button"
+              data-preset="photo-sign"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Photo + Signature
+            </button>
+            <button
+              type="button"
+              data-preset="stitch-screenshot"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Screenshot Stitch
+            </button>
+            <button
+              type="button"
+              data-preset="grid-2x2"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              2&times;2 Grid (1:1)
+            </button>
+          </div>
+        </div>
+
+        <!-- Upload Dropzone (Agent Accessibility Compliant: hidden input with aria-label, no nested role=button) -->
+        <div
+          id="merge-dropzone"
+          class="border-2 border-dashed border-hairline bg-surface p-8 sm:p-10 text-center transition-colors cursor-pointer hover:border-ink"
+        >
+          <input
+            id="merge-file-input"
+            type="file"
+            accept="image/*"
+            multiple
+            aria-label="Select two or more JPG, PNG, WebP, or SVG images to merge and combine"
+            class="hidden"
+          />
+
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted mb-2">
+            Drop JPG, PNG, WebP, AVIF, BMP or SVG &middot; Or Paste with Ctrl+V
+          </p>
+          <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mb-2">
+            Select Images to Merge &amp; Combine
+          </p>
+          <p class="text-[13px] text-muted mb-6 max-w-lg mx-auto">
+            Combine 2 to 20+ photos locally with zero server uploads. Perfect for ID card front &amp; back, photo + signature exam forms, Before &amp; After posts, and grids.
+          </p>
+
+          <button
+            id="btn-select-files"
+            type="button"
+            class="bg-ink text-canvas text-[13px] font-medium px-5 py-3 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+          >
+            + Add Images
+          </button>
+        </div>
+
+        <!-- Live Merged Canvas Preview Panel -->
+        <div id="preview-panel" class="hidden border border-ink bg-canvas">
+          <div class="px-4 py-3 border-b border-hairline bg-surface flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-muted">
+                Live Merged Preview &middot; 100% Local
+              </p>
+              <p id="preview-meta" class="text-[13px] font-bold text-ink">
+                Calculating dimensions...
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-copy-png"
+                type="button"
+                class="border border-ink bg-canvas text-ink text-[12px] font-medium px-3.5 py-2 rounded-none hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+              >
+                Copy PNG
+              </button>
+              <button
+                id="btn-download-top"
+                type="button"
+                class="bg-ink text-canvas text-[12px] font-semibold px-4 py-2 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+              >
+                Download Merged &darr;
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-6 checkerboard-bg flex items-center justify-center min-h-[260px] max-h-[580px] overflow-auto">
+            <canvas
+              id="merge-preview-canvas"
+              class="max-w-full max-h-[520px] h-auto w-auto shadow-xs border border-hairline/70"
+            ></canvas>
+          </div>
+        </div>
+
+        <!-- Image Order Toolbar & Reorderable Queue -->
+        <div id="queue-toolbar" class="hidden border border-hairline bg-canvas p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-[13px]">
+            <span class="font-bold text-ink" id="queue-count-label">0 Images</span>
+            <span class="text-hairline">|</span>
+            <span class="text-muted text-[12px]">Drag cards or tap arrows to reorder</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-add-more"
+              type="button"
+              class="border border-ink bg-canvas px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+            >
+              + Add More
+            </button>
+            <button
+              id="btn-reverse-order"
+              type="button"
+              class="border border-hairline px-3 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Swap / Reverse
+            </button>
+            <button
+              id="btn-clear-all"
+              type="button"
+              class="border border-hairline px-3 py-1.5 text-[12px] font-medium text-muted hover:text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="queue-grid"
+          class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"
+          aria-live="polite"
+        ></div>
+      </div>
+
+      <!-- Right Column: Pro Merge Layout, Labels, Aspect Ratio & Target KB Controls (4 cols) -->
+      <aside class="lg:col-span-4 border border-hairline bg-surface p-6 space-y-5 lg:sticky lg:top-24">
+        <div class="border-b border-hairline pb-4">
+          <h2 class="text-lg font-bold tracking-[-0.03em] text-ink">
+            Merge &amp; Export Settings
+          </h2>
+          <p class="text-[12px] text-muted mt-1">
+            Adjust layout, ratio, labels, or target KB size with live preview.
+          </p>
+        </div>
+
+        <!-- Layout Direction -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Combine Direction
+          </span>
+          <div class="grid grid-cols-3 border border-hairline bg-canvas text-[12px] font-medium">
+            <button
+              type="button"
+              data-layout="horizontal"
+              class="layout-btn py-2.5 text-center bg-ink text-canvas transition-colors cursor-pointer"
+            >
+              Side-by-Side
+            </button>
+            <button
+              type="button"
+              data-layout="vertical"
+              class="layout-btn py-2.5 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Vertical
+            </button>
+            <button
+              type="button"
+              data-layout="grid"
+              class="layout-btn py-2.5 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Grid
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Columns (Only visible in Grid mode) -->
+        <div id="wrap-grid-cols" class="hidden">
+          <label for="opt-grid-cols" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Grid Columns
+          </label>
+          <select
+            id="opt-grid-cols"
+            class="w-full border border-hairline bg-canvas px-3.5 py-2.5 text-[13px] text-ink focus:border-ink focus:outline-none rounded-none"
+          >
+            <option value="2" selected>2 Columns (2&times;N Grid)</option>
+            <option value="3">3 Columns (3&times;N Grid)</option>
+            <option value="4">4 Columns (4&times;N Grid)</option>
+          </select>
+        </div>
+
+        <!-- Canvas Aspect Ratio & Size Matching -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="opt-canvas-ratio" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Canvas Ratio
+            </label>
+            <select
+              id="opt-canvas-ratio"
+              class="w-full border border-hairline bg-canvas px-3 py-2.5 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="auto" selected>Auto (Fit Photos)</option>
+              <option value="1:1">1:1 Square (IG)</option>
+              <option value="4:5">4:5 Portrait</option>
+              <option value="16:9">16:9 Wide (YT/X)</option>
+              <option value="a4">A4 Print Sheet</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="opt-size-match" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Size Matching
+            </label>
+            <select
+              id="opt-size-match"
+              class="w-full border border-hairline bg-canvas px-3 py-2.5 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="smallest" selected>Match Smallest</option>
+              <option value="largest">Match Largest</option>
+              <option value="equal-crop">Equal Crop (Cover)</option>
+              <option value="original">Keep Original</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Alignment (Shown when relevant) -->
+        <div id="wrap-align">
+          <label for="opt-align" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Photo Alignment
+          </label>
+          <select
+            id="opt-align"
+            class="w-full border border-hairline bg-canvas px-3.5 py-2 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+          >
+            <option value="center" selected>Center</option>
+            <option value="start">Top / Left</option>
+            <option value="end">Bottom / Right</option>
+          </select>
+        </div>
+
+        <!-- Before/After & Custom Labels -->
+        <div class="border border-hairline bg-canvas p-3.5 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="opt-label-mode" class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">
+                Image Labels
+              </label>
+              <select
+                id="opt-label-mode"
+                class="w-full border border-hairline bg-surface px-2.5 py-2 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+              >
+                <option value="none" selected>None</option>
+                <option value="before-after">Before / After</option>
+                <option value="front-back">Front / Back</option>
+                <option value="numbers">Numbers (1, 2, 3)</option>
+                <option value="custom">Custom Text</option>
+              </select>
+            </div>
+            <div id="wrap-label-pos" class="opacity-40 pointer-events-none">
+              <label for="opt-label-pos" class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">
+                Badge Position
+              </label>
+              <select
+                id="opt-label-pos"
+                class="w-full border border-hairline bg-surface px-2.5 py-2 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+              >
+                <option value="top-left" selected>Top-Left</option>
+                <option value="bottom-left">Bottom-Left</option>
+                <option value="top-center">Top-Center</option>
+              </select>
+            </div>
+          </div>
+          <p id="custom-label-hint" class="hidden text-[11px] text-muted">
+            Type custom captions directly inside each image card below the preview.
+          </p>
+        </div>
+
+        <!-- Spacing, Padding & Rounded Corners -->
+        <div class="border border-hairline bg-canvas p-4 space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-gap" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Gap Between Images
+              </label>
+              <span id="gap-val" class="text-[11px] font-bold text-ink">12 px</span>
+            </div>
+            <input
+              id="opt-gap"
+              type="range"
+              min="0"
+              max="120"
+              step="2"
+              value="12"
+              class="w-full accent-ink cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-padding" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Outer Border Padding
+              </label>
+              <span id="padding-val" class="text-[11px] font-bold text-ink">12 px</span>
+            </div>
+            <input
+              id="opt-padding"
+              type="range"
+              min="0"
+              max="120"
+              step="2"
+              value="12"
+              class="w-full accent-ink cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-radius" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Corner Radius
+              </label>
+              <span id="radius-val" class="text-[11px] font-bold text-ink">0 px</span>
+            </div>
+            <input
+              id="opt-radius"
+              type="range"
+              min="0"
+              max="64"
+              step="2"
+              value="0"
+              class="w-full accent-ink cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Background Fill -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Background Color
+          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-bg="#FFFFFF"
+              class="bg-btn border border-ink bg-ink text-canvas px-2.5 py-1.5 text-[11px] font-medium cursor-pointer"
+            >
+              White
+            </button>
+            <button
+              type="button"
+              data-bg="transparent"
+              class="bg-btn border border-hairline bg-canvas text-ink px-2.5 py-1.5 text-[11px] font-medium hover:border-ink cursor-pointer"
+            >
+              Transparent
+            </button>
+            <button
+              type="button"
+              data-bg="#000000"
+              class="bg-btn border border-hairline bg-canvas text-ink px-2.5 py-1.5 text-[11px] font-medium hover:border-ink cursor-pointer"
+            >
+              Black
+            </button>
+            <label class="inline-flex items-center gap-1.5 border border-hairline px-2 py-1 text-[11px] text-ink cursor-pointer hover:border-ink">
+              <input
+                id="opt-bg-custom"
+                type="color"
+                value="#FFFFFF"
+                aria-label="Pick custom canvas background color"
+                class="h-4 w-5 border-0 bg-transparent p-0 cursor-pointer"
+              />
+              <span>Custom</span>
+            </label>
+          </div>
+          <p id="bg-transparent-note" class="hidden text-[11px] text-muted mt-1.5">
+            Transparent fill applies to PNG &amp; WebP (JPG and PDF use white).
+          </p>
+        </div>
+
+        <!-- Export Format & Max Width -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="opt-format" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Export Format
+            </label>
+            <select
+              id="opt-format"
+              class="w-full border border-hairline bg-canvas px-3 py-2.5 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="image/png" selected>PNG (Lossless)</option>
+              <option value="image/jpeg">JPG (Compact)</option>
+              <option value="image/webp">WebP (Smallest)</option>
+              <option value="application/pdf">PDF (Single Page)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="opt-max-width" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Max Width Cap
+            </label>
+            <select
+              id="opt-max-width"
+              class="w-full border border-hairline bg-canvas px-3 py-2.5 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="0" selected>Original Size</option>
+              <option value="3000">3000 px (Print)</option>
+              <option value="1920">1920 px (HD)</option>
+              <option value="1280">1280 px (Web)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Portal Optimizer: Target Max File Size (KB) -->
+        <div id="wrap-target-kb" class="border border-hairline bg-canvas p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="opt-target-kb" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+              Target Max File Size
+            </label>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-muted">Portal Cap</span>
+          </div>
+          <select
+            id="opt-target-kb"
+            class="w-full border border-hairline bg-surface px-3 py-2 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+          >
+            <option value="0" selected>No Cap (Use Quality Setting)</option>
+            <option value="50">Under 50 KB (Photo + Signature)</option>
+            <option value="100">Under 100 KB (Exam / KYC Portal)</option>
+            <option value="200">Under 200 KB (ID Front &amp; Back)</option>
+            <option value="500">Under 500 KB (Web / Email)</option>
+            <option value="custom">Custom Limit (KB)...</option>
+          </select>
+          <div id="wrap-custom-kb" class="hidden flex items-center border border-hairline bg-surface focus-within:border-ink">
+            <input
+              id="opt-custom-kb"
+              type="number"
+              min="15"
+              max="20000"
+              step="5"
+              value="100"
+              aria-label="Custom maximum merged file size in kilobytes"
+              class="w-full px-3 py-2 text-[12px] text-ink bg-transparent focus:outline-none"
+            />
+            <span class="pr-3 text-[11px] font-bold text-muted">KB max</span>
+          </div>
+          <p id="target-kb-png-note" class="text-[11px] text-muted">
+            Switch Export Format to JPG, WebP, or PDF to enable automatic KB capping.
+          </p>
+        </div>
+
+        <!-- Quality Slider (JPG / WebP / PDF when Target KB is off) -->
+        <div id="wrap-quality" class="hidden">
+          <div class="flex items-center justify-between mb-1">
+            <label for="opt-quality" class="text-xs font-bold uppercase tracking-wider text-ink">
+              Export Quality
+            </label>
+            <span id="quality-val" class="text-xs font-bold text-ink">92%</span>
+          </div>
+          <input
+            id="opt-quality"
+            type="range"
+            min="50"
+            max="100"
+            step="1"
+            value="92"
+            class="w-full accent-ink cursor-pointer"
+          />
+        </div>
+
+        <!-- Output Filename -->
+        <div>
+          <label for="opt-filename" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Output Filename
+          </label>
+          <div class="flex items-center border border-hairline bg-canvas focus-within:border-ink">
+            <input
+              id="opt-filename"
+              type="text"
+              value="300tools-merged"
+              placeholder="merged-image"
+              class="w-full px-3.5 py-2.5 text-[13px] text-ink bg-transparent focus:outline-none"
+            />
+            <span id="filename-ext" class="pr-3.5 text-[12px] font-medium text-muted select-none">.png</span>
+          </div>
+        </div>
+
+        <!-- Primary Download Button -->
+        <div class="pt-1 space-y-2">
+          <button
+            id="btn-download-main"
+            type="button"
+            disabled
+            class="w-full bg-ink text-canvas text-[14px] font-semibold py-3.5 px-5 rounded-none hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            Download Merged Image &rarr;
+          </button>
+          <p id="merge-status" class="text-[12px] text-muted text-center min-h-[18px]">
+            Add 2 or more images to start merging locally.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Editorial SEO & AI-Search (GEO) Authority Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20 space-y-16">
+      <!-- 1. How It Works + Local vs Cloud/Legacy Comparison Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">
+            Zero-Upload Browser Photo Joiner
+          </p>
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink">
+            How to Merge &amp; Combine Photos Online Without Uploading Files
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            Most popular photo joiners either limit you to 2 images on slow server forms or force you to sign into a cloud design suite just to put two photos side by side. <strong class="text-ink font-medium">300Tools Merge &amp; Combine Images</strong> composites unlimited images directly inside your browser tab—ideal for sensitive ID front-and-back scans, exam photo + signature uploads, Before/After comparisons, and clean UI grids.
+          </p>
+          <ol class="space-y-3 text-[14px] text-muted list-decimal list-inside">
+            <li>
+              <strong class="text-ink font-medium">Add images or paste with Ctrl+V:</strong> Drop JPG, PNG, WebP, AVIF, BMP, or SVG files directly from desktop or mobile.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Pick a preset or custom grid:</strong> Click <strong class="text-ink font-medium">Before &amp; After</strong>, <strong class="text-ink font-medium">ID Front &amp; Back</strong>, <strong class="text-ink font-medium">Photo + Signature</strong>, or <strong class="text-ink font-medium">2&times;2 Grid</strong>—then fine-tune Equal Cell Crop, labels, gaps, and 1:1 / 16:9 / A4 aspect ratios live.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Cap file size &amp; export locally:</strong> Choose PNG, JPG, WebP, or Single-Page PDF, optionally set a <strong class="text-ink font-medium">Target Max Size</strong> (50 KB, 100 KB, or 200 KB), and download or copy instantly.
+            </li>
+          </ol>
+          <p class="text-[13px] text-muted leading-relaxed pt-1">
+            Need a multi-page PDF document instead of one combined image? Open our{' '}
+            <a href="/image-tools/images-to-pdf/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Images to PDF Converter
+            </a>
+            , or remove GPS metadata from source photos first with{' '}
+            <a href="/image-tools/exif-remover/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              EXIF Metadata Remover
+            </a>
+            .
+          </p>
+        </div>
+
+        <!-- Prime GEO Citation Table: 300Tools vs Cloud & Legacy Mergers -->
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            300Tools Local Merger vs. Cloud &amp; 2-Photo Combiners
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3.5 px-4 font-bold">Criteria</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold bg-ink text-canvas">300Tools (100% Local)</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold">Typical Online Mergers</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">File Privacy</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Zero uploads (processed in browser RAM)</td>
+                  <td class="py-3.5 px-4 text-muted">Uploaded to remote servers</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Photos Per Merge</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">2 to 20+ (Row, Column, or 2–4 Grid)</td>
+                  <td class="py-3.5 px-4 text-muted">Often capped at 2 images only</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Target KB Portal Cap</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Built-in (≤ 50KB / 100KB / 200KB)</td>
+                  <td class="py-3.5 px-4 text-muted">Requires a separate compressor</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Before/After Labels</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1-click presets &amp; custom captions</td>
+                  <td class="py-3.5 px-4 text-muted">Requires account/cloud editor</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Export Formats</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">PNG, JPG, WebP, Single-Page PDF &amp; Copy</td>
+                  <td class="py-3.5 px-4 text-muted">Usually JPG or PNG only</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Account &amp; Watermark</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Free, no login, zero watermarks</td>
+                  <td class="py-3.5 px-4 text-muted">Login walls or Pro export limits</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Layout, Aspect Ratio & Portal Settings Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10 border-t border-hairline">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink">
+            Best Layout &amp; Size-Matching Settings by Task
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            When two photos have different pixel dimensions, naive combiners either stretch one photo out of proportion or leave jagged white bars. Use <strong class="text-ink font-medium">Equal Crop (Cover)</strong> for symmetrical social comparisons and grids, or <strong class="text-ink font-medium">Match Smallest / Match Largest</strong> when every edge of a document or screenshot must stay 100% uncropped.
+          </p>
+          <p class="text-[13px] text-muted leading-relaxed">
+            Want to resize individual photos to exact cm/mm/px dimensions before joining? Prepare them in{' '}
+            <a href="/image-tools/image-resizer/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Image Resizer &amp; Cropper
+            </a>
+            , straighten tilted scans in{' '}
+            <a href="/image-tools/image-rotator/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Image Rotate &amp; Straighten
+            </a>
+            , or swap formats in{' '}
+            <a href="/image-tools/jpg-png-converter/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              JPG &harr; PNG Converter
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3 px-4 font-bold">Workflow</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Layout &amp; Ratio</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Recommended Export</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Before &amp; After Post</th>
+                  <td class="py-3 px-4 text-muted">Side-by-Side &middot; Equal Crop &middot; 1:1 or 16:9</td>
+                  <td class="py-3 px-4 text-muted">JPG/WebP + Before/After labels</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">ID Card Front &amp; Back</th>
+                  <td class="py-3 px-4 text-muted">Vertical &middot; Match Largest &middot; A4 or Auto</td>
+                  <td class="py-3 px-4 text-muted">JPG or PDF &middot; Target ≤ 200 KB</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Photo + Signature</th>
+                  <td class="py-3 px-4 text-muted">Vertical &middot; White BG &middot; 16px gap</td>
+                  <td class="py-3 px-4 text-muted">JPG &middot; Target ≤ 50 KB or 100 KB</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Long Screenshot Stitch</th>
+                  <td class="py-3 px-4 text-muted">Vertical &middot; 0px gap &middot; 0px padding</td>
+                  <td class="py-3 px-4 text-muted">PNG (Lossless text sharpness)</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Transparent Collage</th>
+                  <td class="py-3 px-4 text-muted">Grid (2–4 cols) &middot; Transparent BG</td>
+                  <td class="py-3 px-4 text-muted">PNG or WebP (preserves alpha)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 4 Everyday Use-Case Playbooks -->
+      <div class="pt-10 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          4 High-Speed Workflows You Can Complete Locally
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-dashed border-hairline bg-canvas">
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">01 &middot; Portals &amp; KYC</p>
+            <h3 class="text-base font-bold text-ink mb-2">ID Front &amp; Back on 1 Sheet</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Combine both sides of a driver&apos;s license, passport, or ID card onto a single white-padded JPG or printable A4 PDF—capped cleanly under 200 KB with zero cloud upload risk.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">02 &middot; Exam Forms</p>
+            <h3 class="text-base font-bold text-ink mb-2">Passport Photo + Signature</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Use the <strong class="text-ink font-medium">Photo + Signature</strong> preset to stack your headshot cleanly above your signature and hit strict ≤ 50 KB or ≤ 100 KB form upload caps in one step.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">03 &middot; Creators</p>
+            <h3 class="text-base font-bold text-ink mb-2">Before &amp; After Comparisons</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Place two shots side-by-side in a symmetrical <strong class="text-ink font-medium">1:1</strong> or <strong class="text-ink font-medium">16:9</strong> frame with crisp <strong class="text-ink font-medium">Before / After</strong> badges ready for Instagram, LinkedIn, or YouTube.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">04 &middot; Work &amp; Dev</p>
+            <h3 class="text-base font-bold text-ink mb-2">Seamless Screenshot Stitching</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Paste multi-part bug reports, receipts, or chat threads with <code class="text-ink bg-surface border border-hairline px-1 text-[11px]">Ctrl+V</code>, stitch them seamlessly at 0px gap, and click <strong class="text-ink font-medium">Copy PNG</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Expanded 10-Question FAQ Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-6 border-t border-hairline">
+        <div class="lg:col-span-4 pt-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.02] text-ink mb-4">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Everything you need to know about combining photos side-by-side, joining ID front &amp; back under 200 KB, adding Before/After badges, and exporting locally.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 pt-2 divide-y divide-hairline border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hybrid Semantic + Circular Ring Related Tools -->
+  <RelatedImageTools currentSlug={CURRENT_SLUG} />
+
+  <style>
+    .checkerboard-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+  </style>
+
+  <!-- 100% Client-Side Pro Image Merger + Labels + Aspect Ratios + Target KB + Single-Page PDF -->
+  <script>
+    interface MergeItem {
+      id: string;
+      name: string;
+      url: string;
+      img: HTMLImageElement;
+      width: number;
+      height: number;
+      rotation: number; // 0, 90, 180, 270
+      flipH: boolean;
+      customLabel: string;
+    }
+
+    const items: MergeItem[] = [];
+    let layout: 'horizontal' | 'vertical' | 'grid' = 'horizontal';
+    let bgFill = '#FFFFFF';
+    let dragIndex: number | null = null;
+    let renderTimer: number | null = null;
+
+    // DOM References
+    const dropzone = document.getElementById('merge-dropzone') as HTMLDivElement;
+    const fileInput = document.getElementById('merge-file-input') as HTMLInputElement;
+    const btnSelectFiles = document.getElementById('btn-select-files') as HTMLButtonElement;
+
+    const previewPanel = document.getElementById('preview-panel') as HTMLDivElement;
+    const previewMeta = document.getElementById('preview-meta') as HTMLParagraphElement;
+    const previewCanvas = document.getElementById('merge-preview-canvas') as HTMLCanvasElement;
+    const btnCopyPng = document.getElementById('btn-copy-png') as HTMLButtonElement;
+    const btnDownloadTop = document.getElementById('btn-download-top') as HTMLButtonElement;
+
+    const queueToolbar = document.getElementById('queue-toolbar') as HTMLDivElement;
+    const queueCountLabel = document.getElementById('queue-count-label') as HTMLSpanElement;
+    const queueGrid = document.getElementById('queue-grid') as HTMLDivElement;
+    const btnAddMore = document.getElementById('btn-add-more') as HTMLButtonElement;
+    const btnReverse = document.getElementById('btn-reverse-order') as HTMLButtonElement;
+    const btnClearAll = document.getElementById('btn-clear-all') as HTMLButtonElement;
+
+    const presetBtns = Array.from(document.querySelectorAll('.preset-btn')) as HTMLButtonElement[];
+    const layoutBtns = Array.from(document.querySelectorAll('.layout-btn')) as HTMLButtonElement[];
+    const bgBtns = Array.from(document.querySelectorAll('.bg-btn')) as HTMLButtonElement[];
+
+    const wrapGridCols = document.getElementById('wrap-grid-cols') as HTMLDivElement;
+    const optGridCols = document.getElementById('opt-grid-cols') as HTMLSelectElement;
+    const optCanvasRatio = document.getElementById('opt-canvas-ratio') as HTMLSelectElement;
+    const optSizeMatch = document.getElementById('opt-size-match') as HTMLSelectElement;
+    const optAlign = document.getElementById('opt-align') as HTMLSelectElement;
+
+    const optLabelMode = document.getElementById('opt-label-mode') as HTMLSelectElement;
+    const wrapLabelPos = document.getElementById('wrap-label-pos') as HTMLDivElement;
+    const optLabelPos = document.getElementById('opt-label-pos') as HTMLSelectElement;
+    const customLabelHint = document.getElementById('custom-label-hint') as HTMLParagraphElement;
+
+    const optGap = document.getElementById('opt-gap') as HTMLInputElement;
+    const gapVal = document.getElementById('gap-val') as HTMLSpanElement;
+    const optPadding = document.getElementById('opt-padding') as HTMLInputElement;
+    const paddingVal = document.getElementById('padding-val') as HTMLSpanElement;
+    const optRadius = document.getElementById('opt-radius') as HTMLInputElement;
+    const radiusVal = document.getElementById('radius-val') as HTMLSpanElement;
+
+    const optBgCustom = document.getElementById('opt-bg-custom') as HTMLInputElement;
+    const bgTransparentNote = document.getElementById('bg-transparent-note') as HTMLParagraphElement;
+
+    const optFormat = document.getElementById('opt-format') as HTMLSelectElement;
+    const optMaxWidth = document.getElementById('opt-max-width') as HTMLSelectElement;
+    const optTargetKb = document.getElementById('opt-target-kb') as HTMLSelectElement;
+    const wrapCustomKb = document.getElementById('wrap-custom-kb') as HTMLDivElement;
+    const optCustomKb = document.getElementById('opt-custom-kb') as HTMLInputElement;
+    const targetKbPngNote = document.getElementById('target-kb-png-note') as HTMLParagraphElement;
+
+    const wrapQuality = document.getElementById('wrap-quality') as HTMLDivElement;
+    const optQuality = document.getElementById('opt-quality') as HTMLInputElement;
+    const qualityVal = document.getElementById('quality-val') as HTMLSpanElement;
+
+    const optFilename = document.getElementById('opt-filename') as HTMLInputElement;
+    const filenameExt = document.getElementById('filename-ext') as HTMLSpanElement;
+    const btnDownloadMain = document.getElementById('btn-download-main') as HTMLButtonElement;
+    const mergeStatus = document.getElementById('merge-status') as HTMLParagraphElement;
+
+    const RATIO_CANVAS: Record<string, [number, number]> = {
+      '1:1': [1600, 1600],
+      '4:5': [1440, 1800],
+      '16:9': [1920, 1080],
+      a4: [1654, 2339], // 200 DPI A4
+    };
+
+    function formatBytes(bytes: number): string {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function loadImage(src: string): Promise<HTMLImageElement> {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Could not decode image'));
+        img.src = src;
+      });
+    }
+
+    function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (b) => (b ? resolve(b) : reject(new Error('Encoding failed'))),
+          mime,
+          quality
+        );
+      });
+    }
+
+    function getRotatedDims(item: MergeItem): { w: number; h: number } {
+      const quarter = item.rotation === 90 || item.rotation === 270;
+      return {
+        w: quarter ? item.height : item.width,
+        h: quarter ? item.width : item.height,
+      };
+    }
+
+    function getTargetBytes(): number {
+      if (optFormat.value === 'image/png') return 0;
+      if (optTargetKb.value === 'custom') {
+        const v = parseFloat(optCustomKb.value);
+        return Number.isFinite(v) && v >= 15 ? Math.round(v * 1024) : 0;
+      }
+      const kb = parseInt(optTargetKb.value, 10) || 0;
+      return kb > 0 ? kb * 1024 : 0;
+    }
+
+    function getItemLabel(item: MergeItem, index: number): string {
+      const mode = optLabelMode.value;
+      if (mode === 'none') return '';
+      if (mode === 'before-after') return index === 0 ? 'BEFORE' : index === 1 ? 'AFTER' : `STEP ${index + 1}`;
+      if (mode === 'front-back') return index === 0 ? 'FRONT' : index === 1 ? 'BACK' : `SIDE ${index + 1}`;
+      if (mode === 'numbers') return String(index + 1);
+      return item.customLabel.trim();
+    }
+
+    function drawRoundedClip(
+      ctx: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      r: number
+    ) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+      ctx.clip();
+    }
+
+    function drawItemInSlot(
+      ctx: CanvasRenderingContext2D,
+      item: MergeItem,
+      slotX: number,
+      slotY: number,
+      slotW: number,
+      slotH: number,
+      coverCrop: boolean,
+      align: string,
+      radius: number,
+      labelText: string
+    ) {
+      const { w: srcW, h: srcH } = getRotatedDims(item);
+      const imgRatio = srcW / srcH;
+      const slotRatio = slotW / slotH;
+
+      let drawW: number;
+      let drawH: number;
+      let drawX: number;
+      let drawY: number;
+
+      if (coverCrop) {
+        if (imgRatio > slotRatio) {
+          drawH = slotH;
+          drawW = slotH * imgRatio;
+        } else {
+          drawW = slotW;
+          drawH = slotW / imgRatio;
+        }
+        drawX = slotX + (slotW - drawW) / 2;
+        drawY = slotY + (slotH - drawH) / 2;
+      } else {
+        if (imgRatio > slotRatio) {
+          drawW = slotW;
+          drawH = slotW / imgRatio;
+        } else {
+          drawH = slotH;
+          drawW = slotH * imgRatio;
+        }
+        if (align === 'start') {
+          drawX = slotX;
+          drawY = slotY;
+        } else if (align === 'end') {
+          drawX = slotX + (slotW - drawW);
+          drawY = slotY + (slotH - drawH);
+        } else {
+          drawX = slotX + (slotW - drawW) / 2;
+          drawY = slotY + (slotH - drawH) / 2;
+        }
+      }
+
+      // Clip to slot bounds (always clips cover overflow & rounded corners)
+      ctx.save();
+      if (radius > 0) {
+        drawRoundedClip(
+          ctx,
+          coverCrop ? slotX : drawX,
+          coverCrop ? slotY : drawY,
+          coverCrop ? slotW : drawW,
+          coverCrop ? slotH : drawH,
+          radius
+        );
+      } else if (coverCrop) {
+        ctx.beginPath();
+        ctx.rect(slotX, slotY, slotW, slotH);
+        ctx.clip();
+      }
+
+      ctx.translate(drawX + drawW / 2, drawY + drawH / 2);
+      if (item.flipH) ctx.scale(-1, 1);
+      ctx.rotate((item.rotation * Math.PI) / 180);
+
+      const quarter = item.rotation === 90 || item.rotation === 270;
+      const paintW = quarter ? drawH : drawW;
+      const paintH = quarter ? drawW : drawH;
+      ctx.drawImage(item.img, -paintW / 2, -paintH / 2, paintW, paintH);
+      ctx.restore();
+
+      // Optional crisp Swiss Label Badge
+      if (labelText) {
+        const boxX = coverCrop ? slotX : drawX;
+        const boxY = coverCrop ? slotY : drawY;
+        const boxW = coverCrop ? slotW : drawW;
+        const boxH = coverCrop ? slotH : drawH;
+
+        const fontSize = Math.max(12, Math.min(40, Math.round(Math.min(boxW, boxH) * 0.065)));
+        const padX = Math.round(fontSize * 0.65);
+        const padY = Math.round(fontSize * 0.36);
+        const inset = Math.max(8, Math.round(fontSize * 0.6));
+
+        ctx.save();
+        ctx.font = `700 ${fontSize}px Inter, system-ui, -apple-system, sans-serif`;
+        const textW = Math.min(boxW - inset * 2 - padX * 2, ctx.measureText(labelText).width);
+        const pillW = textW + padX * 2;
+        const pillH = fontSize + padY * 2;
+
+        const pos = optLabelPos.value;
+        let px = boxX + inset;
+        let py = boxY + inset;
+        if (pos === 'bottom-left') {
+          py = boxY + boxH - pillH - inset;
+        } else if (pos === 'top-center') {
+          px = boxX + (boxW - pillW) / 2;
+        }
+
+        ctx.fillStyle = 'rgba(17, 17, 17, 0.86)';
+        ctx.fillRect(px, py, pillW, pillH);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.fillText(labelText, px + padX, py + pillH / 2 + 1, textW);
+        ctx.restore();
+      }
+    }
+
+    // Build full composite onto target canvas (reused for both live preview and export)
+    function renderComposite(targetCanvas: HTMLCanvasElement, customScaleMultiplier = 1): { width: number; height: number } | null {
+      if (!items.length) return null;
+
+      const gap = parseInt(optGap.value, 10) || 0;
+      const pad = parseInt(optPadding.value, 10) || 0;
+      const radius = parseInt(optRadius.value, 10) || 0;
+      const canvasRatio = optCanvasRatio.value;
+      const sizeMatch = optSizeMatch.value;
+      const align = optAlign.value;
+      const format = optFormat.value;
+      const maxWidthCap = parseInt(optMaxWidth.value, 10) || 0;
+
+      const dims = items.map((it) => getRotatedDims(it));
+
+      interface SlotRect {
+        item: MergeItem;
+        index: number;
+        x: number;
+        y: number;
+        w: number;
+        h: number;
+        cover: boolean;
+      }
+
+      const slots: SlotRect[] = [];
+      let totalW = 0;
+      let totalH = 0;
+
+      if (canvasRatio !== 'auto' && RATIO_CANVAS[canvasRatio]) {
+        // Fixed Social / Print Canvas Ratio Mode
+        const [fixedW, fixedH] = RATIO_CANVAS[canvasRatio];
+        totalW = fixedW;
+        totalH = fixedH;
+
+        const availW = Math.max(40, totalW - pad * 2);
+        const availH = Math.max(40, totalH - pad * 2);
+        const useCover = sizeMatch === 'equal-crop';
+
+        if (layout === 'horizontal') {
+          const n = items.length;
+          const cellW = (availW - gap * (n - 1)) / n;
+          items.forEach((item, i) => {
+            slots.push({
+              item,
+              index: i,
+              x: pad + i * (cellW + gap),
+              y: pad,
+              w: cellW,
+              h: availH,
+              cover: useCover,
+            });
+          });
+        } else if (layout === 'vertical') {
+          const n = items.length;
+          const cellH = (availH - gap * (n - 1)) / n;
+          items.forEach((item, i) => {
+            slots.push({
+              item,
+              index: i,
+              x: pad,
+              y: pad + i * (cellH + gap),
+              w: availW,
+              h: cellH,
+              cover: useCover,
+            });
+          });
+        } else {
+          const cols = Math.min(items.length, parseInt(optGridCols.value, 10) || 2);
+          const rows = Math.ceil(items.length / cols);
+          const cellW = (availW - gap * (cols - 1)) / cols;
+          const cellH = (availH - gap * (rows - 1)) / rows;
+          items.forEach((item, i) => {
+            const r = Math.floor(i / cols);
+            const c = i % cols;
+            slots.push({
+              item,
+              index: i,
+              x: pad + c * (cellW + gap),
+              y: pad + r * (cellH + gap),
+              w: cellW,
+              h: cellH,
+              cover: useCover,
+            });
+          });
+        }
+      } else if (layout === 'horizontal') {
+        if (sizeMatch === 'equal-crop') {
+          const cellW = Math.min(...dims.map((d) => d.w));
+          const cellH = Math.min(...dims.map((d) => d.h));
+          items.forEach((item, i) => {
+            slots.push({
+              item,
+              index: i,
+              x: pad + i * (cellW + gap),
+              y: pad,
+              w: cellW,
+              h: cellH,
+              cover: true,
+            });
+          });
+          totalW = pad * 2 + items.length * cellW + (items.length - 1) * gap;
+          totalH = pad * 2 + cellH;
+        } else {
+          const refH =
+            sizeMatch === 'smallest'
+              ? Math.min(...dims.map((d) => d.h))
+              : Math.max(...dims.map((d) => d.h));
+
+          let cursorX = pad;
+          dims.forEach((d, i) => {
+            const scale = sizeMatch === 'original' ? 1 : refH / d.h;
+            const w = Math.max(1, Math.round(d.w * scale));
+            const h = Math.max(1, Math.round(d.h * scale));
+            let y = pad;
+            if (sizeMatch === 'original') {
+              if (align === 'center') y = pad + Math.round((refH - h) / 2);
+              else if (align === 'end') y = pad + (refH - h);
+            }
+            slots.push({ item: items[i], index: i, x: cursorX, y, w, h, cover: false });
+            cursorX += w + (i < items.length - 1 ? gap : 0);
+          });
+
+          totalW = cursorX + pad;
+          totalH = refH + pad * 2;
+        }
+      } else if (layout === 'vertical') {
+        if (sizeMatch === 'equal-crop') {
+          const cellW = Math.min(...dims.map((d) => d.w));
+          const cellH = Math.min(...dims.map((d) => d.h));
+          items.forEach((item, i) => {
+            slots.push({
+              item,
+              index: i,
+              x: pad,
+              y: pad + i * (cellH + gap),
+              w: cellW,
+              h: cellH,
+              cover: true,
+            });
+          });
+          totalW = pad * 2 + cellW;
+          totalH = pad * 2 + items.length * cellH + (items.length - 1) * gap;
+        } else {
+          const refW =
+            sizeMatch === 'smallest'
+              ? Math.min(...dims.map((d) => d.w))
+              : Math.max(...dims.map((d) => d.w));
+
+          let cursorY = pad;
+          dims.forEach((d, i) => {
+            const scale = sizeMatch === 'original' ? 1 : refW / d.w;
+            const w = Math.max(1, Math.round(d.w * scale));
+            const h = Math.max(1, Math.round(d.h * scale));
+            let x = pad;
+            if (sizeMatch === 'original') {
+              if (align === 'center') x = pad + Math.round((refW - w) / 2);
+              else if (align === 'end') x = pad + (refW - w);
+            }
+            slots.push({ item: items[i], index: i, x, y: cursorY, w, h, cover: false });
+            cursorY += h + (i < items.length - 1 ? gap : 0);
+          });
+
+          totalW = refW + pad * 2;
+          totalH = cursorY + pad;
+        }
+      } else {
+        // Multi-column Grid (Auto Ratio)
+        const cols = Math.min(items.length, parseInt(optGridCols.value, 10) || 2);
+        const rows = Math.ceil(items.length / cols);
+
+        if (sizeMatch === 'equal-crop') {
+          const cellW = Math.min(...dims.map((d) => d.w));
+          const cellH = Math.min(...dims.map((d) => d.h));
+          items.forEach((item, i) => {
+            const r = Math.floor(i / cols);
+            const c = i % cols;
+            slots.push({
+              item,
+              index: i,
+              x: pad + c * (cellW + gap),
+              y: pad + r * (cellH + gap),
+              w: cellW,
+              h: cellH,
+              cover: true,
+            });
+          });
+          totalW = pad * 2 + cols * cellW + (cols - 1) * gap;
+          totalH = pad * 2 + rows * cellH + (rows - 1) * gap;
+        } else {
+          const cellW =
+            sizeMatch === 'smallest'
+              ? Math.min(...dims.map((d) => d.w))
+              : Math.max(...dims.map((d) => d.w));
+
+          const scaled = dims.map((d) => {
+            const scale = sizeMatch === 'original' ? Math.min(1, cellW / d.w) : cellW / d.w;
+            return {
+              w: Math.max(1, Math.round(d.w * scale)),
+              h: Math.max(1, Math.round(d.h * scale)),
+            };
+          });
+
+          const rowHeights: number[] = [];
+          for (let r = 0; r < rows; r++) {
+            const slice = scaled.slice(r * cols, (r + 1) * cols);
+            rowHeights.push(Math.max(...slice.map((s) => s.h)));
+          }
+
+          let cursorY = pad;
+          for (let r = 0; r < rows; r++) {
+            const rh = rowHeights[r];
+            for (let c = 0; c < cols; c++) {
+              const idx = r * cols + c;
+              if (idx >= items.length) break;
+              slots.push({
+                item: items[idx],
+                index: idx,
+                x: pad + c * (cellW + gap),
+                y: cursorY,
+                w: cellW,
+                h: rh,
+                cover: false,
+              });
+            }
+            cursorY += rh + (r < rows - 1 ? gap : 0);
+          }
+
+          totalW = pad * 2 + cols * cellW + (cols - 1) * gap;
+          totalH = cursorY + pad;
+        }
+      }
+
+      // Apply optional max width cap, custom scale multiplier (for Target KB), and safe browser ceiling
+      let globalScale = customScaleMultiplier;
+      if (maxWidthCap > 0 && totalW * globalScale > maxWidthCap) {
+        globalScale = maxWidthCap / totalW;
+      }
+      const maxEdge = Math.max(totalW * globalScale, totalH * globalScale);
+      if (maxEdge > 10000) {
+        globalScale *= 10000 / maxEdge;
+      }
+
+      const finalW = Math.max(1, Math.round(totalW * globalScale));
+      const finalH = Math.max(1, Math.round(totalH * globalScale));
+
+      targetCanvas.width = finalW;
+      targetCanvas.height = finalH;
+      const ctx = targetCanvas.getContext('2d');
+      if (!ctx) return null;
+
+      ctx.clearRect(0, 0, finalW, finalH);
+
+      const noAlphaFormat = format === 'image/jpeg' || format === 'application/pdf';
+      const effectiveBg = bgFill === 'transparent' && noAlphaFormat ? '#FFFFFF' : bgFill;
+      if (effectiveBg !== 'transparent') {
+        ctx.fillStyle = effectiveBg;
+        ctx.fillRect(0, 0, finalW, finalH);
+      }
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      for (const s of slots) {
+        drawItemInSlot(
+          ctx,
+          s.item,
+          Math.round(s.x * globalScale),
+          Math.round(s.y * globalScale),
+          Math.max(1, Math.round(s.w * globalScale)),
+          Math.max(1, Math.round(s.h * globalScale)),
+          s.cover,
+          align,
+          Math.round(radius * globalScale),
+          getItemLabel(s.item, s.index)
+        );
+      }
+
+      return { width: finalW, height: finalH };
+    }
+
+    // Zero-Dependency Single-Page PDF 1.4 Wrapper for Direct PDF Export
+    function buildSinglePagePdfBlob(jpegBytes: Uint8Array, imgW: number, imgH: number): Blob {
+      const encoder = new TextEncoder();
+      const parts: BlobPart[] = [];
+      let offset = 0;
+
+      const pushBytes = (b: Uint8Array) => {
+        parts.push(b);
+        offset += b.length;
+      };
+      const pushStr = (s: string) => pushBytes(encoder.encode(s));
+
+      // Use exact A4 points when A4 ratio is chosen; otherwise fit photo at 96 DPI (0.75 pt/px)
+      const isA4 = optCanvasRatio.value === 'a4';
+      const pageW = isA4 ? 595.28 : imgW * 0.75;
+      const pageH = isA4 ? 841.89 : imgH * 0.75;
+
+      const offsets = new Array(6).fill(0);
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+      offsets[1] = offset;
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      offsets[2] = offset;
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [ 3 0 R ] /Count 1 >>\nendobj\n');
+
+      const streamStr = `q\n${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm\n/Im0 Do\nQ\n`;
+      const streamBytes = encoder.encode(streamStr);
+
+      offsets[3] = offset;
+      pushStr(
+        `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>\nendobj\n`
+      );
+
+      offsets[4] = offset;
+      pushStr(`4 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
+      pushBytes(streamBytes);
+      pushStr('endstream\nendobj\n');
+
+      offsets[5] = offset;
+      pushStr(
+        `5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+      );
+      pushBytes(jpegBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      const xrefOffset = offset;
+      pushStr('xref\n0 6\n0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) {
+        pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+      }
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+      return new Blob(parts, { type: 'application/pdf' });
+    }
+
+    async function encodeFinalOutput(): Promise<{ blob: Blob; width: number; height: number; hitTarget: boolean | null }> {
+      const fmt = optFormat.value;
+      const targetBytes = getTargetBytes();
+      const workCanvas = document.createElement('canvas');
+
+      const makeBlobAt = async (scaleMult: number, quality?: number) => {
+        const dims = renderComposite(workCanvas, scaleMult);
+        if (!dims) throw new Error('Nothing to export');
+        if (fmt === 'application/pdf') {
+          const jpgBlob = await canvasToBlob(workCanvas, 'image/jpeg', quality ?? 0.9);
+          const buf = await jpgBlob.arrayBuffer();
+          return {
+            blob: buildSinglePagePdfBlob(new Uint8Array(buf), dims.width, dims.height),
+            width: dims.width,
+            height: dims.height,
+          };
+        }
+        const blob = await canvasToBlob(workCanvas, fmt, fmt === 'image/png' ? undefined : quality);
+        return { blob, width: dims.width, height: dims.height };
+      };
+
+      if (!targetBytes || fmt === 'image/png') {
+        const quality = fmt === 'image/png' ? undefined : (parseInt(optQuality.value, 10) || 92) / 100;
+        const res = await makeBlobAt(1, quality);
+        return { ...res, hitTarget: null };
+      }
+
+      // Binary-search quality + optional dimension scale down to meet Target KB cap
+      let scaleMult = 1;
+      for (let step = 0; step < 3; step++) {
+        const highTry = await makeBlobAt(scaleMult, 0.92);
+        if (highTry.blob.size <= targetBytes) {
+          return { ...highTry, hitTarget: true };
+        }
+
+        let lo = 0.16;
+        let hi = 0.92;
+        let bestUnder: { blob: Blob; width: number; height: number } | null = null;
+        let smallest = highTry;
+
+        for (let iter = 0; iter < 6; iter++) {
+          const mid = (lo + hi) / 2;
+          const attempt = await makeBlobAt(scaleMult, mid);
+          if (attempt.blob.size < smallest.blob.size) smallest = attempt;
+          if (attempt.blob.size <= targetBytes) {
+            bestUnder = attempt;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+
+        if (bestUnder) return { ...bestUnder, hitTarget: true };
+        if (step === 2) return { ...smallest, hitTarget: false };
+
+        const ratio = Math.max(0.48, Math.min(0.82, Math.sqrt(targetBytes / smallest.blob.size)));
+        scaleMult *= ratio;
+      }
+
+      const fallback = await makeBlobAt(scaleMult, 0.5);
+      return { ...fallback, hitTarget: fallback.blob.size <= targetBytes };
+    }
+
+    function schedulePreviewRender() {
+      if (renderTimer) window.clearTimeout(renderTimer);
+      renderTimer = window.setTimeout(() => {
+        if (!items.length) return;
+        const result = renderComposite(previewCanvas);
+        if (result) {
+          const fmtMap: Record<string, string> = {
+            'image/png': 'PNG',
+            'image/jpeg': 'JPG',
+            'image/webp': 'WebP',
+            'application/pdf': 'PDF',
+          };
+          const fmtLabel = fmtMap[optFormat.value] || 'PNG';
+          const targetBytes = getTargetBytes();
+          const capText = targetBytes > 0 ? ` · Target ≤ ${formatBytes(targetBytes)}` : '';
+          previewMeta.textContent = `${result.width} × ${result.height} px · ${items.length} image${items.length === 1 ? '' : 's'} · ${fmtLabel}${capText}`;
+          mergeStatus.textContent = `Ready · ${result.width} × ${result.height} px (${fmtLabel}${capText}).`;
+        }
+      }, 45);
+    }
+
+    function renderQueue() {
+      const count = items.length;
+      queueCountLabel.textContent = `${count} Image${count === 1 ? '' : 's'}`;
+      previewPanel.classList.toggle('hidden', count === 0);
+      queueToolbar.classList.toggle('hidden', count === 0);
+      queueGrid.classList.toggle('hidden', count === 0);
+      btnDownloadMain.disabled = count === 0;
+
+      if (count === 0) {
+        queueGrid.innerHTML = '';
+        mergeStatus.textContent = 'Add 2 or more images to start merging locally.';
+        return;
+      }
+
+      const isCustomLabels = optLabelMode.value === 'custom';
+      queueGrid.innerHTML = '';
+
+      items.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className =
+          'border border-hairline bg-canvas flex flex-col justify-between select-none cursor-grab active:cursor-grabbing';
+        card.draggable = true;
+
+        card.addEventListener('dragstart', () => {
+          dragIndex = index;
+          card.classList.add('opacity-50', 'border-ink');
+        });
+        card.addEventListener('dragend', () => {
+          dragIndex = null;
+          card.classList.remove('opacity-50', 'border-ink');
+        });
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          card.classList.add('border-ink');
+        });
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('border-ink');
+        });
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('border-ink');
+          if (dragIndex === null || dragIndex === index) return;
+          const [moved] = items.splice(dragIndex, 1);
+          items.splice(index, 0, moved);
+          renderQueue();
+        });
+
+        const header = document.createElement('div');
+        header.className = 'px-3 py-2 border-b border-hairline bg-surface flex items-center justify-between text-[11px]';
+        header.innerHTML = `
+          <span class="font-bold text-ink uppercase tracking-wider">#${index + 1}</span>
+          <span class="text-muted">${item.width}&times;${item.height}</span>
+        `;
+
+        const thumbBox = document.createElement('div');
+        thumbBox.className = 'h-32 p-2.5 flex items-center justify-center checkerboard-bg overflow-hidden';
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.name;
+        img.className = 'max-h-full max-w-full object-contain transition-transform duration-150';
+        img.style.transform = `${item.flipH ? 'scaleX(-1) ' : ''}rotate(${item.rotation}deg)`;
+        thumbBox.appendChild(img);
+
+        const footer = document.createElement('div');
+        footer.className = 'p-2.5 border-t border-hairline space-y-2';
+
+        const nameEl = document.createElement('p');
+        nameEl.className = 'text-[12px] font-medium text-ink truncate';
+        nameEl.title = item.name;
+        nameEl.textContent = item.name;
+
+        footer.appendChild(nameEl);
+
+        // Optional inline custom caption input when Custom Text label mode is active
+        if (isCustomLabels) {
+          const labelInput = document.createElement('input');
+          labelInput.type = 'text';
+          labelInput.value = item.customLabel;
+          labelInput.placeholder = `Caption #${index + 1} (e.g. Before)`;
+          labelInput.setAttribute('aria-label', `Custom label for ${item.name}`);
+          labelInput.className =
+            'w-full border border-hairline bg-surface px-2.5 py-1 text-[11px] text-ink focus:border-ink focus:outline-none';
+          labelInput.addEventListener('input', () => {
+            item.customLabel = labelInput.value;
+            schedulePreviewRender();
+          });
+          footer.appendChild(labelInput);
+        }
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center justify-between gap-1';
+
+        const moveGroup = document.createElement('div');
+        moveGroup.className = 'flex items-center gap-1';
+
+        const btnLeft = document.createElement('button');
+        btnLeft.type = 'button';
+        btnLeft.textContent = '←';
+        btnLeft.setAttribute('aria-label', `Move ${item.name} earlier`);
+        btnLeft.disabled = index === 0;
+        btnLeft.className =
+          'border border-hairline px-2 py-1 text-[11px] text-ink hover:border-ink disabled:opacity-30 cursor-pointer';
+        btnLeft.addEventListener('click', () => {
+          if (index === 0) return;
+          [items[index - 1], items[index]] = [items[index], items[index - 1]];
+          renderQueue();
+        });
+
+        const btnRight = document.createElement('button');
+        btnRight.type = 'button';
+        btnRight.textContent = '→';
+        btnRight.setAttribute('aria-label', `Move ${item.name} later`);
+        btnRight.disabled = index === items.length - 1;
+        btnRight.className =
+          'border border-hairline px-2 py-1 text-[11px] text-ink hover:border-ink disabled:opacity-30 cursor-pointer';
+        btnRight.addEventListener('click', () => {
+          if (index === items.length - 1) return;
+          [items[index + 1], items[index]] = [items[index], items[index + 1]];
+          renderQueue();
+        });
+
+        moveGroup.append(btnLeft, btnRight);
+
+        const actionGroup = document.createElement('div');
+        actionGroup.className = 'flex items-center gap-1';
+
+        const btnFlip = document.createElement('button');
+        btnFlip.type = 'button';
+        btnFlip.textContent = '⇄';
+        btnFlip.title = 'Mirror Horizontal';
+        btnFlip.setAttribute('aria-label', `Flip ${item.name} horizontally`);
+        btnFlip.className =
+          'border border-hairline px-2 py-1 text-[11px] text-ink hover:border-ink cursor-pointer';
+        btnFlip.addEventListener('click', () => {
+          item.flipH = !item.flipH;
+          renderQueue();
+        });
+
+        const btnRot = document.createElement('button');
+        btnRot.type = 'button';
+        btnRot.textContent = '↻';
+        btnRot.title = 'Rotate 90°';
+        btnRot.setAttribute('aria-label', `Rotate ${item.name} 90 degrees`);
+        btnRot.className =
+          'border border-hairline px-2 py-1 text-[11px] text-ink hover:border-ink cursor-pointer';
+        btnRot.addEventListener('click', () => {
+          item.rotation = (item.rotation + 90) % 360;
+          renderQueue();
+        });
+
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.textContent = '×';
+        btnDel.title = 'Remove';
+        btnDel.setAttribute('aria-label', `Remove ${item.name}`);
+        btnDel.className =
+          'border border-hairline px-2 py-1 text-[11px] text-muted hover:text-ink hover:border-ink cursor-pointer';
+        btnDel.addEventListener('click', () => {
+          URL.revokeObjectURL(item.url);
+          items.splice(index, 1);
+          renderQueue();
+        });
+
+        actionGroup.append(btnFlip, btnRot, btnDel);
+        controls.append(moveGroup, actionGroup);
+        footer.appendChild(controls);
+        card.append(header, thumbBox, footer);
+        queueGrid.appendChild(card);
+      });
+
+      schedulePreviewRender();
+    }
+
+    async function addFiles(fileList: FileList | File[]) {
+      const files = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      for (const file of files) {
+        const url = URL.createObjectURL(file);
+        try {
+          const img = await loadImage(url);
+          items.push({
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            name: file.name,
+            url,
+            img,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+            rotation: 0,
+            flipH: false,
+            customLabel: '',
+          });
+        } catch {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      renderQueue();
+    }
+
+    function setLayoutMode(next: 'horizontal' | 'vertical' | 'grid') {
+      layout = next;
+      layoutBtns.forEach((b) => {
+        const active = b.dataset.layout === layout;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-canvas', active);
+        b.classList.toggle('text-ink', !active);
+      });
+      wrapGridCols.classList.toggle('hidden', layout !== 'grid');
+      schedulePreviewRender();
+    }
+
+    function setBgFill(next: string) {
+      bgFill = next;
+      bgBtns.forEach((b) => {
+        const active = b.dataset.bg === bgFill;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-canvas', active);
+        b.classList.toggle('border-ink', active);
+        b.classList.toggle('bg-canvas', !active);
+        b.classList.toggle('text-ink', !active);
+        b.classList.toggle('border-hairline', !active);
+      });
+      bgTransparentNote.classList.toggle('hidden', bgFill !== 'transparent');
+      schedulePreviewRender();
+    }
+
+    function syncControlUi() {
+      const fmt = optFormat.value;
+      const extMap: Record<string, string> = {
+        'image/png': '.png',
+        'image/jpeg': '.jpg',
+        'image/webp': '.webp',
+        'application/pdf': '.pdf',
+      };
+      filenameExt.textContent = extMap[fmt] || '.png';
+
+      const isPng = fmt === 'image/png';
+      const hasTargetKb = !isPng && optTargetKb.value !== '0';
+
+      optTargetKb.disabled = isPng;
+      optTargetKb.classList.toggle('opacity-45', isPng);
+      targetKbPngNote.classList.toggle('hidden', !isPng);
+      wrapCustomKb.classList.toggle('hidden', isPng || optTargetKb.value !== 'custom');
+
+      wrapQuality.classList.toggle('hidden', isPng || hasTargetKb);
+
+      const hasLabels = optLabelMode.value !== 'none';
+      wrapLabelPos.classList.toggle('opacity-40', !hasLabels);
+      wrapLabelPos.classList.toggle('pointer-events-none', !hasLabels);
+      customLabelHint.classList.toggle('hidden', optLabelMode.value !== 'custom');
+
+      btnDownloadMain.textContent =
+        fmt === 'application/pdf' ? 'Download Merged PDF →' : 'Download Merged Image →';
+
+      schedulePreviewRender();
+    }
+
+    async function downloadMerged() {
+      if (!items.length) return;
+
+      btnDownloadMain.disabled = true;
+      btnDownloadTop.disabled = true;
+      mergeStatus.textContent =
+        getTargetBytes() > 0 ? 'Optimizing to hit your Target KB cap locally...' : 'Building merged file locally...';
+
+      const fmt = optFormat.value;
+      const extMap: Record<string, string> = {
+        'image/png': 'png',
+        'image/jpeg': 'jpg',
+        'image/webp': 'webp',
+        'application/pdf': 'pdf',
+      };
+      const ext = extMap[fmt] || 'png';
+      const stem =
+        (optFilename.value.trim() || '300tools-merged')
+          .replace(/\.(png|jpe?g|webp|pdf)$/i, '')
+          .replace(/[^a-zA-Z0-9._-]+/g, '-') || '300tools-merged';
+
+      try {
+        const { blob, width, height, hitTarget } = await encodeFinalOutput();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${stem}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        const capNote =
+          hitTarget === true
+            ? ' · Cap Met ✓'
+            : hitTarget === false
+              ? ' · Min Readable Size Reached'
+              : '';
+        mergeStatus.textContent = `Downloaded ${stem}.${ext} (${width}×${height} px · ${formatBytes(blob.size)}${capNote}).`;
+      } catch (err) {
+        mergeStatus.textContent =
+          err instanceof Error ? `Error: ${err.message}` : 'Failed to export merged image.';
+      } finally {
+        btnDownloadMain.disabled = items.length === 0;
+        btnDownloadTop.disabled = items.length === 0;
+      }
+    }
+
+    async function copyMergedPng() {
+      if (!items.length) return;
+      if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+        btnCopyPng.textContent = 'Unsupported';
+        window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        return;
+      }
+      renderComposite(previewCanvas);
+      previewCanvas.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          btnCopyPng.textContent = 'Copied ✓';
+          window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        } catch {
+          btnCopyPng.textContent = 'Blocked';
+          window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        }
+      }, 'image/png');
+    }
+
+    // Event Listeners
+    btnSelectFiles.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    btnAddMore.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files) addFiles(fileInput.files);
+      fileInput.value = '';
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+      if (e.dataTransfer?.files) addFiles(e.dataTransfer.files);
+    });
+
+    window.addEventListener('paste', (e) => {
+      const list = e.clipboardData?.items;
+      if (!list) return;
+      const files: File[] = [];
+      for (const entry of Array.from(list)) {
+        if (entry.type.startsWith('image/')) {
+          const f = entry.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length) addFiles(files);
+    });
+
+    // 1-Click Workflow Presets
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const preset = btn.dataset.preset;
+        if (preset === 'before-after') {
+          setLayoutMode('horizontal');
+          optCanvasRatio.value = 'auto';
+          optSizeMatch.value = 'equal-crop';
+          optLabelMode.value = 'before-after';
+          optGap.value = '10';
+          optPadding.value = '10';
+          optRadius.value = '0';
+          setBgFill('#FFFFFF');
+          optFormat.value = 'image/jpeg';
+          optTargetKb.value = '0';
+        } else if (preset === 'id-card') {
+          setLayoutMode('vertical');
+          optCanvasRatio.value = 'a4';
+          optSizeMatch.value = 'largest';
+          optLabelMode.value = 'none';
+          optGap.value = '36';
+          optPadding.value = '64';
+          optRadius.value = '8';
+          setBgFill('#FFFFFF');
+          optFormat.value = 'image/jpeg';
+          optTargetKb.value = '200';
+        } else if (preset === 'photo-sign') {
+          setLayoutMode('vertical');
+          optCanvasRatio.value = 'auto';
+          optSizeMatch.value = 'smallest';
+          optLabelMode.value = 'none';
+          optGap.value = '14';
+          optPadding.value = '14';
+          optRadius.value = '0';
+          setBgFill('#FFFFFF');
+          optFormat.value = 'image/jpeg';
+          optTargetKb.value = '100';
+        } else if (preset === 'stitch-screenshot') {
+          setLayoutMode('vertical');
+          optCanvasRatio.value = 'auto';
+          optSizeMatch.value = 'largest';
+          optLabelMode.value = 'none';
+          optGap.value = '0';
+          optPadding.value = '0';
+          optRadius.value = '0';
+          setBgFill('#FFFFFF');
+          optFormat.value = 'image/png';
+          optTargetKb.value = '0';
+        } else if (preset === 'grid-2x2') {
+          setLayoutMode('grid');
+          optGridCols.value = '2';
+          optCanvasRatio.value = '1:1';
+          optSizeMatch.value = 'equal-crop';
+          optLabelMode.value = 'none';
+          optGap.value = '16';
+          optPadding.value = '16';
+          optRadius.value = '12';
+          setBgFill('#FFFFFF');
+          optFormat.value = 'image/jpeg';
+          optTargetKb.value = '0';
+        }
+        gapVal.textContent = `${optGap.value} px`;
+        paddingVal.textContent = `${optPadding.value} px`;
+        radiusVal.textContent = `${optRadius.value} px`;
+        syncControlUi();
+        renderQueue();
+      });
+    });
+
+    layoutBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setLayoutMode((btn.dataset.layout as 'horizontal' | 'vertical' | 'grid') || 'horizontal');
+      });
+    });
+
+    bgBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.bg || '#FFFFFF';
+        if (val.startsWith('#')) optBgCustom.value = val;
+        setBgFill(val);
+      });
+    });
+
+    optBgCustom.addEventListener('input', () => {
+      bgFill = optBgCustom.value;
+      bgBtns.forEach((b) => {
+        b.classList.remove('bg-ink', 'text-canvas', 'border-ink');
+        b.classList.add('bg-canvas', 'text-ink', 'border-hairline');
+      });
+      bgTransparentNote.classList.add('hidden');
+      schedulePreviewRender();
+    });
+
+    optGridCols.addEventListener('change', schedulePreviewRender);
+    optCanvasRatio.addEventListener('change', schedulePreviewRender);
+    optSizeMatch.addEventListener('change', schedulePreviewRender);
+    optAlign.addEventListener('change', schedulePreviewRender);
+    optMaxWidth.addEventListener('change', schedulePreviewRender);
+
+    optLabelMode.addEventListener('change', () => {
+      syncControlUi();
+      renderQueue();
+    });
+    optLabelPos.addEventListener('change', schedulePreviewRender);
+
+    optFormat.addEventListener('change', syncControlUi);
+    optTargetKb.addEventListener('change', syncControlUi);
+    optCustomKb.addEventListener('input', schedulePreviewRender);
+
+    optGap.addEventListener('input', () => {
+      gapVal.textContent = `${optGap.value} px`;
+      schedulePreviewRender();
+    });
+    optPadding.addEventListener('input', () => {
+      paddingVal.textContent = `${optPadding.value} px`;
+      schedulePreviewRender();
+    });
+    optRadius.addEventListener('input', () => {
+      radiusVal.textContent = `${optRadius.value} px`;
+      schedulePreviewRender();
+    });
+    optQuality.addEventListener('input', () => {
+      qualityVal.textContent = `${optQuality.value}%`;
+    });
+
+    btnReverse.addEventListener('click', () => {
+      items.reverse();
+      renderQueue();
+    });
+    btnClearAll.addEventListener('click', () => {
+      items.forEach((it) => URL.revokeObjectURL(it.url));
+      items.length = 0;
+      renderQueue();
+    });
+
+    btnDownloadMain.addEventListener('click', downloadMerged);
+    btnDownloadTop.addEventListener('click', downloadMerged);
+    btnCopyPng.addEventListener('click', copyMergedPng);
+
+    syncControlUi();
+  </script>
+</ImageToolsLayout>

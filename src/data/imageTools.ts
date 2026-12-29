@@ -87,6 +87,17 @@ export const liveImageTools: ImageToolItem[] = [
       'Convert between JPG and PNG locally in one click with custom transparency matte fill, optional white-background cutout, and batch ZIP export.',
     relatedSlugs: ['webp-avif-converter', 'image-compressor', 'images-to-pdf'],
   },
+  {
+    slug: 'merge-images',
+    index: '[08]',
+    name: 'Merge & Combine Images',
+    shortName: 'Merge Images',
+    href: '/image-tools/merge-images/',
+    tags: 'Side-by-Side · Vertical · Grid · ID Front & Back',
+    description:
+      'Stitch two or more JPG, PNG, or WebP images horizontally, vertically, or in a grid locally with live preview, custom spacing, and zero uploads.',
+    relatedSlugs: ['images-to-pdf', 'image-resizer', 'image-compressor'],
+  },
 ];
 
 /**
@@ -139,13 +150,6 @@ export function getRelatedImageTools(currentSlug: string, count = 3): ImageToolI
 
 export const upcomingImageTools = [
   {
-    index: '[08]',
-    name: 'Merge & Combine Images',
-    tags: 'Side-by-Side · Vertical · ID Front & Back',
-    description:
-      'Stitch two or more photos horizontally or vertically—ideal for ID card front/back scans, comparisons, and screenshots.',
-  },
-  {
     index: '[09]',
     name: 'Blur, Pixelate & Redact Image',
     tags: 'Hide Faces · Redact Text · Privacy Brush',
@@ -158,5 +162,12 @@ export const upcomingImageTools = [
     tags: 'Text / Logo · Tile Grid · Batch ZIP',
     description:
       'Add custom text or transparent logo watermarks across single images or bulk folders locally with exact opacity and angle control.',
+  },
+  {
+    index: '[11]',
+    name: 'Image Color Palette & HEX Picker',
+    tags: 'Dominant Colors · Eyedropper · Tailwind CSS',
+    description:
+      'Extract dominant color palettes and copy exact HEX, RGB, and CSS variables from any photo or UI screenshot locally.',
   },
 ];
