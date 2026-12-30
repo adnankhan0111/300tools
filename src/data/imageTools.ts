@@ -98,6 +98,17 @@ export const liveImageTools: ImageToolItem[] = [
       'Stitch two or more JPG, PNG, or WebP images horizontally, vertically, or in a grid locally with live preview, custom spacing, and zero uploads.',
     relatedSlugs: ['images-to-pdf', 'image-resizer', 'image-compressor'],
   },
+  {
+    slug: 'blur-redact-image',
+    index: '[09]',
+    name: 'Blur, Pixelate & Redact Image',
+    shortName: 'Blur & Redact',
+    href: '/image-tools/blur-redact-image/',
+    tags: 'Blur Faces · Pixelate · Solid Blackout · Privacy Brush',
+    description:
+      'Blur faces, pixelate license plates, and permanently black out sensitive text on photos locally with box, oval, and brush tools—zero uploads.',
+    relatedSlugs: ['exif-remover', 'merge-images', 'image-resizer'],
+  },
 ];
 
 /**
@@ -150,13 +161,6 @@ export function getRelatedImageTools(currentSlug: string, count = 3): ImageToolI
 
 export const upcomingImageTools = [
   {
-    index: '[09]',
-    name: 'Blur, Pixelate & Redact Image',
-    tags: 'Hide Faces · Redact Text · Privacy Brush',
-    description:
-      'Blur or pixelate sensitive faces, phone numbers, addresses, and license plates on photos locally before sharing.',
-  },
-  {
     index: '[10]',
     name: 'Image Watermark & Logo Stamper',
     tags: 'Text / Logo · Tile Grid · Batch ZIP',
@@ -169,5 +173,12 @@ export const upcomingImageTools = [
     tags: 'Dominant Colors · Eyedropper · Tailwind CSS',
     description:
       'Extract dominant color palettes and copy exact HEX, RGB, and CSS variables from any photo or UI screenshot locally.',
+  },
+  {
+    index: '[12]',
+    name: 'Image to Base64 & Data URI Encoder',
+    tags: 'CSS / HTML Embed · Instant Copy',
+    description:
+      'Convert small icons and graphics into Base64 strings and ready-to-paste CSS or HTML data URIs locally.',
   },
 ];

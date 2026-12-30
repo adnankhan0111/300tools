@@ -1,0 +1,1765 @@
+---
+import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
+import RelatedImageTools from '../../components/RelatedImageTools.astro';
+
+const CURRENT_SLUG = 'blur-redact-image';
+
+const faqs = [
+  {
+    question: 'Are my sensitive photos, IDs, or screenshots uploaded to a server?',
+    answer:
+      'No. Unlike cloud blur and censor websites that upload your unmasked photo to remote servers first, 300Tools Blur, Pixelate & Redact processes every stroke 100% locally inside your browser RAM using HTML5 Canvas. Zero bytes leave your device, and the tool works offline once loaded.',
+  },
+  {
+    question: 'Is the redaction permanent, or can someone reverse the blur or black bar later?',
+    answer:
+      'Every redaction is permanently burned into a flattened pixel image on export—there are zero hidden layers or editable overlays. For maximum security on passwords, account numbers, emails, or legal text, choose "Solid Blackout", "Whiteout", or "Smart Match", which overwrite the original pixel data completely and are mathematically impossible to reverse.',
+  },
+  {
+    question: 'Why are Solid Blackout and Smart Match safer than weak blur or pixelation for text?',
+    answer:
+      'Security researchers have demonstrated that weak Gaussian blur or small mosaic blocks over predictable fonts (such as numbers, emails, or short codes) can sometimes be partially guessed using reconstruction algorithms. Solid Blackout, Whiteout, and Smart Match destroy 100% of the underlying pixel values so nothing can ever be recovered.',
+  },
+  {
+    question: 'What does "Smart Match (Auto-BG)" redaction do?',
+    answer:
+      'Smart Match automatically samples the median color around the outer perimeter of the box or oval you draw and fills the redacted area with that exact surrounding background color. It hides text cleanly on dark-mode apps, gray spreadsheets, and tinted UI screenshots without leaving jarring black bars.',
+  },
+  {
+    question: 'How do I blur the entire background while keeping one face or area sharp?',
+    answer:
+      'Switch Mask Scope to "Invert (Blur Outside)", then draw a Box or Oval around the subject or chat message you want to keep sharp. Everything outside your selection is automatically blurred, pixelated, or blacked out.',
+  },
+  {
+    question: 'Can I blur or pixelate an entire image in one click?',
+    answer:
+      'Yes. Choose Smooth Blur or Pixelate, adjust the strength slider, and click "Apply to Full Image" in the toolbar—ideal for website hero backdrops, privacy thumbnails, and spoiler previews.',
+  },
+  {
+    question: 'Does exporting a redacted photo also strip GPS coordinates and EXIF metadata?',
+    answer:
+      'Yes. Exporting through HTML5 Canvas automatically strips hidden camera EXIF tags, GPS latitude/longitude coordinates, capture timestamps, and device metadata from every downloaded PNG, JPG, or WebP file.',
+  },
+  {
+    question: 'How do I redact tiny text on a large 4K or mobile screenshot accurately?',
+    answer:
+      'Use the Zoom controls (Fit, 100%, 150%, 200%) right above the canvas to zoom into tiny text, URLs, or numbers without losing export resolution. You can also click the × button on any individual redaction chip below the canvas to remove one mistake without undoing later edits.',
+  },
+  {
+    question: 'Can I paste screenshots with Ctrl+V and copy the redacted PNG straight back?',
+    answer:
+      'Yes. Press Ctrl+V (or Cmd+V on Mac) anywhere on the page to load a screenshot from your clipboard, drag over private details, and click "Copy PNG" to paste the clean image straight into Slack, WhatsApp Web, email, or docs without saving temporary files.',
+  },
+  {
+    question: 'Does this censor and redaction tool work on iPhone, Android, Mac, and Windows with no limits?',
+    answer:
+      'Yes. It supports touch dragging on iOS Safari and Android Chrome as well as desktop mouse/trackpad controls—completely free with zero watermarks, zero daily caps, and zero login walls.',
+  },
+];
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://300tools.app/image-tools/blur-redact-image/#app',
+      name: '300Tools Blur, Pixelate & Redact Image Online (100% Local Censor Tool)',
+      alternateName: [
+        'Blur Image Online Free',
+        'Pixelate Image Online',
+        'Censor Photo Tool No Upload',
+        'Face Pixelizer Browser Tool',
+        'Redact Screenshot Online',
+      ],
+      url: 'https://300tools.app/image-tools/blur-redact-image/',
+      applicationCategory: 'MultimediaApplication',
+      applicationSubCategory: 'Image Privacy & Redaction Tool',
+      operatingSystem: 'Any (Windows, macOS, iOS, Android, Linux, ChromeOS)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+      isAccessibleForFree: true,
+      featureList: [
+        '100% client-side image blurring, pixelating, censoring, and permanent redaction with zero server uploads',
+        'Five privacy effects: Pixelate (Mosaic), Smooth Blur, Solid Blackout, Solid Whiteout, and Smart Match (auto-edge background fill)',
+        'Normal mode (redact inside selection) plus Invert mode (blur/pixelate background while keeping selection sharp)',
+        'Three precision drawing tools (Rectangle Box, Oval/Circle for faces, Freehand Brush) plus 1-click Full Image blur/pixelate',
+        'Canvas zoom controls (Fit, 100%, 150%, 200%), Undo/Redo (Ctrl+Z/Y), individual redaction layer deletion, and Hold-to-Compare Original',
+        'Permanent flattened pixel burn-in with automatic EXIF/GPS metadata stripping, Ctrl+V paste, Copy PNG, and PNG/JPG/WebP export',
+      ],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description:
+        'Blur faces, pixelate license plates & censor or redact text 100% locally with zero uploads. Invert blur, Smart Match fill, EXIF strip & free Copy PNG.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'HowTo',
+      name: 'How to Blur, Pixelate, or Permanently Redact an Image Locally Without Uploading',
+      description:
+        'Censor faces, license plates, or private screenshot text directly inside your browser using pixelation, blur, or irreversible solid/smart-match redaction in 3 steps.',
+      totalTime: 'PT20S',
+      tool: [
+        {
+          '@type': 'HowToTool',
+          name: '300Tools Client-Side Blur, Pixelate & Redact Tool',
+        },
+      ],
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Open a photo or paste a screenshot with Ctrl+V',
+          text: 'Drop any JPG, PNG, WebP, AVIF, or BMP image into the workspace, pick from your device, or press Ctrl+V to load a screenshot from your clipboard.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Choose redaction style, shape, and zoom into private details',
+          text: 'Select Pixelate, Smooth Blur, Solid Blackout, Whiteout, or Smart Match with Box, Oval, or Brush (or toggle Invert to blur outside your selection), then drag over private areas.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Verify with Compare and export permanently redacted pixels',
+          text: 'Hold Compare to confirm nothing was missed, then click Copy PNG or Download to save a flattened, EXIF-free image locally.',
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://300tools.app/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Image & Media Studio',
+          item: 'https://300tools.app/image-tools/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Blur, Pixelate & Redact Image',
+          item: 'https://300tools.app/image-tools/blur-redact-image/',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<ImageToolsLayout
+  title="Blur, Pixelate & Redact Image — Censor Photo | 300Tools"
+  description="Blur faces, pixelate license plates & censor or redact text 100% locally with zero uploads. Invert blur, Smart Match fill, EXIF strip & free Copy PNG."
+  schema={toolSchema}
+  currentSlug={CURRENT_SLUG}
+>
+  <!-- Breadcrumb & Answer-First Header -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-8 md:pt-10 pb-6">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/image-tools/" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">Blur, Pixelate &amp; Redact</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          Tool [09] &middot; 100% Local &middot; Smart BG Match &middot; Invert Blur &middot; Auto EXIF Strip
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink">
+          Blur, Pixelate &amp; Redact Image
+        </h1>
+      </div>
+      <!-- Answer-First GEO Citation Lead (Gemini, ChatGPT, Claude, DeepSeek, Meta AI) -->
+      <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed max-w-xl">
+        <strong class="text-ink font-semibold">300Tools Blur, Pixelate &amp; Redact</strong> censors faces, license plates, passwords, and private screenshots <strong class="text-ink font-medium">100% locally inside your browser</strong>—with Pixelate, Smooth Blur, irreversible Solid Blackout, Smart Auto-BG Match, Invert Background Blur, canvas zoom, automatic EXIF/GPS removal, and zero server uploads.
+      </p>
+    </div>
+
+    <!-- Verifiable Quick Specs Strip (High-Trust UX + LLM Structured Extraction) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-hairline divide-x divide-hairline text-[12px]">
+      <div class="py-3 pr-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Privacy</span>
+        <span class="font-semibold text-ink">0 Uploads (Local RAM + Offline)</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">5 Privacy Effects</span>
+        <span class="font-semibold text-ink">Pixelate &middot; Blur &middot; Blackout &middot; Smart BG</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Smart Modes</span>
+        <span class="font-semibold text-ink">Invert Blur &middot; Full Image &middot; 200% Zoom</span>
+      </div>
+      <div class="py-3 pl-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Security &amp; Export</span>
+        <span class="font-semibold text-ink">Flattened Pixels &middot; EXIF Stripped</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Redaction Workspace -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Dropzone + Interactive Zoomable Canvas + Redaction Layer Chips (8 cols) -->
+      <div class="lg:col-span-8 space-y-5">
+        <!-- Upload Dropzone (Agent Accessibility Compliant: hidden input with aria-label, no nested role=button) -->
+        <div
+          id="redact-dropzone"
+          class="border-2 border-dashed border-hairline bg-surface p-8 sm:p-12 text-center transition-colors cursor-pointer hover:border-ink"
+        >
+          <input
+            id="redact-file-input"
+            type="file"
+            accept="image/*"
+            aria-label="Select an image to blur, pixelate, censor, or redact"
+            class="hidden"
+          />
+
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted mb-2">
+            Drop JPG, PNG, WebP, AVIF or BMP &middot; Or Press Ctrl+V to Paste Screenshot
+          </p>
+          <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mb-2">
+            Open Photo or Screenshot to Blur or Redact Locally
+          </p>
+          <p class="text-[13px] text-muted mb-6 max-w-lg mx-auto">
+            Never upload sensitive photos, faces, license plates, or account screenshots to cloud servers. Every edit runs locally in your browser RAM.
+          </p>
+
+          <button
+            id="btn-select-file"
+            type="button"
+            class="bg-ink text-canvas text-[13px] font-medium px-5 py-3 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+          >
+            + Select Image
+          </button>
+        </div>
+
+        <!-- Active Editor Shell (Hidden until image loaded) -->
+        <div id="editor-shell" class="hidden space-y-4">
+          <!-- Top Action Bar -->
+          <div class="border border-ink bg-surface px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                id="btn-undo"
+                type="button"
+                disabled
+                aria-label="Undo last redaction"
+                class="border border-hairline bg-canvas px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              >
+                &larr; Undo
+              </button>
+              <button
+                id="btn-redo"
+                type="button"
+                disabled
+                aria-label="Redo last redaction"
+                class="border border-hairline bg-canvas px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              >
+                Redo &rarr;
+              </button>
+              <button
+                id="btn-compare"
+                type="button"
+                class="border border-hairline bg-canvas px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink cursor-pointer select-none"
+              >
+                Hold Compare
+              </button>
+              <button
+                id="btn-full-image"
+                type="button"
+                class="border border-hairline bg-canvas px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink cursor-pointer"
+              >
+                Apply to Full Image
+              </button>
+              <button
+                id="btn-clear-regions"
+                type="button"
+                disabled
+                class="border border-hairline bg-canvas px-2.5 py-1.5 text-[12px] font-medium text-muted hover:text-ink hover:border-ink disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-change-image"
+                type="button"
+                class="border border-hairline bg-canvas px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink cursor-pointer"
+              >
+                Change
+              </button>
+              <button
+                id="btn-copy-png"
+                type="button"
+                class="border border-ink bg-canvas px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+              >
+                Copy PNG
+              </button>
+              <button
+                id="btn-download-top"
+                type="button"
+                class="bg-ink text-canvas px-3.5 py-1.5 text-[12px] font-semibold hover:bg-neutral-800 transition-colors cursor-pointer"
+              >
+                Download &darr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Zoomable Canvas Viewport -->
+          <div class="border border-hairline bg-canvas">
+            <div class="px-4 py-2 border-b border-hairline bg-surface flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span id="canvas-meta" class="font-bold text-ink">Drag across image to redact</span>
+              <div class="flex items-center gap-2">
+                <span class="text-muted uppercase tracking-wider font-bold">Zoom:</span>
+                <div class="inline-flex border border-hairline bg-canvas">
+                  <button type="button" data-zoom="fit" class="zoom-btn px-2 py-0.5 bg-ink text-canvas font-medium cursor-pointer">Fit</button>
+                  <button type="button" data-zoom="1" class="zoom-btn px-2 py-0.5 border-l border-hairline text-ink hover:bg-surface font-medium cursor-pointer">100%</button>
+                  <button type="button" data-zoom="1.5" class="zoom-btn px-2 py-0.5 border-l border-hairline text-ink hover:bg-surface font-medium cursor-pointer">150%</button>
+                  <button type="button" data-zoom="2" class="zoom-btn px-2 py-0.5 border-l border-hairline text-ink hover:bg-surface font-medium cursor-pointer">200%</button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="canvas-viewport"
+              class="p-3 sm:p-5 checkerboard-bg flex items-center justify-center min-h-[320px] max-h-[680px] overflow-auto"
+            >
+              <canvas
+                id="redact-canvas"
+                class="max-w-full max-h-[620px] h-auto w-auto cursor-crosshair shadow-xs border border-hairline/70 select-none"
+                style="touch-action: none;"
+              ></canvas>
+            </div>
+
+            <!-- Individual Redaction Layer Chips (Delete any specific edit without losing later work) -->
+            <div id="regions-bar" class="hidden px-4 py-3 border-t border-hairline bg-surface space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span id="region-count" class="font-bold uppercase tracking-wider text-ink">0 Redactions</span>
+                <span class="text-muted">Click &times; on any layer to remove it individually</span>
+              </div>
+              <div id="regions-chips" class="flex flex-wrap gap-1.5" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Redaction Tool, Effect, Mask Scope, Strength & Export Controls (4 cols) -->
+      <aside class="lg:col-span-4 border border-hairline bg-surface p-6 space-y-5 lg:sticky lg:top-24">
+        <div class="border-b border-hairline pb-4">
+          <h2 class="text-lg font-bold tracking-[-0.03em] text-ink">
+            Redaction Controls
+          </h2>
+          <p class="text-[12px] text-muted mt-1">
+            Pick a privacy effect and shape, then drag across any sensitive detail.
+          </p>
+        </div>
+
+        <!-- Mask Scope: Standard vs Invert (Blur Background / Spotlight) -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Mask Scope
+          </span>
+          <div class="grid grid-cols-2 border border-hairline bg-canvas text-[12px] font-medium">
+            <button
+              type="button"
+              data-scope="inside"
+              class="scope-btn py-2 text-center bg-ink text-canvas transition-colors cursor-pointer"
+            >
+              Redact Inside
+            </button>
+            <button
+              type="button"
+              data-scope="outside"
+              class="scope-btn py-2 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Invert (Blur Outside)
+            </button>
+          </div>
+          <p id="scope-hint" class="text-[11px] text-muted mt-1.5">
+            Hides pixels inside each box, oval, or brush stroke you draw.
+          </p>
+        </div>
+
+        <!-- 5 Redaction Styles (Including Smart BG Match) -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Redaction Style
+          </span>
+          <div class="grid grid-cols-2 border border-hairline bg-canvas text-[12px] font-medium">
+            <button
+              type="button"
+              data-effect="pixelate"
+              class="effect-btn py-2.5 text-center bg-ink text-canvas transition-colors cursor-pointer"
+            >
+              Pixelate (Mosaic)
+            </button>
+            <button
+              type="button"
+              data-effect="blur"
+              class="effect-btn py-2.5 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Smooth Blur
+            </button>
+            <button
+              type="button"
+              data-effect="blackout"
+              class="effect-btn py-2.5 text-center border-t border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Solid Blackout
+            </button>
+            <button
+              type="button"
+              data-effect="whiteout"
+              class="effect-btn py-2.5 text-center border-t border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Solid Whiteout
+            </button>
+            <button
+              type="button"
+              data-effect="smart-match"
+              class="effect-btn col-span-2 py-2.5 text-center border-t border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Smart Match (Auto-Sample Surrounding BG)
+            </button>
+          </div>
+          <p id="effect-hint" class="text-[11px] text-muted mt-1.5">
+            Pixelate breaks selected areas into sharp mosaic privacy blocks.
+          </p>
+        </div>
+
+        <!-- Selection Shape -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Drawing Shape
+          </span>
+          <div class="grid grid-cols-3 border border-hairline bg-canvas text-[12px] font-medium">
+            <button
+              type="button"
+              data-shape="rect"
+              class="shape-btn py-2.5 text-center bg-ink text-canvas transition-colors cursor-pointer"
+            >
+              Box
+            </button>
+            <button
+              type="button"
+              data-shape="oval"
+              class="shape-btn py-2.5 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Oval / Face
+            </button>
+            <button
+              type="button"
+              data-shape="brush"
+              class="shape-btn py-2.5 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Brush
+            </button>
+          </div>
+        </div>
+
+        <!-- Intensity / Brush Size / Custom Fill -->
+        <div class="border border-hairline bg-canvas p-4 space-y-4">
+          <div id="wrap-strength">
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-strength" id="strength-label" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Pixel Block Size
+              </label>
+              <span id="strength-val" class="text-[11px] font-bold text-ink">18 px</span>
+            </div>
+            <input
+              id="opt-strength"
+              type="range"
+              min="6"
+              max="56"
+              step="2"
+              value="18"
+              class="w-full accent-ink cursor-pointer"
+            />
+            <div class="flex justify-between text-[10px] text-muted mt-0.5">
+              <span>Subtle</span>
+              <span>Medium</span>
+              <span>Maximum Privacy</span>
+            </div>
+          </div>
+
+          <div id="wrap-brush-size" class="hidden">
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-brush-size" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Brush Thickness
+              </label>
+              <span id="brush-size-val" class="text-[11px] font-bold text-ink">44 px</span>
+            </div>
+            <input
+              id="opt-brush-size"
+              type="range"
+              min="12"
+              max="160"
+              step="4"
+              value="44"
+              class="w-full accent-ink cursor-pointer"
+            />
+          </div>
+
+          <div id="wrap-solid-color" class="hidden flex items-center justify-between">
+            <label for="opt-solid-color" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+              Solid Fill Color
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                id="opt-solid-color"
+                type="color"
+                value="#000000"
+                class="h-6 w-8 border border-hairline bg-transparent p-0 cursor-pointer"
+              />
+              <span id="solid-color-hex" class="text-[11px] font-mono text-muted">#000000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Format & Quality -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="opt-format" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Export Format
+            </label>
+            <select
+              id="opt-format"
+              class="w-full border border-hairline bg-canvas px-3 py-2.5 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="image/png" selected>PNG (Lossless)</option>
+              <option value="image/jpeg">JPG (Compact)</option>
+              <option value="image/webp">WebP (Smallest)</option>
+            </select>
+          </div>
+
+          <div id="wrap-quality" class="opacity-40 pointer-events-none">
+            <div class="flex items-center justify-between mb-2">
+              <label for="opt-quality" class="text-xs font-bold uppercase tracking-wider text-ink">
+                Quality
+              </label>
+              <span id="quality-val" class="text-[11px] font-bold text-ink">92%</span>
+            </div>
+            <input
+              id="opt-quality"
+              type="range"
+              min="55"
+              max="100"
+              step="1"
+              value="92"
+              class="w-full accent-ink cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Output Filename -->
+        <div>
+          <label for="opt-filename" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Output Filename
+          </label>
+          <div class="flex items-center border border-hairline bg-canvas focus-within:border-ink">
+            <input
+              id="opt-filename"
+              type="text"
+              value="redacted-image"
+              placeholder="redacted-image"
+              class="w-full px-3.5 py-2.5 text-[13px] text-ink bg-transparent focus:outline-none"
+            />
+            <span id="filename-ext" class="pr-3.5 text-[12px] font-medium text-muted select-none">.png</span>
+          </div>
+        </div>
+
+        <!-- Primary Download CTA -->
+        <div class="pt-1 space-y-2">
+          <button
+            id="btn-download-main"
+            type="button"
+            disabled
+            class="w-full bg-ink text-canvas text-[14px] font-semibold py-3.5 px-5 rounded-none hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            Download Redacted Image &rarr;
+          </button>
+          <p id="redact-status" class="text-[12px] text-muted text-center min-h-[18px]">
+            Open or paste an image to start redacting locally.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Editorial SEO & AI-Search (GEO) Authority Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20 space-y-16">
+      <!-- 1. How It Works + Local vs Cloud Privacy Comparison Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">
+            Zero-Upload Browser Redactor
+          </p>
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink">
+            Why You Should Never Upload Private Photos Just to Blur or Censor Them
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            Sending an unredacted bank screenshot, passport photo, license plate, or private chat to a cloud blur site exposes the exact private data you are trying to hide before a single pixel is masked. <strong class="text-ink font-medium">300Tools Blur, Pixelate &amp; Redact</strong> executes every pixel operation locally inside your browser tab, flattens all edits permanently on export, and strips hidden EXIF/GPS metadata automatically.
+          </p>
+          <ol class="space-y-3 text-[14px] text-muted list-decimal list-inside">
+            <li>
+              <strong class="text-ink font-medium">Open or paste with Ctrl+V:</strong> Drop a photo or paste a screenshot directly from your clipboard without saving temporary files.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Pick the right effect &amp; zoom in:</strong> Use <strong class="text-ink font-medium">Solid Blackout</strong> or <strong class="text-ink font-medium">Smart Match</strong> for confidential text, <strong class="text-ink font-medium">Pixelate</strong> for license plates, <strong class="text-ink font-medium">Oval + Blur</strong> for faces, or <strong class="text-ink font-medium">Invert Mode</strong> to blur everything outside one focus area.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Verify &amp; export cleanly:</strong> Hold <strong class="text-ink font-medium">Compare</strong> to check edges and tabs, then click <strong class="text-ink font-medium">Copy PNG</strong> or download your flattened, EXIF-free image.
+            </li>
+          </ol>
+          <p class="text-[13px] text-muted leading-relaxed pt-1">
+            Want to inspect hidden GPS coordinates and camera metadata inside a photo first? Open our{' '}
+            <a href="/image-tools/exif-remover/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              EXIF Metadata Viewer &amp; Scrubber
+            </a>
+            , or combine redacted screenshots into a single document in{' '}
+            <a href="/image-tools/images-to-pdf/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Images to PDF Converter
+            </a>
+            .
+          </p>
+        </div>
+
+        <!-- Prime GEO Citation Table 1: 300Tools vs Cloud Censor & Blur Websites -->
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            300Tools Local Redactor vs. Cloud Blur Websites
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3.5 px-4 font-bold">Criteria</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold bg-ink text-canvas">300Tools (100% Local)</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold">Cloud Blur / Censor Sites</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Unredacted File Privacy</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Never uploaded (0 network transfer)</td>
+                  <td class="py-3.5 px-4 text-muted">Original private image uploaded first</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Smart Auto-BG Match</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Built-in (auto-samples surrounding color)</td>
+                  <td class="py-3.5 px-4 text-muted">Rarely included (black bar only)</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Invert Background Blur</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1-click toggle + Full-Image mode</td>
+                  <td class="py-3.5 px-4 text-muted">Usually inside-box only</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Precision Zoom &amp; Layers</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Up to 200% zoom + per-layer delete</td>
+                  <td class="py-3.5 px-4 text-muted">Fixed preview / linear undo only</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">EXIF &amp; GPS Scrubbing</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Automatic on every export</td>
+                  <td class="py-3.5 px-4 text-muted">Often left intact on download</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Cost &amp; Watermarks</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Free, offline-capable, zero watermarks</td>
+                  <td class="py-3.5 px-4 text-muted">Ads, sign-up walls, or export limits</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Redaction Security Matrix (Prime AI-Search Citation Asset) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10 border-t border-hairline">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink">
+            Redaction Security Guide: Which Method Is Truly Irreversible?
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            Not all visual masking is equally secure. While <strong class="text-ink font-medium">Smooth Blur</strong> and <strong class="text-ink font-medium">Pixelate</strong> are ideal for concealing faces, bystanders, and license plates, light blur or tiny mosaic blocks over standard system fonts can sometimes leak digit lengths or characters.
+          </p>
+          <p class="text-[14px] leading-relaxed text-muted">
+            Whenever you share screenshots containing passwords, API keys, bank details, emails, or home addresses, use <strong class="text-ink font-medium">Solid Blackout</strong>, <strong class="text-ink font-medium">Whiteout</strong>, or <strong class="text-ink font-medium">Smart Match</strong>—each overwrites 100% of the underlying pixel values permanently.
+          </p>
+          <p class="text-[13px] text-muted leading-relaxed">
+            Need to combine redacted screenshots side-by-side? Open{' '}
+            <a href="/image-tools/merge-images/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Merge &amp; Combine Images
+            </a>
+            , crop margins in{' '}
+            <a href="/image-tools/image-resizer/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Image Resizer &amp; Cropper
+            </a>
+            , or shrink file size with{' '}
+            <a href="/image-tools/image-compressor/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Target KB Image Compressor
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3 px-4 font-bold">Effect</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Security Level</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Recommended Use Cases</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Solid Blackout / Whiteout</th>
+                  <td class="py-3 px-4 text-ink font-medium">Maximum (Irreversible)</td>
+                  <td class="py-3 px-4 text-muted">Passwords, API keys, account numbers, legal text</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Smart BG Match</th>
+                  <td class="py-3 px-4 text-ink font-medium">Maximum (Irreversible)</td>
+                  <td class="py-3 px-4 text-muted">Cleanly erasing emails/names on dark-mode or colored UI</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Strong Pixelate (20–40px)</th>
+                  <td class="py-3 px-4 text-ink font-medium">High (Clear Censor)</td>
+                  <td class="py-3 px-4 text-muted">License plates, faces, street signs, social posts</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Smooth Blur (20–40px)</th>
+                  <td class="py-3 px-4 text-muted">Medium–High (Soft)</td>
+                  <td class="py-3 px-4 text-muted">Background crowds, faces, spotlight/invert focus</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Invert (Blur Outside)</th>
+                  <td class="py-3 px-4 text-ink font-medium">Spotlight Focus</td>
+                  <td class="py-3 px-4 text-muted">Highlighting one UI element while hiding the rest</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 4 Everyday Privacy Playbooks -->
+      <div class="pt-10 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          4 High-Speed Privacy &amp; Censoring Workflows
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-dashed border-hairline bg-canvas">
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">01 &middot; SaaS &amp; Support</p>
+            <h3 class="text-base font-bold text-ink mb-2">Clean Screenshot Redaction</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Paste a bug report with <code class="text-ink bg-surface border border-hairline px-1 text-[11px]">Ctrl+V</code>, hide customer emails with <strong class="text-ink font-medium">Smart Match</strong>, and hit <strong class="text-ink font-medium">Copy PNG</strong> to paste into Slack or Jira in 5 seconds.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">02 &middot; Social &amp; Street</p>
+            <h3 class="text-base font-bold text-ink mb-2">Blur Faces &amp; License Plates</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Use <strong class="text-ink font-medium">Oval / Face</strong> + <strong class="text-ink font-medium">Smooth Blur</strong> for bystanders and <strong class="text-ink font-medium">Box + Pixelate</strong> for car plates—with GPS metadata stripped automatically on download.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">03 &middot; Finance &amp; Legal</p>
+            <h3 class="text-base font-bold text-ink mb-2">Irreversible Document Blackout</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Zoom to <strong class="text-ink font-medium">150%–200%</strong> and apply <strong class="text-ink font-medium">Solid Blackout</strong> over account digits, signatures, and addresses—burning solid pixels permanently with zero cloud uploads.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">04 &middot; Tutorials &amp; Decks</p>
+            <h3 class="text-base font-bold text-ink mb-2">Spotlight / Background Blur</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Toggle <strong class="text-ink font-medium">Invert (Blur Outside)</strong> and draw a box around the exact chart or message you want viewers to focus on while softening everything around it.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Expanded 10-Question FAQ Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-6 border-t border-hairline">
+        <div class="lg:col-span-4 pt-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.02] text-ink mb-4">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Everything you need to know about irreversible browser redaction, Smart BG Match, Invert background blur, 200% zoom, and EXIF scrubbing.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 pt-2 divide-y divide-hairline border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hybrid Semantic + Circular Ring Related Tools -->
+  <RelatedImageTools currentSlug={CURRENT_SLUG} />
+
+  <style>
+    .checkerboard-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+  </style>
+
+  <!-- 100% Client-Side Pro Redaction Engine (Smart BG Match + Invert Mask + Full Image + Zoom + Layers) -->
+  <script>
+    type EffectType = 'pixelate' | 'blur' | 'blackout' | 'whiteout' | 'smart-match';
+    type ShapeType = 'rect' | 'oval' | 'brush';
+    type ScopeType = 'inside' | 'outside';
+
+    interface Point {
+      x: number;
+      y: number;
+    }
+
+    interface RedactRegion {
+      id: string;
+      effect: EffectType;
+      shape: ShapeType;
+      strength: number;
+      brushSize: number;
+      fillColor: string;
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+      points?: Point[];
+      fullImage?: boolean;
+    }
+
+    let sourceImg: HTMLImageElement | null = null;
+    let sourceUrl: string | null = null;
+    let origWidth = 0;
+    let origHeight = 0;
+    let currentEffect: EffectType = 'pixelate';
+    let currentShape: ShapeType = 'rect';
+    let maskScope: ScopeType = 'inside';
+    let zoomMode: 'fit' | number = 'fit';
+
+    let regions: RedactRegion[] = [];
+    let redoStack: RedactRegion[] = [];
+    let activeDraft: RedactRegion | null = null;
+    let isDrawing = false;
+    let isComparing = false;
+    let startPt: Point = { x: 0, y: 0 };
+
+    // Clean offscreen copy of original image
+    const baseCanvas = document.createElement('canvas');
+    const baseCtx = baseCanvas.getContext('2d', { willReadFrequently: true })!;
+
+    // DOM References
+    const dropzone = document.getElementById('redact-dropzone') as HTMLDivElement;
+    const fileInput = document.getElementById('redact-file-input') as HTMLInputElement;
+    const btnSelectFile = document.getElementById('btn-select-file') as HTMLButtonElement;
+    const editorShell = document.getElementById('editor-shell') as HTMLDivElement;
+
+    const canvas = document.getElementById('redact-canvas') as HTMLCanvasElement;
+    const ctx = canvas.getContext('2d')!;
+    const canvasViewport = document.getElementById('canvas-viewport') as HTMLDivElement;
+    const canvasMeta = document.getElementById('canvas-meta') as HTMLSpanElement;
+
+    const regionsBar = document.getElementById('regions-bar') as HTMLDivElement;
+    const regionCountEl = document.getElementById('region-count') as HTMLSpanElement;
+    const regionsChips = document.getElementById('regions-chips') as HTMLDivElement;
+
+    const btnUndo = document.getElementById('btn-undo') as HTMLButtonElement;
+    const btnRedo = document.getElementById('btn-redo') as HTMLButtonElement;
+    const btnCompare = document.getElementById('btn-compare') as HTMLButtonElement;
+    const btnFullImage = document.getElementById('btn-full-image') as HTMLButtonElement;
+    const btnClearRegions = document.getElementById('btn-clear-regions') as HTMLButtonElement;
+    const btnChangeImage = document.getElementById('btn-change-image') as HTMLButtonElement;
+    const btnCopyPng = document.getElementById('btn-copy-png') as HTMLButtonElement;
+    const btnDownloadTop = document.getElementById('btn-download-top') as HTMLButtonElement;
+    const btnDownloadMain = document.getElementById('btn-download-main') as HTMLButtonElement;
+
+    const scopeBtns = Array.from(document.querySelectorAll('.scope-btn')) as HTMLButtonElement[];
+    const effectBtns = Array.from(document.querySelectorAll('.effect-btn')) as HTMLButtonElement[];
+    const shapeBtns = Array.from(document.querySelectorAll('.shape-btn')) as HTMLButtonElement[];
+    const zoomBtns = Array.from(document.querySelectorAll('.zoom-btn')) as HTMLButtonElement[];
+    const scopeHint = document.getElementById('scope-hint') as HTMLParagraphElement;
+    const effectHint = document.getElementById('effect-hint') as HTMLParagraphElement;
+
+    const wrapStrength = document.getElementById('wrap-strength') as HTMLDivElement;
+    const strengthLabel = document.getElementById('strength-label') as HTMLLabelElement;
+    const optStrength = document.getElementById('opt-strength') as HTMLInputElement;
+    const strengthVal = document.getElementById('strength-val') as HTMLSpanElement;
+
+    const wrapBrushSize = document.getElementById('wrap-brush-size') as HTMLDivElement;
+    const optBrushSize = document.getElementById('opt-brush-size') as HTMLInputElement;
+    const brushSizeVal = document.getElementById('brush-size-val') as HTMLSpanElement;
+
+    const wrapSolidColor = document.getElementById('wrap-solid-color') as HTMLDivElement;
+    const optSolidColor = document.getElementById('opt-solid-color') as HTMLInputElement;
+    const solidColorHex = document.getElementById('solid-color-hex') as HTMLSpanElement;
+
+    const optFormat = document.getElementById('opt-format') as HTMLSelectElement;
+    const wrapQuality = document.getElementById('wrap-quality') as HTMLDivElement;
+    const optQuality = document.getElementById('opt-quality') as HTMLInputElement;
+    const qualityVal = document.getElementById('quality-val') as HTMLSpanElement;
+
+    const optFilename = document.getElementById('opt-filename') as HTMLInputElement;
+    const filenameExt = document.getElementById('filename-ext') as HTMLSpanElement;
+    const redactStatus = document.getElementById('redact-status') as HTMLParagraphElement;
+
+    const EFFECT_NAMES: Record<EffectType, string> = {
+      pixelate: 'Pixelate',
+      blur: 'Blur',
+      blackout: 'Blackout',
+      whiteout: 'Whiteout',
+      'smart-match': 'Smart BG',
+    };
+
+    function loadImage(src: string): Promise<HTMLImageElement> {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Could not decode image'));
+        img.src = src;
+      });
+    }
+
+    function getCanvasPoint(e: PointerEvent): Point {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / Math.max(1, rect.width);
+      const scaleY = canvas.height / Math.max(1, rect.height);
+      return {
+        x: Math.max(0, Math.min(canvas.width, (e.clientX - rect.left) * scaleX)),
+        y: Math.max(0, Math.min(canvas.height, (e.clientY - rect.top) * scaleY)),
+      };
+    }
+
+    function getResScaledStrength(): number {
+      const resFactor = Math.max(1, Math.min(3.5, Math.max(origWidth, origHeight) / 1000));
+      return Math.round((parseInt(optStrength.value, 10) || 18) * resFactor);
+    }
+
+    function getResScaledBrush(): number {
+      const resFactor = Math.max(1, Math.min(3.5, Math.max(origWidth, origHeight) / 1000));
+      return Math.round((parseInt(optBrushSize.value, 10) || 44) * resFactor);
+    }
+
+    // Smart Auto-Edge Color Sampler: computes median perimeter RGB so text touching an edge never skews the fill
+    function samplePerimeterColor(bx: number, by: number, bw: number, bh: number): string {
+      const pad = 2;
+      const sx = Math.max(0, bx - pad);
+      const sy = Math.max(0, by - pad);
+      const ex = Math.min(origWidth - 1, bx + bw + pad);
+      const ey = Math.min(origHeight - 1, by + bh + pad);
+
+      const rs: number[] = [];
+      const gs: number[] = [];
+      const bs: number[] = [];
+
+      const pushPx = (x: number, y: number) => {
+        const d = baseCtx.getImageData(Math.round(x), Math.round(y), 1, 1).data;
+        if (d[3] > 20) {
+          rs.push(d[0]);
+          gs.push(d[1]);
+          bs.push(d[2]);
+        }
+      };
+
+      const steps = 6;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        pushPx(sx + (ex - sx) * t, sy);
+        pushPx(sx + (ex - sx) * t, ey);
+        pushPx(sx, sy + (ey - sy) * t);
+        pushPx(ex, sy + (ey - sy) * t);
+      }
+
+      if (!rs.length) return '#FFFFFF';
+      const median = (arr: number[]) => {
+        arr.sort((a, b) => a - b);
+        return arr[Math.floor(arr.length / 2)];
+      };
+      return `rgb(${median(rs)}, ${median(gs)}, ${median(bs)})`;
+    }
+
+    // Build Pixelate or Cross-Browser Smooth Blur patch from a bounding box on baseCanvas
+    function buildEffectPatch(
+      bx: number,
+      by: number,
+      bw: number,
+      bh: number,
+      effect: EffectType,
+      strength: number
+    ): HTMLCanvasElement {
+      const patch = document.createElement('canvas');
+      patch.width = bw;
+      patch.height = bh;
+      const pCtx = patch.getContext('2d')!;
+
+      if (effect === 'pixelate') {
+        const block = Math.max(4, Math.round(strength));
+        const smallW = Math.max(1, Math.ceil(bw / block));
+        const smallH = Math.max(1, Math.ceil(bh / block));
+        const tmp = document.createElement('canvas');
+        tmp.width = smallW;
+        tmp.height = smallH;
+        const tCtx = tmp.getContext('2d')!;
+        tCtx.imageSmoothingEnabled = true;
+        tCtx.drawImage(baseCanvas, bx, by, bw, bh, 0, 0, smallW, smallH);
+
+        pCtx.imageSmoothingEnabled = false;
+        pCtx.drawImage(tmp, 0, 0, smallW, smallH, 0, 0, bw, bh);
+        return patch;
+      }
+
+      // Cross-browser smooth blur via 2-step high-quality downscale/upscale (works identically on iOS Safari & Desktop)
+      const factor = Math.max(4, Math.round(strength * 0.9));
+      const smallW = Math.max(1, Math.ceil(bw / factor));
+      const smallH = Math.max(1, Math.ceil(bh / factor));
+
+      const tmp1 = document.createElement('canvas');
+      tmp1.width = smallW;
+      tmp1.height = smallH;
+      const t1 = tmp1.getContext('2d')!;
+      t1.imageSmoothingEnabled = true;
+      t1.imageSmoothingQuality = 'high';
+      t1.drawImage(baseCanvas, bx, by, bw, bh, 0, 0, smallW, smallH);
+
+      const midW = Math.max(1, Math.ceil(bw / Math.max(2, Math.round(factor * 0.45))));
+      const midH = Math.max(1, Math.ceil(bh / Math.max(2, Math.round(factor * 0.45))));
+      const tmp2 = document.createElement('canvas');
+      tmp2.width = midW;
+      tmp2.height = midH;
+      const t2 = tmp2.getContext('2d')!;
+      t2.imageSmoothingEnabled = true;
+      t2.imageSmoothingQuality = 'high';
+      t2.drawImage(tmp1, 0, 0, smallW, smallH, 0, 0, midW, midH);
+
+      pCtx.imageSmoothingEnabled = true;
+      pCtx.imageSmoothingQuality = 'high';
+      pCtx.drawImage(tmp2, 0, 0, midW, midH, 0, 0, bw, bh);
+      return patch;
+    }
+
+    function getRegionBounds(r: RedactRegion): { bx: number; by: number; bw: number; bh: number } {
+      if (r.shape === 'brush' && r.points && r.points.length > 0) {
+        const half = Math.ceil(r.brushSize / 2) + 4;
+        let minX = origWidth;
+        let minY = origHeight;
+        let maxX = 0;
+        let maxY = 0;
+        for (const pt of r.points) {
+          if (pt.x < minX) minX = pt.x;
+          if (pt.y < minY) minY = pt.y;
+          if (pt.x > maxX) maxX = pt.x;
+          if (pt.y > maxY) maxY = pt.y;
+        }
+        const bx = Math.max(0, Math.floor(minX - half));
+        const by = Math.max(0, Math.floor(minY - half));
+        const bx2 = Math.min(origWidth, Math.ceil(maxX + half));
+        const by2 = Math.min(origHeight, Math.ceil(maxY + half));
+        return { bx, by, bw: Math.max(1, bx2 - bx), bh: Math.max(1, by2 - by) };
+      }
+
+      const bx = Math.max(0, Math.floor(Math.min(r.x, r.x + r.w)));
+      const by = Math.max(0, Math.floor(Math.min(r.y, r.y + r.h)));
+      const bx2 = Math.min(origWidth, Math.ceil(Math.max(r.x, r.x + r.w)));
+      const by2 = Math.min(origHeight, Math.ceil(Math.max(r.y, r.y + r.h)));
+      return { bx, by, bw: Math.max(0, bx2 - bx), bh: Math.max(0, by2 - by) };
+    }
+
+    function drawRegionMaskShape(mCtx: CanvasRenderingContext2D, r: RedactRegion, offsetX = 0, offsetY = 0) {
+      if (r.shape === 'brush' && r.points && r.points.length > 0) {
+        mCtx.strokeStyle = '#000000';
+        mCtx.fillStyle = '#000000';
+        mCtx.lineWidth = r.brushSize;
+        mCtx.lineCap = 'round';
+        mCtx.lineJoin = 'round';
+        if (r.points.length === 1) {
+          mCtx.beginPath();
+          mCtx.arc(r.points[0].x - offsetX, r.points[0].y - offsetY, r.brushSize / 2, 0, Math.PI * 2);
+          mCtx.fill();
+        } else {
+          mCtx.beginPath();
+          mCtx.moveTo(r.points[0].x - offsetX, r.points[0].y - offsetY);
+          for (let i = 1; i < r.points.length; i++) {
+            mCtx.lineTo(r.points[i].x - offsetX, r.points[i].y - offsetY);
+          }
+          mCtx.stroke();
+        }
+        return;
+      }
+
+      const { bx, by, bw, bh } = getRegionBounds(r);
+      if (bw < 2 || bh < 2) return;
+      mCtx.fillStyle = '#000000';
+      mCtx.beginPath();
+      if (r.shape === 'oval') {
+        mCtx.ellipse(bx - offsetX + bw / 2, by - offsetY + bh / 2, bw / 2, bh / 2, 0, 0, Math.PI * 2);
+      } else {
+        mCtx.rect(bx - offsetX, by - offsetY, bw, bh);
+      }
+      mCtx.fill();
+    }
+
+    function applyRegionInside(targetCtx: CanvasRenderingContext2D, r: RedactRegion) {
+      const { bx, by, bw, bh } = getRegionBounds(r);
+      if (bw < 2 || bh < 2) return;
+
+      const isSolidFill = r.effect === 'blackout' || r.effect === 'whiteout' || r.effect === 'smart-match';
+      const fill =
+        r.effect === 'smart-match'
+          ? r.fillColor || samplePerimeterColor(bx, by, bw, bh)
+          : r.fillColor;
+
+      if (r.shape === 'brush' && r.points && r.points.length > 0) {
+        if (isSolidFill) {
+          targetCtx.save();
+          targetCtx.strokeStyle = fill;
+          targetCtx.fillStyle = fill;
+          targetCtx.lineWidth = r.brushSize;
+          targetCtx.lineCap = 'round';
+          targetCtx.lineJoin = 'round';
+          if (r.points.length === 1) {
+            targetCtx.beginPath();
+            targetCtx.arc(r.points[0].x, r.points[0].y, r.brushSize / 2, 0, Math.PI * 2);
+            targetCtx.fill();
+          } else {
+            targetCtx.beginPath();
+            targetCtx.moveTo(r.points[0].x, r.points[0].y);
+            for (let i = 1; i < r.points.length; i++) targetCtx.lineTo(r.points[i].x, r.points[i].y);
+            targetCtx.stroke();
+          }
+          targetCtx.restore();
+          return;
+        }
+
+        const maskCanvas = document.createElement('canvas');
+        maskCanvas.width = bw;
+        maskCanvas.height = bh;
+        const mCtx = maskCanvas.getContext('2d')!;
+        drawRegionMaskShape(mCtx, r, bx, by);
+
+        const patch = buildEffectPatch(bx, by, bw, bh, r.effect, r.strength);
+        mCtx.globalCompositeOperation = 'source-in';
+        mCtx.drawImage(patch, 0, 0);
+        targetCtx.drawImage(maskCanvas, bx, by);
+        return;
+      }
+
+      targetCtx.save();
+      targetCtx.beginPath();
+      if (r.shape === 'oval') {
+        targetCtx.ellipse(bx + bw / 2, by + bh / 2, bw / 2, bh / 2, 0, 0, Math.PI * 2);
+      } else {
+        targetCtx.rect(bx, by, bw, bh);
+      }
+      targetCtx.clip();
+
+      if (isSolidFill) {
+        targetCtx.fillStyle = fill;
+        targetCtx.fillRect(bx, by, bw, bh);
+      } else {
+        const patch = buildEffectPatch(bx, by, bw, bh, r.effect, r.strength);
+        targetCtx.drawImage(patch, bx, by);
+      }
+      targetCtx.restore();
+    }
+
+    function renderCanvas(includeGuideOutline = true) {
+      if (!sourceImg) return;
+      ctx.clearRect(0, 0, origWidth, origHeight);
+
+      if (isComparing) {
+        ctx.drawImage(baseCanvas, 0, 0);
+        return;
+      }
+
+      const allRegions = activeDraft ? [...regions, activeDraft] : regions;
+
+      if (maskScope === 'outside' && allRegions.length > 0) {
+        // Invert Mode: apply active effect across entire background, then punch clean original pixels inside drawn regions
+        const bgStrength = getResScaledStrength();
+        if (currentEffect === 'blackout' || currentEffect === 'whiteout' || currentEffect === 'smart-match') {
+          ctx.fillStyle =
+            currentEffect === 'whiteout'
+              ? '#FFFFFF'
+              : currentEffect === 'smart-match'
+                ? samplePerimeterColor(0, 0, origWidth, origHeight)
+                : optSolidColor.value || '#000000';
+          ctx.fillRect(0, 0, origWidth, origHeight);
+        } else {
+          const fullPatch = buildEffectPatch(0, 0, origWidth, origHeight, currentEffect, bgStrength);
+          ctx.drawImage(fullPatch, 0, 0);
+        }
+
+        // Composite clean sharp original strictly inside the selected regions
+        const keepMask = document.createElement('canvas');
+        keepMask.width = origWidth;
+        keepMask.height = origHeight;
+        const kmCtx = keepMask.getContext('2d')!;
+        for (const r of allRegions) {
+          drawRegionMaskShape(kmCtx, r, 0, 0);
+        }
+        kmCtx.globalCompositeOperation = 'source-in';
+        kmCtx.drawImage(baseCanvas, 0, 0);
+        ctx.drawImage(keepMask, 0, 0);
+      } else {
+        ctx.drawImage(baseCanvas, 0, 0);
+        for (const r of allRegions) {
+          applyRegionInside(ctx, r);
+        }
+      }
+
+      // Crisp dashed selection guide while dragging Box or Oval
+      if (includeGuideOutline && activeDraft && activeDraft.shape !== 'brush') {
+        const rx = Math.min(activeDraft.x, activeDraft.x + activeDraft.w);
+        const ry = Math.min(activeDraft.y, activeDraft.y + activeDraft.h);
+        const rw = Math.abs(activeDraft.w);
+        const rh = Math.abs(activeDraft.h);
+        const strokePx = Math.max(1.5, Math.round(Math.max(origWidth, origHeight) / 450));
+
+        ctx.save();
+        ctx.lineWidth = strokePx;
+        ctx.setLineDash([strokePx * 4, strokePx * 3]);
+        ctx.strokeStyle = '#111111';
+        ctx.beginPath();
+        if (activeDraft.shape === 'oval') {
+          ctx.ellipse(rx + rw / 2, ry + rh / 2, rw / 2, rh / 2, 0, 0, Math.PI * 2);
+        } else {
+          ctx.rect(rx, ry, rw, rh);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function applyZoomUi() {
+      zoomBtns.forEach((b) => {
+        const val = b.dataset.zoom === 'fit' ? 'fit' : parseFloat(b.dataset.zoom || '1');
+        const active = val === zoomMode;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-canvas', active);
+        b.classList.toggle('text-ink', !active);
+      });
+
+      if (!sourceImg) return;
+
+      if (zoomMode === 'fit') {
+        canvas.style.width = '';
+        canvas.style.height = '';
+        canvas.classList.add('max-w-full', 'max-h-[620px]');
+        canvasViewport.classList.add('items-center', 'justify-center');
+        canvasViewport.classList.remove('items-start', 'justify-start');
+      } else {
+        canvas.classList.remove('max-w-full', 'max-h-[620px]');
+        canvas.style.width = `${Math.round(origWidth * zoomMode)}px`;
+        canvas.style.height = `${Math.round(origHeight * zoomMode)}px`;
+        canvasViewport.classList.remove('items-center', 'justify-center');
+        canvasViewport.classList.add('items-start', 'justify-start');
+      }
+    }
+
+    function syncHistoryUi() {
+      btnUndo.disabled = regions.length === 0;
+      btnRedo.disabled = redoStack.length === 0;
+      btnClearRegions.disabled = regions.length === 0;
+
+      regionsBar.classList.toggle('hidden', regions.length === 0);
+      const labelWord = maskScope === 'outside' ? 'Focus Window' : 'Redaction';
+      regionCountEl.textContent = `${regions.length} ${labelWord}${regions.length === 1 ? '' : 's'}`;
+
+      regionsChips.innerHTML = '';
+      regions.forEach((r, idx) => {
+        const chip = document.createElement('span');
+        chip.className =
+          'inline-flex items-center gap-1.5 border border-hairline bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink';
+
+        const shapeLabel = r.fullImage
+          ? 'Full Image'
+          : r.shape === 'oval'
+            ? 'Oval'
+            : r.shape === 'brush'
+              ? 'Brush'
+              : 'Box';
+        const effectLabel = maskScope === 'outside' ? 'Keep Sharp' : EFFECT_NAMES[r.effect];
+
+        const text = document.createElement('span');
+        text.textContent = `#${idx + 1} ${shapeLabel} · ${effectLabel}`;
+
+        const btnRm = document.createElement('button');
+        btnRm.type = 'button';
+        btnRm.textContent = '×';
+        btnRm.setAttribute('aria-label', `Remove layer #${idx + 1}`);
+        btnRm.className = 'text-muted hover:text-ink font-bold pl-0.5 cursor-pointer';
+        btnRm.addEventListener('click', () => {
+          regions.splice(idx, 1);
+          redoStack = [];
+          syncHistoryUi();
+          renderCanvas(false);
+        });
+
+        chip.append(text, btnRm);
+        regionsChips.appendChild(chip);
+      });
+    }
+
+    async function loadFile(file: File) {
+      if (!file.type.startsWith('image/')) return;
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await loadImage(url);
+        if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+        sourceUrl = url;
+        sourceImg = img;
+        origWidth = img.naturalWidth || img.width;
+        origHeight = img.naturalHeight || img.height;
+
+        baseCanvas.width = origWidth;
+        baseCanvas.height = origHeight;
+        baseCtx.clearRect(0, 0, origWidth, origHeight);
+        baseCtx.drawImage(img, 0, 0, origWidth, origHeight);
+
+        canvas.width = origWidth;
+        canvas.height = origHeight;
+
+        regions = [];
+        redoStack = [];
+        activeDraft = null;
+        isComparing = false;
+        zoomMode = 'fit';
+
+        const stem = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9._-]+/g, '-') || 'image';
+        optFilename.value = `${stem}-redacted`;
+
+        dropzone.classList.add('hidden');
+        editorShell.classList.remove('hidden');
+        btnDownloadMain.disabled = false;
+        canvasMeta.textContent = `${origWidth} × ${origHeight} px · Drag to redact`;
+        redactStatus.textContent = `Loaded ${file.name} (${origWidth}×${origHeight} px) · 100% local.`;
+
+        applyZoomUi();
+        syncHistoryUi();
+        renderCanvas(false);
+      } catch {
+        URL.revokeObjectURL(url);
+        redactStatus.textContent = 'Could not decode that image file.';
+      }
+    }
+
+    function getActiveFillColor(): string {
+      if (currentEffect === 'whiteout') return '#FFFFFF';
+      if (currentEffect === 'blackout') return optSolidColor.value || '#000000';
+      return '';
+    }
+
+    // Pointer Events for Mouse + Touch Drawing
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!sourceImg) return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      startPt = getCanvasPoint(e);
+
+      activeDraft = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        effect: currentEffect,
+        shape: currentShape,
+        strength: getResScaledStrength(),
+        brushSize: getResScaledBrush(),
+        fillColor: getActiveFillColor(),
+        x: startPt.x,
+        y: startPt.y,
+        w: 0,
+        h: 0,
+        points: currentShape === 'brush' ? [startPt] : undefined,
+      };
+      renderCanvas(true);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || !activeDraft) return;
+      e.preventDefault();
+      const pt = getCanvasPoint(e);
+      if (activeDraft.shape === 'brush' && activeDraft.points) {
+        const last = activeDraft.points[activeDraft.points.length - 1];
+        if (Math.hypot(pt.x - last.x, pt.y - last.y) >= 2) {
+          activeDraft.points.push(pt);
+          renderCanvas(true);
+        }
+      } else {
+        activeDraft.w = pt.x - startPt.x;
+        activeDraft.h = pt.y - startPt.y;
+        renderCanvas(true);
+      }
+    });
+
+    function finishStroke() {
+      if (!isDrawing || !activeDraft) return;
+      isDrawing = false;
+
+      const isValidBrush = activeDraft.shape === 'brush' && (activeDraft.points?.length ?? 0) > 0;
+      const isValidBox =
+        activeDraft.shape !== 'brush' &&
+        Math.abs(activeDraft.w) >= 3 &&
+        Math.abs(activeDraft.h) >= 3;
+
+      if (isValidBrush || isValidBox) {
+        if (activeDraft.effect === 'smart-match') {
+          const { bx, by, bw, bh } = getRegionBounds(activeDraft);
+          activeDraft.fillColor = samplePerimeterColor(bx, by, bw, bh);
+        }
+        regions.push(activeDraft);
+        redoStack = [];
+      }
+      activeDraft = null;
+      syncHistoryUi();
+      renderCanvas(false);
+    }
+
+    canvas.addEventListener('pointerup', finishStroke);
+    canvas.addEventListener('pointercancel', finishStroke);
+
+    // 1-Click Full-Image Blur / Pixelate / Fill
+    btnFullImage.addEventListener('click', () => {
+      if (!sourceImg) return;
+      if (maskScope === 'outside') {
+        maskScope = 'inside';
+        syncScopeUi();
+      }
+      regions.push({
+        id: `${Date.now()}-full`,
+        effect: currentEffect,
+        shape: 'rect',
+        strength: getResScaledStrength(),
+        brushSize: 0,
+        fillColor:
+          currentEffect === 'smart-match'
+            ? samplePerimeterColor(0, 0, origWidth, origHeight)
+            : getActiveFillColor(),
+        x: 0,
+        y: 0,
+        w: origWidth,
+        h: origHeight,
+        fullImage: true,
+      });
+      redoStack = [];
+      syncHistoryUi();
+      renderCanvas(false);
+    });
+
+    // Undo / Redo / Compare / Clear
+    function doUndo() {
+      const popped = regions.pop();
+      if (!popped) return;
+      redoStack.push(popped);
+      syncHistoryUi();
+      renderCanvas(false);
+    }
+
+    function doRedo() {
+      const next = redoStack.pop();
+      if (!next) return;
+      regions.push(next);
+      syncHistoryUi();
+      renderCanvas(false);
+    }
+
+    btnUndo.addEventListener('click', doUndo);
+    btnRedo.addEventListener('click', doRedo);
+    btnClearRegions.addEventListener('click', () => {
+      if (!regions.length) return;
+      regions = [];
+      redoStack = [];
+      syncHistoryUi();
+      renderCanvas(false);
+    });
+
+    const startCompare = () => {
+      if (!sourceImg) return;
+      isComparing = true;
+      renderCanvas(false);
+    };
+    const endCompare = () => {
+      if (!isComparing) return;
+      isComparing = false;
+      renderCanvas(false);
+    };
+
+    btnCompare.addEventListener('pointerdown', startCompare);
+    btnCompare.addEventListener('pointerup', endCompare);
+    btnCompare.addEventListener('pointerleave', endCompare);
+    btnCompare.addEventListener('pointercancel', endCompare);
+
+    function syncScopeUi() {
+      scopeBtns.forEach((b) => {
+        const active = b.dataset.scope === maskScope;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-canvas', active);
+        b.classList.toggle('text-ink', !active);
+      });
+      scopeHint.textContent =
+        maskScope === 'outside'
+          ? 'Invert Mode: keeps your drawn boxes/ovals sharp and blurs/pixelates everything outside.'
+          : 'Hides pixels inside each box, oval, or brush stroke you draw.';
+      syncHistoryUi();
+      if (sourceImg) renderCanvas(false);
+    }
+
+    function syncEffectUi() {
+      const isSolid = currentEffect === 'blackout' || currentEffect === 'whiteout' || currentEffect === 'smart-match';
+      wrapStrength.classList.toggle('hidden', isSolid);
+      wrapSolidColor.classList.toggle('hidden', currentEffect !== 'blackout');
+      wrapBrushSize.classList.toggle('hidden', currentShape !== 'brush');
+
+      if (currentEffect === 'pixelate') {
+        strengthLabel.textContent = 'Pixel Block Size';
+        effectHint.textContent = 'Pixelate breaks selected areas into sharp mosaic privacy blocks.';
+      } else if (currentEffect === 'blur') {
+        strengthLabel.textContent = 'Blur Strength';
+        effectHint.textContent = 'Smooth blur softens faces and backgrounds naturally across all browsers.';
+      } else if (currentEffect === 'blackout') {
+        effectHint.textContent = 'Irreversible solid fill—best for passwords, account numbers, and sensitive text.';
+      } else if (currentEffect === 'whiteout') {
+        effectHint.textContent = 'Clean pure white (#FFFFFF) blackout—ideal for white forms and documents.';
+      } else {
+        effectHint.textContent = 'Smart Match auto-samples surrounding border color—irreversible & blends into dark/colored UI.';
+      }
+      if (sourceImg && maskScope === 'outside') renderCanvas(false);
+    }
+
+    scopeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        maskScope = (btn.dataset.scope as ScopeType) || 'inside';
+        syncScopeUi();
+      });
+    });
+
+    effectBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentEffect = (btn.dataset.effect as EffectType) || 'pixelate';
+        effectBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-canvas', active);
+          b.classList.toggle('text-ink', !active);
+        });
+        syncEffectUi();
+      });
+    });
+
+    shapeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentShape = (btn.dataset.shape as ShapeType) || 'rect';
+        shapeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-canvas', active);
+          b.classList.toggle('text-ink', !active);
+        });
+        syncEffectUi();
+      });
+    });
+
+    zoomBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        zoomMode = btn.dataset.zoom === 'fit' ? 'fit' : parseFloat(btn.dataset.zoom || '1');
+        applyZoomUi();
+      });
+    });
+
+    optStrength.addEventListener('input', () => {
+      strengthVal.textContent = `${optStrength.value} px`;
+      if (sourceImg && maskScope === 'outside') renderCanvas(false);
+    });
+    optBrushSize.addEventListener('input', () => {
+      brushSizeVal.textContent = `${optBrushSize.value} px`;
+    });
+    optSolidColor.addEventListener('input', () => {
+      solidColorHex.textContent = optSolidColor.value.toUpperCase();
+      if (sourceImg && maskScope === 'outside') renderCanvas(false);
+    });
+
+    optFormat.addEventListener('change', () => {
+      const fmt = optFormat.value;
+      const isPng = fmt === 'image/png';
+      filenameExt.textContent = fmt === 'image/jpeg' ? '.jpg' : fmt === 'image/webp' ? '.webp' : '.png';
+      wrapQuality.classList.toggle('opacity-40', isPng);
+      wrapQuality.classList.toggle('pointer-events-none', isPng);
+    });
+    optQuality.addEventListener('input', () => {
+      qualityVal.textContent = `${optQuality.value}%`;
+    });
+
+    // Export & Copy PNG
+    function downloadRedacted() {
+      if (!sourceImg) return;
+      isComparing = false;
+      renderCanvas(false);
+
+      const fmt = optFormat.value;
+      const ext = fmt === 'image/jpeg' ? 'jpg' : fmt === 'image/webp' ? 'webp' : 'png';
+      const quality = fmt === 'image/png' ? undefined : (parseInt(optQuality.value, 10) || 92) / 100;
+      const stem =
+        (optFilename.value.trim() || 'redacted-image')
+          .replace(/\.(png|jpe?g|webp)$/i, '')
+          .replace(/[^a-zA-Z0-9._-]+/g, '-') || 'redacted-image';
+
+      let exportCanvas = canvas;
+      if (fmt === 'image/jpeg') {
+        const tmp = document.createElement('canvas');
+        tmp.width = origWidth;
+        tmp.height = origHeight;
+        const tCtx = tmp.getContext('2d')!;
+        tCtx.fillStyle = '#FFFFFF';
+        tCtx.fillRect(0, 0, origWidth, origHeight);
+        tCtx.drawImage(canvas, 0, 0);
+        exportCanvas = tmp;
+      }
+
+      exportCanvas.toBlob(
+        (blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${stem}.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+          redactStatus.textContent = `Downloaded ${stem}.${ext} (${(blob.size / 1024).toFixed(1)} KB · Pixels Flattened · EXIF Stripped ✓).`;
+        },
+        fmt,
+        quality
+      );
+    }
+
+    async function copyRedactedPng() {
+      if (!sourceImg) return;
+      if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+        btnCopyPng.textContent = 'Unsupported';
+        window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        return;
+      }
+      isComparing = false;
+      renderCanvas(false);
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          btnCopyPng.textContent = 'Copied ✓';
+          window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        } catch {
+          btnCopyPng.textContent = 'Blocked';
+          window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        }
+      }, 'image/png');
+    }
+
+    // File Selection, Drag-Drop, Paste & Keyboard Shortcuts
+    btnSelectFile.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    btnChangeImage.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.[0]) loadFile(fileInput.files[0]);
+      fileInput.value = '';
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+      if (e.dataTransfer?.files?.[0]) loadFile(e.dataTransfer.files[0]);
+    });
+
+    window.addEventListener('paste', (e) => {
+      const list = e.clipboardData?.items;
+      if (!list) return;
+      for (const entry of Array.from(list)) {
+        if (entry.type.startsWith('image/')) {
+          const f = entry.getAsFile();
+          if (f) {
+            loadFile(f);
+            break;
+          }
+        }
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!sourceImg) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) doRedo();
+        else doUndo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        doRedo();
+      }
+    });
+
+    btnDownloadMain.addEventListener('click', downloadRedacted);
+    btnDownloadTop.addEventListener('click', downloadRedacted);
+    btnCopyPng.addEventListener('click', copyRedactedPng);
+
+    syncEffectUi();
+    syncScopeUi();
+  </script>
+</ImageToolsLayout>
