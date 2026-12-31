@@ -1,6 +1,6 @@
 ---
 import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
-import { liveImageTools, upcomingImageTools, getRelatedImageTools } from '../../data/imageTools';
+import { upcomingImageTools, getRelatedImageTools } from '../../data/imageTools';
 
 const CURRENT_SLUG = 'images-to-pdf';
 const relatedLiveTools = getRelatedImageTools(CURRENT_SLUG, 3);
@@ -1746,7 +1746,7 @@ const toolSchema = {
       ev.setUint32(12, centralSize, true);
       ev.setUint32(16, localOffset, true);
 
-      return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+      return new Blob([...localParts, ...centralParts, eocd] as BlobPart[], { type: 'application/zip' });
     }
 
     function triggerDownload(url: string, filename: string) {
@@ -1883,7 +1883,7 @@ const toolSchema = {
             targetBytes
           );
 
-          const pdfBlob = new Blob([bytes], { type: 'application/pdf' });
+          const pdfBlob = new Blob([bytes as BlobPart], { type: 'application/pdf' });
           if (lastDownloadUrl) URL.revokeObjectURL(lastDownloadUrl);
           lastDownloadUrl = URL.createObjectURL(pdfBlob);
           lastDownloadName = `${cleanBaseName}.pdf`;

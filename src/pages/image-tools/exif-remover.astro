@@ -1,6 +1,6 @@
 ---
 import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
-import { liveImageTools, upcomingImageTools, getRelatedImageTools } from '../../data/imageTools';
+import { upcomingImageTools, getRelatedImageTools } from '../../data/imageTools';
 
 const CURRENT_SLUG = 'exif-remover';
 const relatedLiveTools = getRelatedImageTools(CURRENT_SLUG, 3);
@@ -817,7 +817,7 @@ const toolSchema = {
       return { gps, orientation };
     }
 
-    function parseMetadata(buffer, mimeType) {
+    function parseMetadata(buffer, _mimeType) {
       const view = new DataView(buffer);
       const bytes = new Uint8Array(buffer);
       const meta = {};

@@ -1,0 +1,1972 @@
+---
+import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
+import RelatedImageTools from '../../components/RelatedImageTools.astro';
+
+const CURRENT_SLUG = 'image-watermark';
+
+const faqs = [
+  {
+    question: 'Are my photos, brand logos, or ID scans uploaded to a server?',
+    answer:
+      'No. Unlike cloud watermarking websites that upload your unwatermarked originals to third-party servers, 300Tools Image Watermark & Logo Stamper renders every text stamp, PNG/SVG logo, and tiled grid 100% locally inside your browser RAM using HTML5 Canvas. Zero bytes leave your device, and the tool works offline once loaded.',
+  },
+  {
+    question: 'Can I batch watermark a whole folder of photos and download a single ZIP for free?',
+    answer:
+      'Yes. Drop dozens of photos or click "Upload Folder" to watermark an entire batch at once with no 10-photo cap and no 300Tools branding. Watermarks scale proportionally to each image’s width so portrait and landscape shots look consistent, then download together in one local .ZIP archive.',
+  },
+  {
+    question: 'Can I drag the watermark freely onto an exact spot on my photo?',
+    answer:
+      'Yes. In Single Placement mode, click any of the 9 quick-snap anchor points (corners, edges, or center) or grab and drag the watermark directly on the live preview canvas with your mouse or finger for custom positioning.',
+  },
+  {
+    question: 'What if my brand logo is a JPG with a white background instead of a transparent PNG?',
+    answer:
+      'Switch Watermark Type to "Logo" or "Logo + Text", upload your logo, and check "Remove White Logo Background". Our local pixel filter strips pure/near-white backdrops automatically so only your logo mark stamps cleanly onto every photo.',
+  },
+  {
+    question: 'Can I combine both a logo and multi-line copyright text at the same time?',
+    answer:
+      'Yes. Choose "Logo + Text" to pair your brand icon with single-line or multi-line copyright text (press Enter in the text box for a second line such as a website URL or date).',
+  },
+  {
+    question: 'How do I add a "For Verification Only" watermark with today’s date on an ID or KYC scan?',
+    answer:
+      'Upload your document photo, click the "ID Verification Stamp" preset (which builds a −30° diagonal tiled grid across the entire image), and click "+ Today’s Date" to stamp the exact date and purpose locally without uploading your ID online.',
+  },
+  {
+    question: 'Can I save my watermark style to reuse next time without creating an account?',
+    answer:
+      'Yes. Click "Save Preset" in the controls panel to store your custom text, font, color, opacity, angle, blend mode, and placement locally in your browser’s localStorage. Next time you visit, click "Load Saved" to restore your exact brand setup in one click.',
+  },
+  {
+    question: 'Can I resize high-resolution client photos while watermarking them?',
+    answer:
+      'Yes. Set "Max Export Width" to 1920 px (HD) or 1280 px (Web Proofs) before clicking export. Every photo in your batch is proportionally resized, watermarked, EXIF-stripped, and zipped in one local step.',
+  },
+  {
+    question: 'How do I keep a watermark visible on both bright skies and dark shadows?',
+    answer:
+      'Enable "Contrast Shadow" or "Pill Backdrop" under Text Settings, or switch Blend Mode to "Soft Light" or "Overlay" for a subtle embossed photography look that adapts naturally to underlying brightness.',
+  },
+  {
+    question: 'Does this watermarking tool work on iPhone, Android, Mac, Windows, and Chromebook?',
+    answer:
+      'Yes. It runs natively inside Safari, Chrome, Edge, Firefox, and Brave across mobile and desktop devices with touch-drag placement, Ctrl+V screenshot paste, 1-click Copy PNG, zero login walls, and zero daily limits.',
+  },
+];
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://300tools.app/image-tools/image-watermark/#app',
+      name: '300Tools Image Watermark & Logo Stamper (100% Local Batch Tool)',
+      alternateName: [
+        'Add Watermark to Photos Online Free',
+        'Batch Image Watermark Tool No Upload',
+        'Logo Watermark Maker',
+        'Diagonal Text Watermark Generator',
+        'ID Verification Watermark Tool',
+      ],
+      url: 'https://300tools.app/image-tools/image-watermark/',
+      applicationCategory: 'MultimediaApplication',
+      applicationSubCategory: 'Image Watermarking & Branding Tool',
+      operatingSystem: 'Any (Windows, macOS, iOS, Android, Linux, ChromeOS)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+      isAccessibleForFree: true,
+      featureList: [
+        '100% client-side text, transparent logo, and combined Logo + Text watermarking with zero server uploads',
+        'Unlimited bulk folder watermarking with proportional auto-scaling, optional max-width proof resizing, and free .ZIP download',
+        'Direct drag-to-position on live canvas plus 9-point snap anchors, Diagonal Staggered Tile, and Straight Grid tiling',
+        'Multi-line text watermarks, + Today’s Date quick token for KYC scans, contrast shadow, pill backdrop, and blend modes (Normal, Soft Light, Overlay, Multiply)',
+        'Automatic White Background Removal for non-transparent JPG logos',
+        'Local browser template saving (Save/Load Preset in localStorage) with zero account required',
+        'One-click presets (Corner Copyright, Diagonal Proof Grid, ID Verification Stamp, Center Brand Stamp), Copy PNG, Ctrl+V paste, and automatic EXIF/GPS stripping',
+      ],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description:
+        'Watermark single or batch photos with text, transparent logos & tiled grids 100% locally—zero uploads. Drag to place, save templates & free ZIP export.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'HowTo',
+      name: 'How to Add a Text or Logo Watermark to Single or Batch Photos Locally',
+      description:
+        'Stamp custom multi-line text, a transparent PNG/SVG logo, or a diagonal tile grid onto photos directly inside your browser without uploading files in 3 steps.',
+      totalTime: 'PT20S',
+      tool: [
+        {
+          '@type': 'HowToTool',
+          name: '300Tools Client-Side Image Watermark & Logo Stamper',
+        },
+      ],
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Add photos, upload a folder, or paste with Ctrl+V',
+          text: 'Drop JPG, PNG, WebP, AVIF, or BMP photos into the workspace. Every image stays in your browser memory with zero server uploads.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Design your text, logo, or Logo + Text watermark and drag into position',
+          text: 'Type multi-line text or upload a logo (with optional White BG removal), choose Single Placement (9-point snap or drag directly on canvas) or Diagonal/Straight Tile Grid, and adjust opacity, blend mode, and rotation live.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Save preset locally and export single files or a batch .ZIP',
+          text: 'Optionally save your brand preset in browser storage, pick PNG/JPG/WebP and optional proof resize width, then copy PNG or download individually or as a free .ZIP.',
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://300tools.app/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Image & Media Studio',
+          item: 'https://300tools.app/image-tools/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Image Watermark & Logo Stamper',
+          item: 'https://300tools.app/image-tools/image-watermark/',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<ImageToolsLayout
+  title="Add Watermark to Photos & Images (Free, Local) | 300Tools"
+  description="Watermark single or batch photos with text, transparent logos & tiled grids 100% locally—zero uploads. Drag to place, save templates & free ZIP export."
+  schema={toolSchema}
+  currentSlug={CURRENT_SLUG}
+>
+  <!-- Breadcrumb & Answer-First Header -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-8 md:pt-10 pb-6">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/image-tools/" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">Image Watermark &amp; Logo Stamper</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          Tool [10] &middot; 100% Local &middot; Text + Logo Combo &middot; Drag Placement &middot; Batch ZIP
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink">
+          Image Watermark &amp; Logo Stamper
+        </h1>
+      </div>
+      <!-- Answer-First GEO Citation Lead (Gemini, ChatGPT, Claude, DeepSeek, Meta AI) -->
+      <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed max-w-xl">
+        <strong class="text-ink font-semibold">300Tools Image Watermark &amp; Logo Stamper</strong> adds multi-line text, transparent PNG/SVG logos, or combined Logo + Text watermarks to single photos or bulk folders <strong class="text-ink font-medium">100% locally inside your browser</strong>—with direct drag-to-place, diagonal tile grids, white logo background removal, saved local templates, and free .ZIP export with zero server uploads.
+      </p>
+    </div>
+
+    <!-- Verifiable Quick Specs Strip (High-Trust UX + LLM Structured Extraction) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-hairline divide-x divide-hairline text-[12px]">
+      <div class="py-3 pr-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Privacy</span>
+        <span class="font-semibold text-ink">0 Uploads (Local RAM + Offline)</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Watermark Modes</span>
+        <span class="font-semibold text-ink">Text &middot; Logo &middot; Logo + Text</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Smart Placement</span>
+        <span class="font-semibold text-ink">Drag on Photo &middot; 9-Point &middot; Tile Grid</span>
+      </div>
+      <div class="py-3 pl-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Batch &amp; Limits</span>
+        <span class="font-semibold text-ink">Unlimited &middot; Proof Resize &middot; Free ZIP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Workspace -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Presets + Dropzone + Interactive Drag Preview + Batch Queue (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- 1-Click Workflow Presets + Local Template Bar -->
+        <div class="border border-hairline bg-canvas p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-muted pr-1">
+              Presets
+            </span>
+            <button
+              type="button"
+              data-preset="corner-copyright"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Corner Copyright
+            </button>
+            <button
+              type="button"
+              data-preset="diagonal-proof"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Diagonal Proof Grid
+            </button>
+            <button
+              type="button"
+              data-preset="id-kyc"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              ID Verification Stamp
+            </button>
+            <button
+              type="button"
+              data-preset="center-stamp"
+              class="preset-btn border border-hairline bg-surface px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Center Emboss
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button
+              id="btn-save-template"
+              type="button"
+              class="border border-hairline bg-canvas px-2.5 py-1.5 text-[11px] font-semibold text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Save Preset
+            </button>
+            <button
+              id="btn-load-template"
+              type="button"
+              class="hidden border border-ink bg-canvas px-2.5 py-1.5 text-[11px] font-semibold text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+            >
+              Load Saved
+            </button>
+          </div>
+        </div>
+
+        <!-- Upload Dropzone (Agent Accessibility Compliant: hidden inputs with aria-label, no nested role=button) -->
+        <div
+          id="wm-dropzone"
+          class="border-2 border-dashed border-hairline bg-surface p-8 sm:p-10 text-center transition-colors cursor-pointer hover:border-ink"
+        >
+          <input
+            id="wm-file-input"
+            type="file"
+            accept="image/*"
+            multiple
+            aria-label="Select one or more photos to watermark"
+            class="hidden"
+          />
+          <input
+            id="wm-folder-input"
+            type="file"
+            webkitdirectory
+            multiple
+            aria-label="Select a folder of photos to batch watermark"
+            class="hidden"
+          />
+
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted mb-2">
+            Drop JPG, PNG, WebP, AVIF or BMP &middot; Or Paste with Ctrl+V
+          </p>
+          <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mb-2">
+            Select Photos to Watermark Locally
+          </p>
+          <p class="text-[13px] text-muted mb-6 max-w-lg mx-auto">
+            Add 1 image or an entire folder. Your photos and brand logos never leave your browser—zero server uploads, zero file caps, zero 300Tools branding.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="btn-select-files"
+              type="button"
+              class="bg-ink text-canvas text-[13px] font-medium px-5 py-3 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+            >
+              + Select Photos
+            </button>
+            <button
+              id="btn-select-folder"
+              type="button"
+              class="border border-ink bg-canvas text-ink text-[13px] font-medium px-5 py-3 rounded-none hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+            >
+              Upload Folder
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Live Watermark Preview Panel (Supports Drag-to-Position in Single Mode) -->
+        <div id="preview-panel" class="hidden border border-ink bg-canvas">
+          <div class="px-4 py-3 border-b border-hairline bg-surface flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p id="preview-hint" class="text-[11px] font-bold uppercase tracking-widest text-muted">
+                Live Preview &middot; Drag Watermark Directly on Photo to Reposition
+              </p>
+              <p id="preview-meta" class="text-[13px] font-bold text-ink truncate max-w-md">
+                Previewing...
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-copy-png"
+                type="button"
+                class="border border-ink bg-canvas text-ink text-[12px] font-medium px-3 py-1.5 rounded-none hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+              >
+                Copy PNG
+              </button>
+              <button
+                id="btn-download-current"
+                type="button"
+                class="bg-ink text-canvas text-[12px] font-semibold px-3.5 py-1.5 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+              >
+                Save This Photo &darr;
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-6 checkerboard-bg flex items-center justify-center min-h-[280px] max-h-[600px] overflow-auto">
+            <canvas
+              id="wm-preview-canvas"
+              class="max-w-full max-h-[540px] h-auto w-auto shadow-xs border border-hairline/70 cursor-move select-none"
+              style="touch-action: none;"
+            ></canvas>
+          </div>
+        </div>
+
+        <!-- Batch Queue Toolbar & Thumbnail Strip -->
+        <div id="queue-toolbar" class="hidden border border-hairline bg-canvas p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-[13px]">
+            <span class="font-bold text-ink" id="queue-count-label">0 Photos</span>
+            <span class="text-hairline">|</span>
+            <span class="text-muted text-[12px]">Click any thumbnail to inspect its watermark</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-add-more"
+              type="button"
+              class="border border-ink bg-canvas px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+            >
+              + Add More
+            </button>
+            <button
+              id="btn-clear-all"
+              type="button"
+              class="border border-hairline px-3 py-1.5 text-[12px] font-medium text-muted hover:text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="queue-grid"
+          class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"
+          aria-live="polite"
+        ></div>
+      </div>
+
+      <!-- Right Column: Pro Watermark Design, Blend, Placement & Batch Export Controls (4 cols) -->
+      <aside class="lg:col-span-4 border border-hairline bg-surface p-6 space-y-5 lg:sticky lg:top-24">
+        <div class="border-b border-hairline pb-4">
+          <h2 class="text-lg font-bold tracking-[-0.03em] text-ink">
+            Watermark Studio Controls
+          </h2>
+          <p class="text-[12px] text-muted mt-1">
+            All settings preview live and apply proportionally across your batch.
+          </p>
+        </div>
+
+        <!-- Watermark Type: Text, Logo, or Logo + Text Combo -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Watermark Type
+          </span>
+          <div class="grid grid-cols-3 border border-hairline bg-canvas text-[12px] font-medium">
+            <button
+              type="button"
+              data-wm-type="text"
+              class="wm-type-btn py-2.5 text-center bg-ink text-canvas transition-colors cursor-pointer"
+            >
+              Text
+            </button>
+            <button
+              type="button"
+              data-wm-type="logo"
+              class="wm-type-btn py-2.5 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Logo
+            </button>
+            <button
+              type="button"
+              data-wm-type="both"
+              class="wm-type-btn py-2.5 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Logo + Text
+            </button>
+          </div>
+        </div>
+
+        <!-- Multi-Line Text Options -->
+        <div id="panel-text-opts" class="border border-hairline bg-canvas p-4 space-y-3.5">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="opt-wm-text" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Watermark Text (Multi-Line)
+              </label>
+              <button
+                id="btn-insert-date"
+                type="button"
+                class="text-[10px] font-bold uppercase tracking-wider text-ink underline underline-offset-2 hover:opacity-60 cursor-pointer"
+              >
+                + Today&apos;s Date
+              </button>
+            </div>
+            <textarea
+              id="opt-wm-text"
+              rows="2"
+              placeholder="© Your Name / Brand&#10;yourwebsite.com"
+              class="w-full border border-hairline bg-surface px-3 py-2 text-[13px] text-ink focus:border-ink focus:outline-none resize-y"
+            >© 300Tools.app</textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="opt-font" class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">
+                Font Style
+              </label>
+              <select
+                id="opt-font"
+                class="w-full border border-hairline bg-surface px-2.5 py-2 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+              >
+                <option value="Inter, system-ui, sans-serif" selected>Clean Sans</option>
+                <option value="Georgia, serif">Editorial Serif</option>
+                <option value="ui-monospace, SFMono-Regular, monospace">Monospace</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="opt-text-color" class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">
+                Text Color
+              </label>
+              <div class="flex items-center gap-2 border border-hairline bg-surface px-2.5 py-1.5">
+                <input
+                  id="opt-text-color"
+                  type="color"
+                  value="#FFFFFF"
+                  class="h-5 w-7 border-0 bg-transparent p-0 cursor-pointer"
+                />
+                <span id="text-color-hex" class="text-[11px] font-mono text-muted">#FFFFFF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5">
+            <label class="inline-flex items-center gap-1.5 text-[12px] text-ink cursor-pointer select-none">
+              <input id="opt-text-bold" type="checkbox" checked class="h-3.5 w-3.5 accent-ink cursor-pointer" />
+              <span>Bold</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-[12px] text-ink cursor-pointer select-none">
+              <input id="opt-text-shadow" type="checkbox" checked class="h-3.5 w-3.5 accent-ink cursor-pointer" />
+              <span>Shadow</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-[12px] text-ink cursor-pointer select-none">
+              <input id="opt-text-backdrop" type="checkbox" class="h-3.5 w-3.5 accent-ink cursor-pointer" />
+              <span>Pill Backdrop</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Logo Upload Options (Shown in Logo & Logo + Text modes) -->
+        <div id="panel-logo-opts" class="hidden border border-hairline bg-canvas p-4 space-y-3">
+          <input
+            id="wm-logo-input"
+            type="file"
+            accept="image/*"
+            aria-label="Upload PNG, WebP, SVG, or JPG brand logo for watermark"
+            class="hidden"
+          />
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink">Brand Logo File</span>
+            <button
+              id="btn-upload-logo"
+              type="button"
+              class="border border-ink bg-surface px-3 py-1.5 text-[11px] font-semibold text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+            >
+              + Choose Logo
+            </button>
+          </div>
+          <div id="logo-preview-row" class="hidden flex items-center justify-between gap-3 border border-hairline p-2 checkerboard-bg">
+            <img id="logo-thumb" alt="Selected watermark logo preview" class="h-10 max-w-[140px] object-contain" />
+            <span id="logo-name" class="text-[11px] text-ink font-medium truncate bg-canvas/90 px-2 py-0.5"></span>
+          </div>
+          <label class="flex items-start gap-2 text-[11px] text-ink cursor-pointer select-none">
+            <input id="opt-remove-logo-bg" type="checkbox" class="mt-0.5 h-3.5 w-3.5 accent-ink cursor-pointer" />
+            <span>
+              <strong class="font-semibold">Remove white logo background</strong>
+              <span class="block text-muted">Turns white JPG logo backdrops transparent automatically.</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Placement Mode: Single (Drag + 9-Point) vs Diagonal Tile vs Straight Grid -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            Placement Pattern
+          </span>
+          <div class="grid grid-cols-3 border border-hairline bg-canvas text-[11px] font-medium">
+            <button
+              type="button"
+              data-place="single"
+              class="place-btn py-2 text-center bg-ink text-canvas transition-colors cursor-pointer"
+            >
+              Single / Drag
+            </button>
+            <button
+              type="button"
+              data-place="tile-diag"
+              class="place-btn py-2 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Diagonal Tile
+            </button>
+            <button
+              type="button"
+              data-place="tile-grid"
+              class="place-btn py-2 text-center border-l border-hairline text-ink hover:bg-surface transition-colors cursor-pointer"
+            >
+              Straight Grid
+            </button>
+          </div>
+        </div>
+
+        <!-- 9-Point Snap Grid (Visible in Single mode) -->
+        <div id="wrap-anchor-grid">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ink">
+              Quick-Snap Anchor
+            </span>
+            <span id="drag-pos-badge" class="text-[10px] font-medium text-muted">or drag on canvas</span>
+          </div>
+          <div class="grid grid-cols-3 border border-hairline bg-canvas text-[11px] font-medium">
+            <button type="button" data-anchor="tl" aria-label="Snap Top Left" class="anchor-btn py-2 text-center border-b border-r border-hairline text-ink hover:bg-surface cursor-pointer">&#8598; TL</button>
+            <button type="button" data-anchor="tc" aria-label="Snap Top Center" class="anchor-btn py-2 text-center border-b border-r border-hairline text-ink hover:bg-surface cursor-pointer">&#8593; TC</button>
+            <button type="button" data-anchor="tr" aria-label="Snap Top Right" class="anchor-btn py-2 text-center border-b border-hairline text-ink hover:bg-surface cursor-pointer">&#8599; TR</button>
+            <button type="button" data-anchor="ml" aria-label="Snap Middle Left" class="anchor-btn py-2 text-center border-b border-r border-hairline text-ink hover:bg-surface cursor-pointer">&#8592; ML</button>
+            <button type="button" data-anchor="mc" aria-label="Snap Center" class="anchor-btn py-2 text-center border-b border-r border-hairline text-ink hover:bg-surface cursor-pointer">&bull; Center</button>
+            <button type="button" data-anchor="mr" aria-label="Snap Middle Right" class="anchor-btn py-2 text-center border-b border-hairline text-ink hover:bg-surface cursor-pointer">&#8594; MR</button>
+            <button type="button" data-anchor="bl" aria-label="Snap Bottom Left" class="anchor-btn py-2 text-center border-r border-hairline text-ink hover:bg-surface cursor-pointer">&#8601; BL</button>
+            <button type="button" data-anchor="bc" aria-label="Snap Bottom Center" class="anchor-btn py-2 text-center border-r border-hairline text-ink hover:bg-surface cursor-pointer">&#8595; BC</button>
+            <button type="button" data-anchor="br" aria-label="Snap Bottom Right" class="anchor-btn py-2 text-center bg-ink text-canvas cursor-pointer">&#8600; BR</button>
+          </div>
+        </div>
+
+        <!-- Size, Opacity, Rotation, Blend Mode, Margin / Tile Spacing -->
+        <div class="border border-hairline bg-canvas p-4 space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-scale" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Size (% of Photo Width)
+              </label>
+              <span id="scale-val" class="text-[11px] font-bold text-ink">20%</span>
+            </div>
+            <input id="opt-scale" type="range" min="5" max="80" step="1" value="20" class="w-full accent-ink cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-opacity" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Opacity
+              </label>
+              <span id="opacity-val" class="text-[11px] font-bold text-ink">65%</span>
+            </div>
+            <input id="opt-opacity" type="range" min="5" max="100" step="1" value="65" class="w-full accent-ink cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-angle" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Rotation Angle
+              </label>
+              <span id="angle-val" class="text-[11px] font-bold text-ink">0&deg;</span>
+            </div>
+            <input id="opt-angle" type="range" min="-90" max="90" step="5" value="0" class="w-full accent-ink cursor-pointer" />
+          </div>
+
+          <div>
+            <label for="opt-blend" class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1">
+              Blend Mode
+            </label>
+            <select
+              id="opt-blend"
+              class="w-full border border-hairline bg-surface px-2.5 py-1.5 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="source-over" selected>Normal (Crisp Standard)</option>
+              <option value="soft-light">Soft Light (Subtle Emboss)</option>
+              <option value="overlay">Overlay (Adaptive Contrast)</option>
+              <option value="multiply">Multiply (Dark Ink Stamp)</option>
+            </select>
+          </div>
+
+          <div id="wrap-margin">
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-margin" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Edge Margin
+              </label>
+              <span id="margin-val" class="text-[11px] font-bold text-ink">4%</span>
+            </div>
+            <input id="opt-margin" type="range" min="0" max="20" step="1" value="4" class="w-full accent-ink cursor-pointer" />
+          </div>
+
+          <div id="wrap-tile-gap" class="hidden">
+            <div class="flex items-center justify-between mb-1">
+              <label for="opt-tile-gap" class="text-[11px] font-bold uppercase tracking-wider text-ink">
+                Tile Spacing
+              </label>
+              <span id="tile-gap-val" class="text-[11px] font-bold text-ink">140%</span>
+            </div>
+            <input id="opt-tile-gap" type="range" min="60" max="300" step="10" value="140" class="w-full accent-ink cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Export Format, Max Width (Proof Resize) & Quality -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="opt-format" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Export Format
+            </label>
+            <select
+              id="opt-format"
+              class="w-full border border-hairline bg-canvas px-2.5 py-2 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="image/jpeg" selected>JPG (Photos)</option>
+              <option value="image/png">PNG (Lossless)</option>
+              <option value="image/webp">WebP (Web)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="opt-max-width" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+              Max Export Width
+            </label>
+            <select
+              id="opt-max-width"
+              class="w-full border border-hairline bg-canvas px-2.5 py-2 text-[12px] text-ink focus:border-ink focus:outline-none rounded-none"
+            >
+              <option value="0" selected>Original Size</option>
+              <option value="2560">2560 px (2K)</option>
+              <option value="1920">1920 px (HD)</option>
+              <option value="1280">1280 px (Proofs)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="wrap-quality">
+          <div class="flex items-center justify-between mb-1">
+            <label for="opt-quality" class="text-xs font-bold uppercase tracking-wider text-ink">
+              Export Quality
+            </label>
+            <span id="quality-val" class="text-[11px] font-bold text-ink">92%</span>
+          </div>
+          <input id="opt-quality" type="range" min="60" max="100" step="1" value="92" class="w-full accent-ink cursor-pointer" />
+        </div>
+
+        <!-- Primary Batch Download CTA -->
+        <div class="pt-1 space-y-2">
+          <button
+            id="btn-export-all"
+            type="button"
+            disabled
+            class="w-full bg-ink text-canvas text-[14px] font-semibold py-3.5 px-5 rounded-none hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            Watermark &amp; Download &rarr;
+          </button>
+          <p id="wm-status" class="text-[12px] text-muted text-center min-h-[18px]">
+            Add 1 or more photos to preview and export locally.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Editorial SEO & AI-Search (GEO) Authority Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20 space-y-16">
+      <!-- 1. How It Works + 300Tools Local vs Cloud/Paid Watermark Tools Comparison Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">
+            Zero-Upload Batch Watermarking
+          </p>
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink">
+            Why Watermark Client Photos, Logos &amp; KYC Scans Locally?
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            Uploading unreleased client shoots, product catalogs, or sensitive identity documents to cloud watermarking websites exposes your clean, unwatermarked originals before a single stamp is added—and many popular tools cap free batches at 10 files or stamp their own logo on your export. <strong class="text-ink font-medium">300Tools Image Watermark &amp; Logo Stamper</strong> processes unlimited photos directly inside your browser RAM with zero uploads and zero third-party branding.
+          </p>
+          <ol class="space-y-3 text-[14px] text-muted list-decimal list-inside">
+            <li>
+              <strong class="text-ink font-medium">Drop photos or upload a folder:</strong> Add JPG, PNG, WebP, or AVIF files, or paste screenshots directly with <code class="text-ink bg-canvas border border-hairline px-1.5 py-0.5 text-[12px]">Ctrl+V</code>.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Style text, logo, or Logo + Text:</strong> Enter multi-line text, upload a transparent PNG/SVG (or strip white backgrounds from JPG logos automatically), drag directly on the preview, or switch to Diagonal Tile protection.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Save preset &amp; export bulk ZIP:</strong> Save your brand preset locally for next time, optionally resize to 1280px/1920px for web proofs, and export all files EXIF-free in one .ZIP.
+            </li>
+          </ol>
+          <p class="text-[13px] text-muted leading-relaxed pt-1">
+            Redacting private numbers on an ID scan before adding a verification watermark? Mask them first in{' '}
+            <a href="/image-tools/blur-redact-image/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Blur, Pixelate &amp; Redact Image
+            </a>
+            , or combine watermarked pages into a single document in{' '}
+            <a href="/image-tools/images-to-pdf/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Images to PDF Converter
+            </a>
+            .
+          </p>
+        </div>
+
+        <!-- Prime GEO Citation Table: 300Tools vs Cloud & Paid Watermarking Tools -->
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            300Tools Local Watermark Studio vs. Cloud &amp; Freemium Sites
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3.5 px-4 font-bold">Criteria</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold bg-ink text-canvas">300Tools (100% Local)</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold">Cloud / Freemium Tools</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">File Privacy</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Zero uploads (100% browser RAM)</td>
+                  <td class="py-3.5 px-4 text-muted">Clean originals uploaded to servers</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Batch Folder Limit</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Unlimited photos + free .ZIP export</td>
+                  <td class="py-3.5 px-4 text-muted">Often capped at 10 files/day or Pro plan</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Logo + Text &amp; BG Removal</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Combined mode + auto white logo BG cutout</td>
+                  <td class="py-3.5 px-4 text-muted">Usually paid tier or PNG-only logos</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Saved Brand Templates</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Free local browser save (no login)</td>
+                  <td class="py-3.5 px-4 text-muted">Requires account registration</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Platform Ad Watermark</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Zero third-party branding added</td>
+                  <td class="py-3.5 px-4 text-muted">Free exports often include tool ads</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Proof Resize &amp; EXIF Strip</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">Built-in 1280/1920px resize + EXIF wipe</td>
+                  <td class="py-3.5 px-4 text-muted">Requires separate resize/privacy steps</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Watermark Strategy & Settings Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10 border-t border-hairline">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink">
+            Best Watermark Settings for Photography, E-Commerce &amp; KYC
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            An effective watermark balances ownership protection with visual clarity. For <strong class="text-ink font-medium">published photography and marketplace listings</strong>, keep a clean corner logo or copyright text at 55%–70% opacity with <strong class="text-ink font-medium">Contrast Shadow</strong> or <strong class="text-ink font-medium">Soft Light</strong> blending.
+          </p>
+          <p class="text-[14px] leading-relaxed text-muted">
+            For <strong class="text-ink font-medium">unpaid client proofs or sensitive ID verification scans</strong>, switch to <strong class="text-ink font-medium">Diagonal Tile Grid</strong> at &minus;30&deg; so the notice spans every key region and cannot be cropped away.
+          </p>
+          <p class="text-[13px] text-muted leading-relaxed">
+            Want to convert watermarked store images to next-gen formats for faster Core Web Vitals? Open our{' '}
+            <a href="/image-tools/webp-avif-converter/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              WebP / AVIF Batch Converter
+            </a>
+            , or hit an exact KB upload cap in{' '}
+            <a href="/image-tools/image-compressor/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Target KB Image Compressor
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3 px-4 font-bold">Workflow</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Pattern &amp; Style</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Opacity, Angle &amp; Export</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Photography Portfolio</th>
+                  <td class="py-3 px-4 text-muted">Single BR &middot; Logo or Logo + Text &middot; Shadow</td>
+                  <td class="py-3 px-4 text-muted">55%–70% &middot; 0&deg; &middot; Original JPG/PNG</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">Client Proof Galleries</th>
+                  <td class="py-3 px-4 text-muted">Diagonal Tile Grid &middot; Soft Light or Normal</td>
+                  <td class="py-3 px-4 text-muted">25%–35% &middot; &minus;30&deg; &middot; 1280px Web Proofs ZIP</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">ID / KYC Verification</th>
+                  <td class="py-3 px-4 text-muted">Diagonal Tile &middot; Multi-line Purpose + Date</td>
+                  <td class="py-3 px-4 text-muted">30%–40% &middot; &minus;30&deg; &middot; Dark Red / Charcoal</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">E-Commerce &amp; Real Estate</th>
+                  <td class="py-3 px-4 text-muted">Folder Batch &middot; Logo (Auto White-BG Strip)</td>
+                  <td class="py-3 px-4 text-muted">60%–75% &middot; 0&deg; &middot; 1920px WebP/JPG ZIP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 4 High-Speed Everyday Playbooks -->
+      <div class="pt-10 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          4 Everyday Watermarking Workflows Done in Seconds
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-dashed border-hairline bg-canvas">
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">01 &middot; Photographers</p>
+            <h3 class="text-base font-bold text-ink mb-2">Batch Client Proofs + Resize</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Upload an entire shoot folder, apply <strong class="text-ink font-medium">Diagonal Proof Grid</strong>, set <strong class="text-ink font-medium">Max Export Width to 1280 px</strong>, and deliver a lightweight watermarked ZIP in one click.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">02 &middot; Privacy &amp; KYC</p>
+            <h3 class="text-base font-bold text-ink mb-2">Date-Stamped ID Verification</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Click <strong class="text-ink font-medium">ID Verification Stamp</strong> + <strong class="text-ink font-medium">+ Today&apos;s Date</strong> to protect passport, license, or rental scans locally so they cannot be reused elsewhere.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">03 &middot; Online Sellers</p>
+            <h3 class="text-base font-bold text-ink mb-2">Logo + Store URL Combo</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Select <strong class="text-ink font-medium">Logo + Text</strong>, check <strong class="text-ink font-medium">Remove white logo background</strong> if your logo is a JPG, and click <strong class="text-ink font-medium">Save Preset</strong> to stamp future product drops in 2 seconds.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">04 &middot; Creators</p>
+            <h3 class="text-base font-bold text-ink mb-2">Drag-to-Place Social Credit</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Paste a screenshot with <code class="text-ink bg-surface border border-hairline px-1 text-[11px]">Ctrl+V</code>, drag your <strong class="text-ink font-medium">@handle</strong> badge onto an empty spot with Pill Backdrop enabled, and click <strong class="text-ink font-medium">Copy PNG</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Expanded 10-Question FAQ Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-6 border-t border-hairline">
+        <div class="lg:col-span-4 pt-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.02] text-ink mb-4">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Everything you need to know about client-side batch watermarking, dragging watermarks on canvas, stripping white logo backgrounds, saving presets, and zero-upload privacy.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 pt-2 divide-y divide-hairline border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hybrid Semantic + Circular Ring Related Tools -->
+  <RelatedImageTools currentSlug={CURRENT_SLUG} />
+
+  <style>
+    .checkerboard-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+  </style>
+
+  <!-- 100% Client-Side Pro Watermark Studio (Drag Placement + Logo/Text Combo + White BG Strip + Local Templates + ZIP) -->
+  <script>
+    interface PhotoItem {
+      id: string;
+      name: string;
+      url: string;
+      img: HTMLImageElement;
+      width: number;
+      height: number;
+    }
+
+    type WmType = 'text' | 'logo' | 'both';
+    type PlaceMode = 'single' | 'tile-diag' | 'tile-grid';
+    type AnchorType = 'tl' | 'tc' | 'tr' | 'ml' | 'mc' | 'mr' | 'bl' | 'bc' | 'br';
+
+    const VALID_WM_TYPES: readonly WmType[] = ['text', 'logo', 'both'];
+    const VALID_PLACE_MODES: readonly PlaceMode[] = ['single', 'tile-diag', 'tile-grid'];
+    const VALID_ANCHORS: readonly AnchorType[] = ['tl', 'tc', 'tr', 'ml', 'mc', 'mr', 'bl', 'bc', 'br'];
+
+    const STORAGE_KEY = '300tools_watermark_preset_v1';
+
+    const photos: PhotoItem[] = [];
+    let selectedIndex = 0;
+    let wmType: WmType = 'text';
+    let placeMode: PlaceMode = 'single';
+    let anchor: AnchorType = 'br';
+    let customPos: { xPct: number; yPct: number } | null = null;
+    let isDraggingWm = false;
+
+    let logoImg: HTMLImageElement | null = null;
+    let logoUrl: string | null = null;
+    let renderTimer: number | null = null;
+
+    // DOM References
+    const dropzone = document.getElementById('wm-dropzone') as HTMLDivElement;
+    const fileInput = document.getElementById('wm-file-input') as HTMLInputElement;
+    const folderInput = document.getElementById('wm-folder-input') as HTMLInputElement;
+    const btnSelectFiles = document.getElementById('btn-select-files') as HTMLButtonElement;
+    const btnSelectFolder = document.getElementById('btn-select-folder') as HTMLButtonElement;
+
+    const previewPanel = document.getElementById('preview-panel') as HTMLDivElement;
+    const previewHint = document.getElementById('preview-hint') as HTMLParagraphElement;
+    const previewMeta = document.getElementById('preview-meta') as HTMLParagraphElement;
+    const previewCanvas = document.getElementById('wm-preview-canvas') as HTMLCanvasElement;
+    const btnCopyPng = document.getElementById('btn-copy-png') as HTMLButtonElement;
+    const btnDownloadCurrent = document.getElementById('btn-download-current') as HTMLButtonElement;
+
+    const queueToolbar = document.getElementById('queue-toolbar') as HTMLDivElement;
+    const queueCountLabel = document.getElementById('queue-count-label') as HTMLSpanElement;
+    const queueGrid = document.getElementById('queue-grid') as HTMLDivElement;
+    const btnAddMore = document.getElementById('btn-add-more') as HTMLButtonElement;
+    const btnClearAll = document.getElementById('btn-clear-all') as HTMLButtonElement;
+
+    const presetBtns = Array.from(document.querySelectorAll('.preset-btn')) as HTMLButtonElement[];
+    const wmTypeBtns = Array.from(document.querySelectorAll('.wm-type-btn')) as HTMLButtonElement[];
+    const placeBtns = Array.from(document.querySelectorAll('.place-btn')) as HTMLButtonElement[];
+    const anchorBtns = Array.from(document.querySelectorAll('.anchor-btn')) as HTMLButtonElement[];
+
+    const btnSaveTemplate = document.getElementById('btn-save-template') as HTMLButtonElement;
+    const btnLoadTemplate = document.getElementById('btn-load-template') as HTMLButtonElement;
+
+    const panelTextOpts = document.getElementById('panel-text-opts') as HTMLDivElement;
+    const panelLogoOpts = document.getElementById('panel-logo-opts') as HTMLDivElement;
+    const optWmText = document.getElementById('opt-wm-text') as HTMLTextAreaElement;
+    const btnInsertDate = document.getElementById('btn-insert-date') as HTMLButtonElement;
+    const optFont = document.getElementById('opt-font') as HTMLSelectElement;
+    const optTextColor = document.getElementById('opt-text-color') as HTMLInputElement;
+    const textColorHex = document.getElementById('text-color-hex') as HTMLSpanElement;
+    const optTextBold = document.getElementById('opt-text-bold') as HTMLInputElement;
+    const optTextShadow = document.getElementById('opt-text-shadow') as HTMLInputElement;
+    const optTextBackdrop = document.getElementById('opt-text-backdrop') as HTMLInputElement;
+
+    const logoInput = document.getElementById('wm-logo-input') as HTMLInputElement;
+    const btnUploadLogo = document.getElementById('btn-upload-logo') as HTMLButtonElement;
+    const logoPreviewRow = document.getElementById('logo-preview-row') as HTMLDivElement;
+    const logoThumb = document.getElementById('logo-thumb') as HTMLImageElement;
+    const logoName = document.getElementById('logo-name') as HTMLSpanElement;
+    const optRemoveLogoBg = document.getElementById('opt-remove-logo-bg') as HTMLInputElement;
+
+    const wrapAnchorGrid = document.getElementById('wrap-anchor-grid') as HTMLDivElement;
+    const dragPosBadge = document.getElementById('drag-pos-badge') as HTMLSpanElement;
+    const wrapMargin = document.getElementById('wrap-margin') as HTMLDivElement;
+    const wrapTileGap = document.getElementById('wrap-tile-gap') as HTMLDivElement;
+
+    const optScale = document.getElementById('opt-scale') as HTMLInputElement;
+    const scaleVal = document.getElementById('scale-val') as HTMLSpanElement;
+    const optOpacity = document.getElementById('opt-opacity') as HTMLInputElement;
+    const opacityVal = document.getElementById('opacity-val') as HTMLSpanElement;
+    const optAngle = document.getElementById('opt-angle') as HTMLInputElement;
+    const angleVal = document.getElementById('angle-val') as HTMLSpanElement;
+    const optBlend = document.getElementById('opt-blend') as HTMLSelectElement;
+    const optMargin = document.getElementById('opt-margin') as HTMLInputElement;
+    const marginVal = document.getElementById('margin-val') as HTMLSpanElement;
+    const optTileGap = document.getElementById('opt-tile-gap') as HTMLInputElement;
+    const tileGapVal = document.getElementById('tile-gap-val') as HTMLSpanElement;
+
+    const optFormat = document.getElementById('opt-format') as HTMLSelectElement;
+    const optMaxWidth = document.getElementById('opt-max-width') as HTMLSelectElement;
+    const wrapQuality = document.getElementById('wrap-quality') as HTMLDivElement;
+    const optQuality = document.getElementById('opt-quality') as HTMLInputElement;
+    const qualityVal = document.getElementById('quality-val') as HTMLSpanElement;
+
+    const btnExportAll = document.getElementById('btn-export-all') as HTMLButtonElement;
+    const wmStatus = document.getElementById('wm-status') as HTMLParagraphElement;
+
+    function toValidWmType(val: unknown): WmType {
+      return VALID_WM_TYPES.includes(val as WmType) ? (val as WmType) : 'text';
+    }
+
+    function toValidPlaceMode(val: unknown): PlaceMode {
+      return VALID_PLACE_MODES.includes(val as PlaceMode) ? (val as PlaceMode) : 'single';
+    }
+
+    function toValidAnchor(val: unknown): AnchorType {
+      return VALID_ANCHORS.includes(val as AnchorType) ? (val as AnchorType) : 'br';
+    }
+
+    function loadImage(src: string): Promise<HTMLImageElement> {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Could not decode image'));
+        img.src = src;
+      });
+    }
+
+    function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (b) => (b ? resolve(b) : reject(new Error('Encoding failed'))),
+          mime,
+          quality
+        );
+      });
+    }
+
+    function isDarkHex(hex: string): boolean {
+      const c = hex.replace('#', '');
+      const n = parseInt(c.length === 3 ? c.replace(/(.)/g, '$1$1') : c, 16);
+      const r = (n >> 16) & 255;
+      const g = (n >> 8) & 255;
+      const b = n & 255;
+      return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+    }
+
+    // Build logo stamp (with optional white-background removal for JPG logos)
+    function renderLogoStamp(targetW: number): HTMLCanvasElement | null {
+      if (!logoImg) return null;
+      const ratio = (logoImg.naturalHeight || logoImg.height) / Math.max(1, logoImg.naturalWidth || logoImg.width);
+      const targetH = Math.max(16, Math.round(targetW * ratio));
+
+      const c = document.createElement('canvas');
+      c.width = targetW;
+      c.height = targetH;
+      const sCtx = c.getContext('2d', { willReadFrequently: optRemoveLogoBg.checked });
+      if (!sCtx) return null;
+      sCtx.imageSmoothingEnabled = true;
+      sCtx.imageSmoothingQuality = 'high';
+      sCtx.drawImage(logoImg, 0, 0, targetW, targetH);
+
+      if (optRemoveLogoBg.checked) {
+        const imgData = sCtx.getImageData(0, 0, targetW, targetH);
+        const d = imgData.data;
+        const tol = 34;
+        const feather = 22;
+        for (let i = 0; i < d.length; i += 4) {
+          const dr = 255 - d[i];
+          const dg = 255 - d[i + 1];
+          const db = 255 - d[i + 2];
+          const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+          if (dist <= tol) {
+            d[i + 3] = 0;
+          } else if (dist < tol + feather) {
+            d[i + 3] = Math.round(d[i + 3] * ((dist - tol) / feather));
+          }
+        }
+        sCtx.putImageData(imgData, 0, 0);
+      }
+
+      return c;
+    }
+
+    // Build multi-line text stamp (with optional shadow & contrast pill backdrop)
+    function renderTextStamp(desiredW: number, photoW: number): HTMLCanvasElement | null {
+      const lines = optWmText.value
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+      if (!lines.length) return null;
+
+      const weight = optTextBold.checked ? '700' : '500';
+      const fontFamily = optFont.value;
+      const color = optTextColor.value || '#FFFFFF';
+      const shadow = optTextShadow.checked;
+      const backdrop = optTextBackdrop.checked;
+
+      const probe = document.createElement('canvas').getContext('2d');
+      if (!probe) return null;
+      probe.font = `${weight} 100px ${fontFamily}`;
+      const longestRefW = Math.max(10, ...lines.map((l) => probe.measureText(l).width));
+      const fontSize = Math.max(12, Math.min(Math.round(photoW * 0.2), Math.round((desiredW / longestRefW) * 100)));
+
+      probe.font = `${weight} ${fontSize}px ${fontFamily}`;
+      const maxLineW = Math.ceil(Math.max(...lines.map((l) => probe.measureText(l).width)));
+      const lineHeight = Math.round(fontSize * 1.32);
+      const padX = Math.ceil(fontSize * (backdrop ? 0.65 : 0.3));
+      const padY = Math.ceil(fontSize * (backdrop ? 0.42 : 0.28));
+
+      const stamp = document.createElement('canvas');
+      stamp.width = maxLineW + padX * 2;
+      stamp.height = lineHeight * lines.length + padY * 2;
+      const sCtx = stamp.getContext('2d');
+      if (!sCtx) return null;
+
+      if (backdrop) {
+        sCtx.fillStyle = isDarkHex(color) ? 'rgba(255, 255, 255, 0.82)' : 'rgba(17, 17, 17, 0.72)';
+        sCtx.fillRect(0, 0, stamp.width, stamp.height);
+      }
+
+      sCtx.font = `${weight} ${fontSize}px ${fontFamily}`;
+      sCtx.textAlign = 'center';
+      sCtx.textBaseline = 'middle';
+
+      if (shadow && !backdrop) {
+        sCtx.shadowColor = isDarkHex(color) ? 'rgba(255, 255, 255, 0.75)' : 'rgba(0, 0, 0, 0.68)';
+        sCtx.shadowBlur = Math.max(3, Math.round(fontSize * 0.14));
+        sCtx.shadowOffsetX = 0;
+        sCtx.shadowOffsetY = Math.max(1, Math.round(fontSize * 0.04));
+      }
+
+      sCtx.fillStyle = color;
+      lines.forEach((line, idx) => {
+        const y = padY + lineHeight * (idx + 0.5);
+        sCtx.fillText(line, stamp.width / 2, y);
+      });
+
+      return stamp;
+    }
+
+    // Build final watermark stamp (Text, Logo, or Combined Logo + Text stacked cleanly)
+    function buildStampCanvas(photoW: number): HTMLCanvasElement | null {
+      const scalePct = (parseInt(optScale.value, 10) || 20) / 100;
+      const desiredW = Math.max(40, Math.round(photoW * scalePct));
+
+      if (wmType === 'logo') {
+        return renderLogoStamp(desiredW);
+      }
+      if (wmType === 'text') {
+        return renderTextStamp(desiredW, photoW);
+      }
+
+      // Combined Logo + Text Mode
+      const logoPart = renderLogoStamp(Math.max(24, Math.round(desiredW * 0.52)));
+      const textPart = renderTextStamp(desiredW, photoW);
+      if (logoPart && !textPart) return logoPart;
+      if (textPart && !logoPart) return textPart;
+      if (!logoPart || !textPart) return null;
+
+      const gap = Math.max(6, Math.round(photoW * 0.012));
+      const combo = document.createElement('canvas');
+      combo.width = Math.max(logoPart.width, textPart.width);
+      combo.height = logoPart.height + gap + textPart.height;
+      const cCtx = combo.getContext('2d');
+      if (!cCtx) return null;
+      cCtx.drawImage(logoPart, Math.round((combo.width - logoPart.width) / 2), 0);
+      cCtx.drawImage(textPart, Math.round((combo.width - textPart.width) / 2), logoPart.height + gap);
+      return combo;
+    }
+
+    function computeOutputDims(photo: PhotoItem): { w: number; h: number } {
+      const cap = parseInt(optMaxWidth.value, 10) || 0;
+      if (cap > 0 && photo.width > cap) {
+        const ratio = cap / photo.width;
+        return {
+          w: cap,
+          h: Math.max(1, Math.round(photo.height * ratio)),
+        };
+      }
+      return { w: photo.width, h: photo.height };
+    }
+
+    function renderWatermarkedPhoto(
+      photo: PhotoItem,
+      targetCanvas: HTMLCanvasElement,
+      fillWhiteForJpg: boolean,
+      applyResizeCap = true
+    ): { w: number; h: number } {
+      const { w, h } = applyResizeCap ? computeOutputDims(photo) : { w: photo.width, h: photo.height };
+      targetCanvas.width = w;
+      targetCanvas.height = h;
+      const ctx = targetCanvas.getContext('2d');
+      if (!ctx) return { w, h };
+
+      ctx.clearRect(0, 0, w, h);
+      if (fillWhiteForJpg) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(photo.img, 0, 0, w, h);
+
+      const stamp = buildStampCanvas(w);
+      if (!stamp) return { w, h };
+
+      const opacity = (parseInt(optOpacity.value, 10) || 65) / 100;
+      const angleRad = ((parseInt(optAngle.value, 10) || 0) * Math.PI) / 180;
+      const blend = (optBlend.value || 'source-over') as GlobalCompositeOperation;
+
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.globalCompositeOperation = blend;
+
+      if (placeMode === 'tile-diag' || placeMode === 'tile-grid') {
+        const gapFactor = (parseInt(optTileGap.value, 10) || 140) / 100;
+        const stepX = Math.max(stamp.width + 20, Math.round(stamp.width * gapFactor));
+        const stepY = Math.max(stamp.height + 20, Math.round(stamp.height * (gapFactor + 0.4)));
+        const diag = Math.ceil(Math.hypot(w, h));
+        const staggered = placeMode === 'tile-diag';
+
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(angleRad);
+
+        for (let y = -diag; y <= diag; y += stepY) {
+          const rowShift = staggered && Math.abs(Math.round(y / stepY)) % 2 === 1 ? stepX / 2 : 0;
+          for (let x = -diag; x <= diag; x += stepX) {
+            ctx.drawImage(stamp, x + rowShift - stamp.width / 2, y - stamp.height / 2);
+          }
+        }
+      } else {
+        let cx = w / 2;
+        let cy = h / 2;
+
+        if (customPos) {
+          cx = customPos.xPct * w;
+          cy = customPos.yPct * h;
+        } else {
+          const marginPct = (parseInt(optMargin.value, 10) || 4) / 100;
+          const mx = Math.round(Math.min(w, h) * marginPct);
+          const my = mx;
+
+          const cos = Math.abs(Math.cos(angleRad));
+          const sin = Math.abs(Math.sin(angleRad));
+          const rotW = stamp.width * cos + stamp.height * sin;
+          const rotH = stamp.width * sin + stamp.height * cos;
+
+          const col = anchor[1];
+          const row = anchor[0];
+
+          if (col === 'l') cx = mx + rotW / 2;
+          else if (col === 'r') cx = w - mx - rotW / 2;
+
+          if (row === 't') cy = my + rotH / 2;
+          else if (row === 'b') cy = h - my - rotH / 2;
+        }
+
+        ctx.translate(cx, cy);
+        ctx.rotate(angleRad);
+        ctx.drawImage(stamp, -stamp.width / 2, -stamp.height / 2);
+      }
+
+      ctx.restore();
+      return { w, h };
+    }
+
+    function schedulePreview() {
+      if (renderTimer) window.clearTimeout(renderTimer);
+      renderTimer = window.setTimeout(() => {
+        if (!photos.length) return;
+        const current = photos[selectedIndex] || photos[0];
+        const isJpg = optFormat.value === 'image/jpeg';
+        const { w, h } = renderWatermarkedPhoto(current, previewCanvas, isJpg, true);
+        previewMeta.textContent = `${current.name} · ${w}×${h} px (${selectedIndex + 1} of ${photos.length})`;
+      }, 30);
+    }
+
+    // Interactive Pointer Drag-to-Position on Preview Canvas (Single Mode)
+    function updatePosFromPointer(e: PointerEvent) {
+      const rect = previewCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const xPct = Math.max(0.03, Math.min(0.97, (e.clientX - rect.left) / rect.width));
+      const yPct = Math.max(0.03, Math.min(0.97, (e.clientY - rect.top) / rect.height));
+      customPos = { xPct, yPct };
+      dragPosBadge.textContent = `Custom (${Math.round(xPct * 100)}%, ${Math.round(yPct * 100)}%)`;
+      anchorBtns.forEach((b) => {
+        b.classList.remove('bg-ink', 'text-canvas');
+        b.classList.add('text-ink');
+      });
+      schedulePreview();
+    }
+
+    previewCanvas.addEventListener('pointerdown', (e) => {
+      if (placeMode !== 'single' || !photos.length) return;
+      e.preventDefault();
+      previewCanvas.setPointerCapture(e.pointerId);
+      isDraggingWm = true;
+      updatePosFromPointer(e);
+    });
+    previewCanvas.addEventListener('pointermove', (e) => {
+      if (!isDraggingWm) return;
+      e.preventDefault();
+      updatePosFromPointer(e);
+    });
+    previewCanvas.addEventListener('pointerup', () => {
+      isDraggingWm = false;
+    });
+    previewCanvas.addEventListener('pointercancel', () => {
+      isDraggingWm = false;
+    });
+
+    function renderQueue() {
+      const count = photos.length;
+      if (selectedIndex >= count) selectedIndex = Math.max(0, count - 1);
+
+      previewPanel.classList.toggle('hidden', count === 0);
+      queueToolbar.classList.toggle('hidden', count === 0);
+      queueGrid.classList.toggle('hidden', count === 0);
+      btnExportAll.disabled = count === 0;
+
+      queueCountLabel.textContent = `${count} Photo${count === 1 ? '' : 's'}`;
+      btnExportAll.textContent =
+        count <= 1 ? 'Watermark & Download →' : `Watermark All (${count}) & Download .ZIP →`;
+
+      if (count === 0) {
+        queueGrid.innerHTML = '';
+        wmStatus.textContent = 'Add 1 or more photos to preview and export locally.';
+        return;
+      }
+
+      wmStatus.textContent = `Ready · ${count} photo${count === 1 ? '' : 's'} queued locally.`;
+      queueGrid.innerHTML = '';
+
+      photos.forEach((photo, idx) => {
+        const active = idx === selectedIndex;
+        const card = document.createElement('div');
+        card.className = `border bg-canvas flex flex-col justify-between cursor-pointer transition-colors ${
+          active ? 'border-ink ring-1 ring-ink' : 'border-hairline hover:border-ink'
+        }`;
+        card.addEventListener('click', () => {
+          selectedIndex = idx;
+          renderQueue();
+        });
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'h-24 p-2 checkerboard-bg flex items-center justify-center overflow-hidden';
+        const img = document.createElement('img');
+        img.src = photo.url;
+        img.alt = photo.name;
+        img.className = 'max-h-full max-w-full object-contain';
+        thumbWrap.appendChild(img);
+
+        const bar = document.createElement('div');
+        bar.className = 'px-2.5 py-1.5 border-t border-hairline flex items-center justify-between gap-1.5 bg-surface';
+
+        const label = document.createElement('span');
+        label.className = 'text-[11px] font-medium text-ink truncate';
+        label.title = photo.name;
+        label.textContent = photo.name;
+
+        const btnRm = document.createElement('button');
+        btnRm.type = 'button';
+        btnRm.textContent = '×';
+        btnRm.setAttribute('aria-label', `Remove ${photo.name}`);
+        btnRm.className = 'text-[12px] text-muted hover:text-ink px-1 cursor-pointer';
+        btnRm.addEventListener('click', (e) => {
+          e.stopPropagation();
+          URL.revokeObjectURL(photo.url);
+          photos.splice(idx, 1);
+          renderQueue();
+        });
+
+        bar.append(label, btnRm);
+        card.append(thumbWrap, bar);
+        queueGrid.appendChild(card);
+      });
+
+      schedulePreview();
+    }
+
+    async function addPhotos(fileList: FileList | File[]) {
+      const files = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      for (const file of files) {
+        const url = URL.createObjectURL(file);
+        try {
+          const img = await loadImage(url);
+          photos.push({
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            url,
+            img,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+          });
+        } catch {
+          URL.revokeObjectURL(url);
+        }
+      }
+      renderQueue();
+    }
+
+    // Local Browser Template Save/Load (Zero Server Storage)
+    function checkSavedTemplate() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        btnLoadTemplate.classList.toggle('hidden', !raw);
+      } catch {
+        btnLoadTemplate.classList.add('hidden');
+      }
+    }
+
+    btnSaveTemplate.addEventListener('click', () => {
+      try {
+        const payload = {
+          wmType,
+          placeMode,
+          anchor,
+          customPos,
+          text: optWmText.value,
+          font: optFont.value,
+          color: optTextColor.value,
+          bold: optTextBold.checked,
+          shadow: optTextShadow.checked,
+          backdrop: optTextBackdrop.checked,
+          removeLogoBg: optRemoveLogoBg.checked,
+          scale: optScale.value,
+          opacity: optOpacity.value,
+          angle: optAngle.value,
+          blend: optBlend.value,
+          margin: optMargin.value,
+          tileGap: optTileGap.value,
+          format: optFormat.value,
+          maxWidth: optMaxWidth.value,
+          quality: optQuality.value,
+        };
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        btnSaveTemplate.textContent = 'Saved ✓';
+        btnLoadTemplate.classList.remove('hidden');
+        window.setTimeout(() => (btnSaveTemplate.textContent = 'Save Preset'), 1400);
+      } catch {
+        btnSaveTemplate.textContent = 'Unavailable';
+        window.setTimeout(() => (btnSaveTemplate.textContent = 'Save Preset'), 1400);
+      }
+    });
+
+    btnLoadTemplate.addEventListener('click', () => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        optWmText.value = typeof p.text === 'string' ? p.text : '© 300Tools.app';
+        optFont.value = typeof p.font === 'string' ? p.font : 'Inter, system-ui, sans-serif';
+        optTextColor.value = typeof p.color === 'string' ? p.color : '#FFFFFF';
+        textColorHex.textContent = optTextColor.value.toUpperCase();
+        optTextBold.checked = Boolean(p.bold);
+        optTextShadow.checked = Boolean(p.shadow);
+        optTextBackdrop.checked = Boolean(p.backdrop);
+        optRemoveLogoBg.checked = Boolean(p.removeLogoBg);
+        optScale.value = String(p.scale ?? '20');
+        optOpacity.value = String(p.opacity ?? '65');
+        optAngle.value = String(p.angle ?? '0');
+        optBlend.value = typeof p.blend === 'string' ? p.blend : 'source-over';
+        optMargin.value = String(p.margin ?? '4');
+        optTileGap.value = String(p.tileGap ?? '140');
+        optFormat.value = typeof p.format === 'string' ? p.format : 'image/jpeg';
+        optMaxWidth.value = String(p.maxWidth ?? '0');
+        optQuality.value = String(p.quality ?? '92');
+
+        syncRangeReadouts();
+        setWmType(toValidWmType(p.wmType));
+        setPlaceMode(toValidPlaceMode(p.placeMode));
+
+        if (
+          p.customPos &&
+          typeof p.customPos.xPct === 'number' &&
+          typeof p.customPos.yPct === 'number'
+        ) {
+          const restored = {
+            xPct: Math.max(0.03, Math.min(0.97, p.customPos.xPct)),
+            yPct: Math.max(0.03, Math.min(0.97, p.customPos.yPct)),
+          };
+          customPos = restored;
+          dragPosBadge.textContent = `Custom (${Math.round(restored.xPct * 100)}%, ${Math.round(restored.yPct * 100)}%)`;
+          anchorBtns.forEach((b) => {
+            b.classList.remove('bg-ink', 'text-canvas');
+            b.classList.add('text-ink');
+          });
+        } else {
+          setAnchor(toValidAnchor(p.anchor));
+        }
+        syncFormatUi();
+        schedulePreview();
+      } catch {
+        // Ignore corrupt local preset
+      }
+    });
+
+    // Zero-Dependency Store-ZIP Packager (Strictly typed ArrayBuffer parts for TS 5.7+ compatibility)
+    const crcTable = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes: Uint8Array): number {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function buildZipBlob(files: Array<{ name: string; data: ArrayBuffer }>): Blob {
+      const encoder = new TextEncoder();
+      const localParts: ArrayBuffer[] = [];
+      const centralParts: ArrayBuffer[] = [];
+      let offset = 0;
+
+      for (const f of files) {
+        const nameBytes = encoder.encode(f.name);
+        const dataBytes = new Uint8Array(f.data);
+        const crc = crc32(dataBytes);
+        const size = dataBytes.byteLength;
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        localParts.push(lh.buffer, f.data);
+        centralParts.push(ch.buffer);
+        offset += lh.byteLength + size;
+      }
+
+      const centralSize = centralParts.reduce((s, p) => s + p.byteLength, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob([...localParts, ...centralParts, eocd.buffer], { type: 'application/zip' });
+    }
+
+    function triggerDownload(blob: Blob, filename: string) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    async function exportPhoto(photo: PhotoItem): Promise<{ blob: Blob; filename: string }> {
+      const fmt = optFormat.value;
+      const ext = fmt === 'image/png' ? 'png' : fmt === 'image/webp' ? 'webp' : 'jpg';
+      const quality = fmt === 'image/png' ? undefined : (parseInt(optQuality.value, 10) || 92) / 100;
+      const stem = photo.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9._-]+/g, '-') || 'photo';
+
+      const c = document.createElement('canvas');
+      renderWatermarkedPhoto(photo, c, fmt === 'image/jpeg', true);
+      const blob = await canvasToBlob(c, fmt, quality);
+      return { blob, filename: `${stem}-watermarked.${ext}` };
+    }
+
+    async function exportAll() {
+      if (!photos.length) return;
+      btnExportAll.disabled = true;
+
+      try {
+        if (photos.length === 1) {
+          wmStatus.textContent = 'Exporting watermarked image locally...';
+          const { blob, filename } = await exportPhoto(photos[0]);
+          triggerDownload(blob, filename);
+          wmStatus.textContent = `Downloaded ${filename} (${(blob.size / 1024).toFixed(1)} KB · EXIF stripped ✓).`;
+        } else {
+          const entries: Array<{ name: string; data: ArrayBuffer }> = [];
+          const used = new Set<string>();
+
+          for (let i = 0; i < photos.length; i++) {
+            wmStatus.textContent = `Watermarking ${i + 1} of ${photos.length}...`;
+            const { blob, filename } = await exportPhoto(photos[i]);
+            let uniqueName = filename;
+            let n = 2;
+            while (used.has(uniqueName.toLowerCase())) {
+              const dot = filename.lastIndexOf('.');
+              uniqueName = `${filename.slice(0, dot)}-${n++}${filename.slice(dot)}`;
+            }
+            used.add(uniqueName.toLowerCase());
+            const buf = await blob.arrayBuffer();
+            entries.push({ name: uniqueName, data: buf });
+          }
+
+          const zipBlob = buildZipBlob(entries);
+          triggerDownload(zipBlob, `300tools-watermarked-${photos.length}.zip`);
+          wmStatus.textContent = `Downloaded ${photos.length} watermarked photos as ZIP (${(zipBlob.size / 1024).toFixed(1)} KB).`;
+        }
+      } catch (err) {
+        wmStatus.textContent = err instanceof Error ? `Error: ${err.message}` : 'Export failed.';
+      } finally {
+        btnExportAll.disabled = photos.length === 0;
+      }
+    }
+
+    async function copyCurrentPng() {
+      if (!photos.length) return;
+      if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+        btnCopyPng.textContent = 'Unsupported';
+        window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        return;
+      }
+      const current = photos[selectedIndex] || photos[0];
+      const c = document.createElement('canvas');
+      renderWatermarkedPhoto(current, c, false, true);
+      c.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          btnCopyPng.textContent = 'Copied ✓';
+          window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        } catch {
+          btnCopyPng.textContent = 'Blocked';
+          window.setTimeout(() => (btnCopyPng.textContent = 'Copy PNG'), 1500);
+        }
+      }, 'image/png');
+    }
+
+    function syncRangeReadouts() {
+      scaleVal.textContent = `${optScale.value}%`;
+      opacityVal.textContent = `${optOpacity.value}%`;
+      angleVal.textContent = `${optAngle.value}°`;
+      marginVal.textContent = `${optMargin.value}%`;
+      tileGapVal.textContent = `${optTileGap.value}%`;
+      qualityVal.textContent = `${optQuality.value}%`;
+    }
+
+    function syncFormatUi() {
+      const isPng = optFormat.value === 'image/png';
+      wrapQuality.classList.toggle('opacity-40', isPng);
+      wrapQuality.classList.toggle('pointer-events-none', isPng);
+    }
+
+    function setWmType(next: WmType) {
+      wmType = next;
+      wmTypeBtns.forEach((b) => {
+        const active = b.dataset.wmType === wmType;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-canvas', active);
+        b.classList.toggle('text-ink', !active);
+      });
+      panelTextOpts.classList.toggle('hidden', wmType === 'logo');
+      panelLogoOpts.classList.toggle('hidden', wmType === 'text');
+      schedulePreview();
+    }
+
+    function setPlaceMode(next: PlaceMode) {
+      placeMode = next;
+      placeBtns.forEach((b) => {
+        const active = b.dataset.place === placeMode;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-canvas', active);
+        b.classList.toggle('text-ink', !active);
+      });
+      const isSingle = placeMode === 'single';
+      wrapAnchorGrid.classList.toggle('hidden', !isSingle);
+      wrapMargin.classList.toggle('hidden', !isSingle);
+      wrapTileGap.classList.toggle('hidden', isSingle);
+      previewCanvas.classList.toggle('cursor-move', isSingle);
+      previewHint.textContent = isSingle
+        ? 'Live Preview · Drag Watermark Directly on Photo to Reposition'
+        : 'Live Preview · Repeating Tile Protection Active Across Full Image';
+      schedulePreview();
+    }
+
+    function setAnchor(next: AnchorType) {
+      anchor = next;
+      customPos = null;
+      dragPosBadge.textContent = 'or drag on canvas';
+      anchorBtns.forEach((b) => {
+        const active = b.dataset.anchor === anchor;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-canvas', active);
+        b.classList.toggle('text-ink', !active);
+      });
+      schedulePreview();
+    }
+
+    // Event Listeners
+    btnSelectFiles.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    btnSelectFolder.addEventListener('click', (e) => {
+      e.stopPropagation();
+      folderInput.click();
+    });
+    btnAddMore.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files) addPhotos(fileInput.files);
+      fileInput.value = '';
+    });
+    folderInput.addEventListener('change', () => {
+      if (folderInput.files) addPhotos(folderInput.files);
+      folderInput.value = '';
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+      if (e.dataTransfer?.files) addPhotos(e.dataTransfer.files);
+    });
+
+    window.addEventListener('paste', (e) => {
+      const list = e.clipboardData?.items;
+      if (!list) return;
+      const files: File[] = [];
+      for (const entry of Array.from(list)) {
+        if (entry.type.startsWith('image/')) {
+          const f = entry.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length) addPhotos(files);
+    });
+
+    btnInsertDate.addEventListener('click', () => {
+      const today = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+      });
+      const current = optWmText.value.trim();
+      optWmText.value = current ? `${current}\n${today}` : today;
+      schedulePreview();
+    });
+
+    btnUploadLogo.addEventListener('click', () => logoInput.click());
+    logoInput.addEventListener('change', async () => {
+      const file = logoInput.files?.[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await loadImage(url);
+        if (logoUrl) URL.revokeObjectURL(logoUrl);
+        logoUrl = url;
+        logoImg = img;
+        logoThumb.src = url;
+        logoName.textContent = file.name;
+        logoPreviewRow.classList.remove('hidden');
+        schedulePreview();
+      } catch {
+        URL.revokeObjectURL(url);
+      }
+      logoInput.value = '';
+    });
+
+    // 1-Click Workflow Presets
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const preset = btn.dataset.preset;
+        if (preset === 'corner-copyright') {
+          setPlaceMode('single');
+          setAnchor('br');
+          optScale.value = '20';
+          optOpacity.value = '68';
+          optAngle.value = '0';
+          optBlend.value = 'source-over';
+          optMargin.value = '4';
+          optTextColor.value = '#FFFFFF';
+          optTextShadow.checked = true;
+          optTextBackdrop.checked = false;
+        } else if (preset === 'diagonal-proof') {
+          setPlaceMode('tile-diag');
+          optScale.value = '24';
+          optOpacity.value = '30';
+          optAngle.value = '-30';
+          optBlend.value = 'source-over';
+          optTileGap.value = '140';
+          optTextColor.value = '#FFFFFF';
+          optTextShadow.checked = true;
+          optTextBackdrop.checked = false;
+        } else if (preset === 'id-kyc') {
+          const today = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit',
+          });
+          setWmType('text');
+          setPlaceMode('tile-diag');
+          optWmText.value = `FOR VERIFICATION ONLY\n${today}`;
+          optScale.value = '26';
+          optOpacity.value = '36';
+          optAngle.value = '-30';
+          optBlend.value = 'multiply';
+          optTileGap.value = '130';
+          optTextColor.value = '#B91C1C';
+          optTextShadow.checked = false;
+          optTextBackdrop.checked = false;
+        } else if (preset === 'center-stamp') {
+          setPlaceMode('single');
+          setAnchor('mc');
+          optScale.value = '44';
+          optOpacity.value = '45';
+          optAngle.value = '-15';
+          optBlend.value = 'soft-light';
+          optTextColor.value = '#FFFFFF';
+          optTextShadow.checked = true;
+          optTextBackdrop.checked = false;
+        }
+        textColorHex.textContent = optTextColor.value.toUpperCase();
+        syncRangeReadouts();
+        schedulePreview();
+      });
+    });
+
+    wmTypeBtns.forEach((b) =>
+      b.addEventListener('click', () => setWmType(toValidWmType(b.dataset.wmType)))
+    );
+    placeBtns.forEach((b) =>
+      b.addEventListener('click', () => setPlaceMode(toValidPlaceMode(b.dataset.place)))
+    );
+    anchorBtns.forEach((b) =>
+      b.addEventListener('click', () => setAnchor(toValidAnchor(b.dataset.anchor)))
+    );
+
+    optWmText.addEventListener('input', schedulePreview);
+    optFont.addEventListener('change', schedulePreview);
+    optTextColor.addEventListener('input', () => {
+      textColorHex.textContent = optTextColor.value.toUpperCase();
+      schedulePreview();
+    });
+    optTextBold.addEventListener('change', schedulePreview);
+    optTextShadow.addEventListener('change', schedulePreview);
+    optTextBackdrop.addEventListener('change', schedulePreview);
+    optRemoveLogoBg.addEventListener('change', schedulePreview);
+    optBlend.addEventListener('change', schedulePreview);
+    optMaxWidth.addEventListener('change', schedulePreview);
+
+    [optScale, optOpacity, optAngle, optMargin, optTileGap, optQuality].forEach((input) => {
+      input.addEventListener('input', () => {
+        syncRangeReadouts();
+        if (input !== optQuality) schedulePreview();
+      });
+    });
+
+    optFormat.addEventListener('change', () => {
+      syncFormatUi();
+      schedulePreview();
+    });
+
+    btnClearAll.addEventListener('click', () => {
+      photos.forEach((p) => URL.revokeObjectURL(p.url));
+      photos.length = 0;
+      renderQueue();
+    });
+
+    btnDownloadCurrent.addEventListener('click', async () => {
+      const current = photos[selectedIndex];
+      if (!current) return;
+      btnDownloadCurrent.disabled = true;
+      try {
+        const { blob, filename } = await exportPhoto(current);
+        triggerDownload(blob, filename);
+        wmStatus.textContent = `Downloaded ${filename} (${(blob.size / 1024).toFixed(1)} KB · EXIF stripped ✓).`;
+      } catch (err) {
+        wmStatus.textContent = err instanceof Error ? `Error: ${err.message}` : 'Export failed.';
+      } finally {
+        btnDownloadCurrent.disabled = false;
+      }
+    });
+
+    btnCopyPng.addEventListener('click', copyCurrentPng);
+    btnExportAll.addEventListener('click', exportAll);
+
+    checkSavedTemplate();
+    syncRangeReadouts();
+    syncFormatUi();
+  </script>
+</ImageToolsLayout>

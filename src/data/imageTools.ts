@@ -109,6 +109,17 @@ export const liveImageTools: ImageToolItem[] = [
       'Blur faces, pixelate license plates, and permanently black out sensitive text on photos locally with box, oval, and brush tools—zero uploads.',
     relatedSlugs: ['exif-remover', 'merge-images', 'image-resizer'],
   },
+  {
+    slug: 'image-watermark',
+    index: '[10]',
+    name: 'Image Watermark & Logo Stamper',
+    shortName: 'Watermark Tool',
+    href: '/image-tools/image-watermark/',
+    tags: 'Text / Logo · Tile Grid · Batch ZIP · Zero Uploads',
+    description:
+      'Add custom text or transparent PNG/SVG logo watermarks to single photos or bulk folders locally with 9-point placement, diagonal tiling, and free ZIP export.',
+    relatedSlugs: ['blur-redact-image', 'image-compressor', 'image-resizer'],
+  },
 ];
 
 /**
@@ -161,13 +172,6 @@ export function getRelatedImageTools(currentSlug: string, count = 3): ImageToolI
 
 export const upcomingImageTools = [
   {
-    index: '[10]',
-    name: 'Image Watermark & Logo Stamper',
-    tags: 'Text / Logo · Tile Grid · Batch ZIP',
-    description:
-      'Add custom text or transparent logo watermarks across single images or bulk folders locally with exact opacity and angle control.',
-  },
-  {
     index: '[11]',
     name: 'Image Color Palette & HEX Picker',
     tags: 'Dominant Colors · Eyedropper · Tailwind CSS',
@@ -180,5 +184,12 @@ export const upcomingImageTools = [
     tags: 'CSS / HTML Embed · Instant Copy',
     description:
       'Convert small icons and graphics into Base64 strings and ready-to-paste CSS or HTML data URIs locally.',
+  },
+  {
+    index: '[13]',
+    name: 'SVG to PNG / JPG High-DPI Converter',
+    tags: 'Vector to Raster · 1x–4x Scale · Transparent PNG',
+    description:
+      'Render crisp SVG logos and icons into high-resolution PNG, JPG, or WebP assets at exact pixel dimensions locally.',
   },
 ];

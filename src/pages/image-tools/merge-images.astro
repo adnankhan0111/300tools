@@ -1547,7 +1547,7 @@ const toolSchema = {
       let offset = 0;
 
       const pushBytes = (b: Uint8Array) => {
-        parts.push(b);
+        parts.push(b as BlobPart);
         offset += b.length;
       };
       const pushStr = (s: string) => pushBytes(encoder.encode(s));

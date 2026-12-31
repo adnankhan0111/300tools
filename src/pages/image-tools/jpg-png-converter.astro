@@ -1,6 +1,6 @@
 ---
 import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
-import { liveImageTools, upcomingImageTools, getRelatedImageTools } from '../../data/imageTools';
+import { upcomingImageTools, getRelatedImageTools } from '../../data/imageTools';
 
 const CURRENT_SLUG = 'jpg-png-converter';
 const relatedLiveTools = getRelatedImageTools(CURRENT_SLUG, 3);
@@ -1632,7 +1632,7 @@ const toolSchema = {
       ev.setUint32(12, centralSize, true);
       ev.setUint32(16, offset, true);
 
-      return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+      return new Blob([...localParts, ...centralParts, eocd] as BlobPart[], { type: 'application/zip' });
     }
 
     async function downloadAll() {
