@@ -1,0 +1,451 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import AuthorBioBox from '../../components/AuthorBioBox.astro';
+import { blogPosts } from '../../data/blogPosts';
+import { getAuthorBySlug, buildAuthorPersonSchema } from '../../data/authors';
+
+const POST_SLUG = 'prepare-id-photo-signature-under-200kb-privately';
+const post = blogPosts.find((p) => p.slug === POST_SLUG)!;
+const author = getAuthorBySlug(post.authorSlug);
+const heroImageUrl = post.heroImage ? `https://300tools.app${post.heroImage}` : undefined;
+
+const faqs = [
+  {
+    question: 'Why do government, exam, and bank KYC portals reject valid JPG photos?',
+    answer:
+      'Most upload rejections happen for one of four technical reasons: the file exceeds a strict 50 KB / 100 KB / 200 KB ceiling, the file is actually a PNG or HEIC renamed to .jpg, pixel dimensions fall outside the required cm/px box, or hidden EXIF orientation tags cause the portal to read the photo sideways.',
+  },
+  {
+    question: 'Is it safe to upload my passport, Aadhaar, PAN, or driver’s license to online photo resizers?',
+    answer:
+      'No. Standard cloud converters transmit your full unmasked identity document to third-party servers before processing it. Using 100% client-side HTML5 Canvas tools ensures zero bytes leave your browser RAM—you can even verify this by turning on Airplane Mode after opening the tool page.',
+  },
+  {
+    question: 'What JPEG quality keeps text readable on an ID scan under 200 KB?',
+    answer:
+      'For a two-sided ID scan combined onto one vertical sheet or PDF, capping width at 1200–1500 px and using binary-search JPEG quality around 68%–82% usually lands between 110 KB and 185 KB while keeping small printed ID numbers and barcodes razor-sharp.',
+  },
+  {
+    question: 'Should I use a PNG or JPG for a scanned handwritten signature?',
+    answer:
+      'Use JPG on a clean white background when uploading to exam, passport, or government portals (most reject PNG or cap signatures at 20–50 KB). Use a transparent PNG when pasting your signature onto a PDF contract, Word document, or offer letter so no white rectangle covers the signature line.',
+  },
+  {
+    question: 'How do I prevent an ID scan shared for KYC from being reused elsewhere?',
+    answer:
+      'Before sending your ID to a landlord, hotel, broker, or bank, mask unneeded sensitive digits with Solid Blackout and stamp a semi-transparent diagonal watermark across the scan stating the exact recipient and date (for example: "FOR RENT VERIFICATION ONLY — JAN 2027").',
+  },
+  {
+    question: 'Does preparing photos locally strip hidden GPS location metadata?',
+    answer:
+      'Yes. Re-encoding your photo through HTML5 Canvas automatically removes EXIF camera serial numbers, timestamps, and exact GPS home coordinates before you upload the document to any portal.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `https://300tools.app${post.href}#article`,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `https://300tools.app${post.href}`,
+      },
+      headline: post.title,
+      description: post.description,
+      ...(heroImageUrl
+        ? {
+            image: {
+              '@type': 'ImageObject',
+              url: heroImageUrl,
+              width: 1200,
+              height: 675,
+            },
+          }
+        : {}),
+      datePublished: `${post.publishedAt}T06:00:00Z`,
+      dateModified: `${post.updatedAt || post.publishedAt}T06:00:00Z`,
+      author: buildAuthorPersonSchema(author),
+      publisher: { '@id': 'https://300tools.app/#organization' },
+      articleSection: post.category,
+      keywords: post.tags.join(', '),
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://300tools.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Guides & Benchmarks', item: 'https://300tools.app/blog/' },
+        { '@type': 'ListItem', position: 3, name: post.shortTitle, item: `https://300tools.app${post.href}` },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BlogLayout
+  title="Prepare ID, Photo & Signature Under 200 KB | 300Tools"
+  description="Prepare passport photos, transparent signatures & ID front/back PDFs under 50–200 KB 100% locally in your browser. Zero uploads—complete 2027 playbook."
+  schema={articleSchema}
+  isArticle={true}
+  publishedAt={post.publishedAt}
+  modifiedAt={post.updatedAt}
+  heroImage={post.heroImage}
+  heroImageAlt={post.heroImageAlt}
+  authorName={author.name}
+  currentSlug={POST_SLUG}
+  relatedToolSlugs={post.relatedToolSlugs}
+>
+  <article class="max-w-[1000px] mx-auto px-6 md:px-10 pt-10 md:pt-14 pb-20">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-6 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/" class="hover:text-ink transition-colors">Guides &amp; Benchmarks</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">{post.shortTitle}</span>
+    </nav>
+
+    <!-- Answer-First Article Header -->
+    <header class="border-b border-hairline pb-8 mb-10 space-y-5">
+      <p class="text-xs font-bold uppercase tracking-[0.12em] text-ink">
+        {post.category}
+      </p>
+
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.04] text-ink">
+        {post.title}
+      </h1>
+
+      <!-- Top Author Byline (Links to /author/adnan-khan/ + Social Profiles) -->
+      <AuthorBioBox
+        author={author}
+        variant="byline"
+        publishedAt={post.publishedAt}
+        publishedLabel={post.publishedLabel}
+        readTime={post.readTime}
+      />
+
+     
+      {post.heroImage && (
+        <figure class="border border-hairline bg-surface overflow-hidden">
+          <img
+            src={post.heroImage}
+            alt={post.heroImageAlt || post.title}
+            width="1200"
+            height="675"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            class="w-full h-auto block"
+          />
+        </figure>
+      )}
+
+      <!-- Direct GEO Answer Summary Box -->
+      <div class="border border-ink bg-surface p-5 sm:p-6">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-ink mb-2">
+          Quick Answer (Zero-Upload Workflow)
+        </p>
+        <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed">
+          To prepare sensitive <strong class="text-ink font-medium">passport photos (20–50 KB)</strong>, <strong class="text-ink font-medium">handwritten signatures (10–30 KB)</strong>, and <strong class="text-ink font-medium">ID card front/back PDFs (under 200 KB)</strong> without uploading private documents to third-party servers, run the entire pipeline locally in your browser: <strong class="text-ink font-medium">(1)</strong> fix rotation &amp; strip GPS EXIF, <strong class="text-ink font-medium">(2)</strong> resize to exact cm/mm/px specs, <strong class="text-ink font-medium">(3)</strong> combine front &amp; back on one sheet, <strong class="text-ink font-medium">(4)</strong> add a dated verification watermark if sharing for KYC, and <strong class="text-ink font-medium">(5)</strong> lock the final JPG or PDF under the portal&apos;s exact KB cap.
+        </p>
+      </div>
+
+      <!-- Jump-To Table of Contents (Boosts Search Jump Links & Scannability) -->
+      <nav aria-label="Table of Contents" class="border border-hairline bg-canvas p-4">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-muted mb-2.5">
+          In This Guide
+        </p>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[13px] font-medium text-ink">
+          <li><a href="#portal-specs" class="hover:underline underline-offset-4">1. Portal Size &amp; Dimension Cheat Sheet</a></li>
+          <li><a href="#step-by-step" class="hover:underline underline-offset-4">2. 5-Step Zero-Upload Playbook</a></li>
+          <li><a href="#portal-errors" class="hover:underline underline-offset-4">3. Why Portals Reject Uploads (Fixes)</a></li>
+          <li><a href="#offline-test" class="hover:underline underline-offset-4">4. Verify Zero-Upload Privacy Yourself</a></li>
+          <li><a href="#faq" class="hover:underline underline-offset-4">5. Frequently Asked Questions</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <!-- Article Body -->
+    <div class="space-y-12 text-[15px] leading-relaxed text-muted">
+      <!-- Section 1: Portal Spec Cheat Sheet -->
+      <section id="portal-specs" class="space-y-4 scroll-mt-24">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+          1. Common Portal Size, Dimension &amp; Format Specs (Quick Cheat Sheet)
+        </h2>
+        <p>
+          Exam portals (UPSC, SSC, NEET, GATE, university admissions), visa portals (US DS-160, Schengen, UK), and banking KYC forms enforce rigid file validation rules. Before compressing anything, match your document against the exact dimensions and KB ceiling below so you only convert once:
+        </p>
+
+        <div class="overflow-x-auto pt-2">
+          <table class="w-full text-left border-collapse bg-canvas border border-hairline text-[13px]">
+            <thead>
+              <tr class="border-b border-ink text-[11px] uppercase tracking-wider text-ink">
+                <th scope="col" class="py-3.5 px-4 font-bold">Document Type</th>
+                <th scope="col" class="py-3.5 px-4 font-bold">Typical Dimensions</th>
+                <th scope="col" class="py-3.5 px-4 font-bold">Format</th>
+                <th scope="col" class="py-3.5 px-4 font-bold bg-ink text-canvas">Safe Target Cap</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">Passport / Exam Photo (India / EU)</th>
+                <td class="py-3.5 px-4">3.5 &times; 4.5 cm (413 &times; 531 px @ 300 DPI)</td>
+                <td class="py-3.5 px-4">JPG (.jpg)</td>
+                <td class="py-3.5 px-4 font-semibold text-ink">20 KB – 50 KB</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">US Visa / Passport Square Photo</th>
+                <td class="py-3.5 px-4">2 &times; 2 in (600 &times; 600 px to 1200 &times; 1200 px)</td>
+                <td class="py-3.5 px-4">JPG (.jpg)</td>
+                <td class="py-3.5 px-4 font-semibold text-ink">≤ 240 KB</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">Handwritten Signature (Portal)</th>
+                <td class="py-3.5 px-4">4 &times; 2 cm or 140 &times; 60 px (white paper)</td>
+                <td class="py-3.5 px-4">JPG (.jpg)</td>
+                <td class="py-3.5 px-4 font-semibold text-ink">10 KB – 30 KB</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">Signature Overlay (PDF / Word)</th>
+                <td class="py-3.5 px-4">600–900 px wide (transparent background)</td>
+                <td class="py-3.5 px-4">PNG (.png)</td>
+                <td class="py-3.5 px-4 font-semibold text-ink">15 KB – 80 KB</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">ID Card Front &amp; Back (1 Sheet)</th>
+                <td class="py-3.5 px-4">A4 Vertical or 1200–1500 px wide</td>
+                <td class="py-3.5 px-4">JPG or PDF</td>
+                <td class="py-3.5 px-4 font-semibold text-ink">≤ 200 KB</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">Multi-Page Certificates / Transcripts</th>
+                <td class="py-3.5 px-4">A4 Portrait (150–200 DPI)</td>
+                <td class="py-3.5 px-4">PDF (.pdf)</td>
+                <td class="py-3.5 px-4 font-semibold text-ink">≤ 500 KB – 1 MB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Step-by-Step Local Playbook -->
+      <section id="step-by-step" class="space-y-6 pt-6 border-t border-hairline scroll-mt-24">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+          2. The 5-Step Zero-Upload Document Preparation Playbook
+        </h2>
+
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold tracking-[-0.02em] text-ink">
+            Step 1: Fix Sideways Phone Scans &amp; Remove Hidden GPS Metadata
+          </h3>
+          <p>
+            Smartphones save rotation inside an EXIF orientation flag rather than rotating the actual pixel grid. Older government and university portals ignore EXIF flags—displaying your portrait photo sideways—while also storing hidden GPS coordinates from where you snapped the photo.
+          </p>
+          <p>
+            If a scan looks tilted or sideways, bake the true orientation into the pixels first with{' '}
+            <a href="/image-tools/image-rotator/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+              Image Rotate, Flip &amp; Straighten
+            </a>
+            , or inspect and strip all hidden camera/GPS tags in{' '}
+            <a href="/image-tools/exif-remover/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+              EXIF Metadata Viewer &amp; Scrubber
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold tracking-[-0.02em] text-ink">
+            Step 2: Resize Passport Photos to Exact cm / mm / Inches &amp; Hit 20–50 KB
+          </h3>
+          <p>
+            Never just shrink a 12-megapixel phone photo to 40 KB at full 3000&times;4000 resolution—extreme compression on huge pixel counts creates blocky JPEG artifacts around the face. Instead, resize to the exact physical dimensions first (e.g., <strong class="text-ink font-medium">3.5 &times; 4.5 cm at 300 DPI</strong> or <strong class="text-ink font-medium">600 &times; 600 px</strong>) in{' '}
+            <a href="/image-tools/image-resizer/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+              Image Resizer &amp; Cropper
+            </a>
+            , then lock the file cleanly under 50 KB in{' '}
+            <a href="/image-tools/image-compressor/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+              Target KB Image Compressor
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold tracking-[-0.02em] text-ink">
+            Step 3: Prepare a Clean Signature (Portal JPG or Transparent PNG)
+          </h3>
+          <p>
+            Sign with dark blue or black ink on unlined white paper in bright, even daylight (avoid yellow lamp shadows). Crop tightly around the signature, then choose the format your destination needs:
+          </p>
+          <ul class="list-disc list-inside space-y-2">
+            <li>
+              <strong class="text-ink font-medium">For portals requiring JPG (10–30 KB):</strong> Open{' '}
+              <a href="/image-tools/jpg-png-converter/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+                JPG &harr; PNG Instant Converter
+              </a>
+              , pick <strong class="text-ink font-medium">PNG &rarr; JPG</strong>, set <strong class="text-ink font-medium">White Matte Fill (#FFFFFF)</strong>, and set <strong class="text-ink font-medium">Target Max JPG Size</strong> to your exact KB limit.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">For signing PDFs/Docs (Transparent PNG):</strong> Switch to <strong class="text-ink font-medium">JPG &rarr; PNG</strong>, check <strong class="text-ink font-medium">Remove solid background</strong> with Flood-Fill enabled, click the paper backdrop in the inspector eyedropper to knock out off-white grain cleanly, and click <strong class="text-ink font-medium">Copy</strong>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold tracking-[-0.02em] text-ink">
+            Step 4: Combine ID Card Front &amp; Back (or Photo + Signature) Under 200 KB
+          </h3>
+          <p>
+            When a bank or exam portal gives you only <em>one</em> upload slot for both sides of an ID card—or asks for a single combined Photo + Signature image—use{' '}
+            <a href="/image-tools/merge-images/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+              Merge &amp; Combine Images
+            </a>
+            :
+          </p>
+          <ol class="list-decimal list-inside space-y-2">
+            <li>Drop both scans into the workspace and click the <strong class="text-ink font-medium">ID Front &amp; Back</strong> or <strong class="text-ink font-medium">Photo + Signature</strong> 1-click preset.</li>
+            <li>Pick <strong class="text-ink font-medium">JPG (Compact)</strong> or <strong class="text-ink font-medium">PDF (Single Page)</strong> as your Export Format.</li>
+            <li>Set <strong class="text-ink font-medium">Target Max File Size</strong> to <strong class="text-ink font-medium">Under 200 KB</strong> (or <strong class="text-ink font-medium">Under 100 KB</strong>) and download locally.</li>
+          </ol>
+          <p>
+            For multi-page mark sheets or 3+ document pages that need to become one PDF under 500 KB or 1 MB, use{' '}
+            <a href="/image-tools/images-to-pdf/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+              Images to PDF Converter
+            </a>{' '}
+            with built-in 2-Up ID layout and Target KB compression.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold tracking-[-0.02em] text-ink">
+            Step 5: Redact Extra Numbers &amp; Add a Dated Verification Watermark
+          </h3>
+          <p>
+            If you are sharing an ID copy with a landlord, hotel, telecom agent, or HR onboarding desk, protect it against misuse in 10 seconds before emailing it:
+          </p>
+          <ul class="list-disc list-inside space-y-2">
+            <li>
+              Mask unneeded digits or account numbers permanently with <strong class="text-ink font-medium">Solid Blackout</strong> (never weak blur on text) in{' '}
+              <a href="/image-tools/blur-redact-image/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+                Blur, Pixelate &amp; Redact Image
+              </a>
+              .
+            </li>
+            <li>
+              Stamp a diagonal purpose + date watermark (e.g., <code class="text-ink bg-surface border border-hairline px-1.5 py-0.5 text-[12px]">FOR KYC VERIFICATION ONLY — JAN 2027</code>) across the scan using the <strong class="text-ink font-medium">ID Verification Stamp</strong> preset in{' '}
+              <a href="/image-tools/image-watermark/" class="text-ink font-semibold underline underline-offset-4 hover:opacity-60">
+                Image Watermark &amp; Logo Stamper
+              </a>
+              .
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 3: Troubleshooting Portal Rejection Errors -->
+      <section id="portal-errors" class="space-y-4 pt-6 border-t border-hairline scroll-mt-24">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+          3. Why Portals Reject Uploads (Exact Fixes)
+        </h2>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse bg-canvas border border-hairline text-[13px]">
+            <thead>
+              <tr class="border-b border-ink text-[11px] uppercase tracking-wider text-ink">
+                <th scope="col" class="py-3.5 px-4 font-bold">Portal Error Message</th>
+                <th scope="col" class="py-3.5 px-4 font-bold">Root Cause</th>
+                <th scope="col" class="py-3.5 px-4 font-bold">Fast Local Fix</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">&ldquo;Invalid file format / Only JPG allowed&rdquo;</th>
+                <td class="py-3.5 px-4">File is WebP, PNG, or HEIC—even if manually renamed to <code class="text-ink">.jpg</code></td>
+                <td class="py-3.5 px-4">Re-encode cleanly via <a href="/image-tools/jpg-png-converter/" class="text-ink underline">JPG &harr; PNG Converter</a></td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">&ldquo;File size exceeds 100 KB / 200 KB&rdquo;</th>
+                <td class="py-3.5 px-4">High resolution or uncompressed PNG stream</td>
+                <td class="py-3.5 px-4">Use Target KB mode in <a href="/image-tools/image-compressor/" class="text-ink underline">Image Compressor</a> or <a href="/image-tools/images-to-pdf/" class="text-ink underline">Images to PDF</a></td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">Transparent signature turns solid black</th>
+                <td class="py-3.5 px-4">JPG lacks alpha channel; basic converters default alpha to #000000</td>
+                <td class="py-3.5 px-4">Apply <strong class="text-ink font-medium">White Matte Fill (#FFFFFF)</strong> before exporting JPG</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">Photo appears rotated 90&deg; sideways</th>
+                <td class="py-3.5 px-4">Portal ignores smartphone EXIF orientation header</td>
+                <td class="py-3.5 px-4">Re-save pixels upright in <a href="/image-tools/image-rotator/" class="text-ink underline">Image Rotator</a></td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3.5 px-4 font-bold text-ink">Text on ID scan looks blurry under 200 KB</th>
+                <td class="py-3.5 px-4">3000px+ canvas compressed at 20% quality instead of 1400px at 75%</td>
+                <td class="py-3.5 px-4">Cap Max Width to 1280–1600 px before compressing to 200 KB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4: How to Verify Zero-Upload Privacy Yourself -->
+      <section id="offline-test" class="space-y-4 pt-6 border-t border-hairline scroll-mt-24">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+          4. How to Verify Any Tool Really Processes Files Locally
+        </h2>
+        <p>
+          You never have to take a website&apos;s privacy claim on faith. Before opening a passport scan or bank statement on any online tool, run this 10-second verification test:
+        </p>
+        <ol class="list-decimal list-inside space-y-2">
+          <li>Open the tool page (for example, <a href="/image-tools/images-to-pdf/" class="text-ink font-medium underline underline-offset-4">/image-tools/images-to-pdf/</a>).</li>
+          <li><strong class="text-ink font-medium">Turn off Wi-Fi or enable Airplane Mode</strong> (or open Chrome DevTools &rarr; Network tab).</li>
+          <li>Drop your photo, resize, watermark, or convert it, and click Download.</li>
+        </ol>
+        <p>
+          A true client-side tool completes the entire conversion offline with <strong class="text-ink font-medium">0 bytes sent over the network</strong>. If a site hangs or shows an upload error when offline, it is transmitting your private files to a remote server.
+        </p>
+      </section>
+
+      <!-- Section 5: FAQ Accordion -->
+      <section id="faq" class="pt-8 border-t border-hairline scroll-mt-24">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink mb-6">
+          Frequently Asked Questions
+        </h2>
+        <div class="divide-y divide-hairline border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Full Author E-E-A-T Card -->
+    <AuthorBioBox author={author} variant="card" />
+  </article>
+</BlogLayout>

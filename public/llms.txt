@@ -32,3 +32,7 @@
 - Security & Cryptography: Offline password entropy checkers, hashing, AES encryption, and batch QR tools.
 - Audio & Video WebAssembly: Browser-based trimming and conversion powered by WebAssembly.
 - Math, Science & Unit Pro: Matrix solvers, statistics plotters, and engineering unit converters.
+
+## Author & Editorial Feed
+- [Adnan Khan (Founder & Author)](https://300tools.app/author/adnan-khan/): Software engineer and founder of 300Tools.app. Verified profiles: LinkedIn (https://www.linkedin.com/in/adnan-khan-104319233/), Instagram (https://www.instagram.com/adnankhan.swe/), Facebook (https://www.facebook.com/adnanking.khan.731/).
+- [RSS Feed](https://300tools.app/rss.xml): Official XML feed for all weekly Friday guides, benchmarks, and privacy playbooks.

@@ -1,0 +1,254 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { primaryAuthor, buildAuthorPersonSchema } from '../../data/authors';
+import { blogPosts } from '../../data/blogPosts';
+import { liveImageTools } from '../../data/imageTools';
+
+const author = primaryAuthor;
+const authoredPosts = blogPosts.filter((p) => p.authorSlug === author.slug);
+
+const authorSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${author.url}#profilepage`,
+      url: author.url,
+      name: `${author.name} — ${author.role} | 300Tools.app`,
+      description: author.bio,
+      dateCreated: '2026-12-16T00:00:00Z',
+      dateModified: '2027-01-01T00:00:00Z',
+      mainEntity: buildAuthorPersonSchema(author),
+      isPartOf: { '@id': 'https://300tools.app/#website' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://300tools.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Guides & Benchmarks', item: 'https://300tools.app/blog/' },
+        { '@type': 'ListItem', position: 3, name: author.name, item: author.url },
+      ],
+    },
+  ],
+};
+---
+
+<BlogLayout
+  title="Adnan Khan — Founder & Software Engineer | 300Tools"
+  description="Adnan Khan is a software engineer and the founder of 300Tools.app, building fast 100% client-side privacy tools and browser optimization guides."
+  schema={authorSchema}
+>
+  <!-- Author Hero & Identity Verification -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-10 md:pt-14 pb-12">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-6 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/" class="hover:text-ink transition-colors">Guides &amp; Benchmarks</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">{author.name}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start border-b border-hairline pb-12">
+      <!-- Left: Identity + Social Profiles -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex items-center gap-4">
+          <div
+            aria-hidden="true"
+            class="h-16 w-16 sm:h-20 sm:w-20 bg-ink text-canvas flex items-center justify-center text-2xl sm:text-3xl font-bold tracking-[-0.04em] shrink-0"
+          >
+            AK
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted mb-1">
+              Author Profile &middot; 300Tools.app
+            </p>
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-[-0.045em] leading-[0.98] text-ink">
+              {author.name}
+            </h1>
+            <p class="text-[14px] font-medium text-muted mt-1">
+              {author.role}
+            </p>
+          </div>
+        </div>
+
+        <p class="text-[16px] text-ink leading-relaxed font-medium max-w-2xl">
+          {author.bio}
+        </p>
+
+        {author.extendedBio.map((paragraph) => (
+          <p class="text-[14px] text-muted leading-relaxed max-w-2xl">
+            {paragraph}
+          </p>
+        ))}
+
+        <!-- Verified Social Profiles (Inline SVGs + rel="me" for E-E-A-T Entity Resolution) -->
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a
+            href={author.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label="Adnan Khan on LinkedIn"
+            class="inline-flex items-center gap-2 bg-ink text-canvas px-4 py-2.5 text-[13px] font-medium hover:bg-neutral-800 transition-colors"
+          >
+            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a
+            href={author.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label="Adnan Khan on Instagram"
+            class="inline-flex items-center gap-2 border border-ink bg-canvas text-ink px-4 py-2.5 text-[13px] font-medium hover:bg-ink hover:text-canvas transition-colors"
+          >
+            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a
+            href={author.socials.facebook}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label="Adnan Khan on Facebook"
+            class="inline-flex items-center gap-2 border border-ink bg-canvas text-ink px-4 py-2.5 text-[13px] font-medium hover:bg-ink hover:text-canvas transition-colors"
+          >
+            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a
+            href="/rss.xml"
+            aria-label="Subscribe to Adnan Khan's guides via RSS"
+            class="inline-flex items-center gap-2 border border-hairline bg-surface text-ink px-4 py-2.5 text-[13px] font-medium hover:border-ink transition-colors"
+          >
+            <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z" />
+            </svg>
+            <span>RSS Feed</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Verifiable Engineering Focus & Editorial Standards -->
+      <aside class="lg:col-span-5 border border-hairline bg-surface p-6 space-y-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-muted mb-2">
+            Focus Areas &amp; Expertise
+          </p>
+          <ul class="flex flex-wrap gap-2">
+            {author.expertise.map((topic) => (
+              <li class="border border-hairline bg-canvas px-3 py-1.5 text-[12px] font-medium text-ink">
+                {topic}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="border-t border-hairline pt-4 grid grid-cols-2 gap-4">
+          <div>
+            <span class="block text-2xl font-bold tracking-[-0.03em] text-ink">{liveImageTools.length}</span>
+            <span class="text-[12px] text-muted">Live Local Tools Built</span>
+          </div>
+          <div>
+            <span class="block text-2xl font-bold tracking-[-0.03em] text-ink">{authoredPosts.length}</span>
+            <span class="text-[12px] text-muted">Published Guides</span>
+          </div>
+        </div>
+
+        <div class="border-t border-hairline pt-4 text-[12px] text-muted leading-relaxed">
+          <strong class="text-ink font-semibold block mb-1">Editorial Verification Standard</strong>
+          Every tutorial, size benchmark, and privacy workflow on 300Tools.app is verified inside real browser sessions with zero server uploads and zero sponsored tool placements.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Articles Published by Adnan Khan -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="flex items-baseline justify-between border-b border-hairline pb-5 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+          Guides Written by {author.name}
+        </h2>
+        <span class="text-xs font-medium uppercase tracking-widest text-muted">
+          {authoredPosts.length} Article{authoredPosts.length === 1 ? '' : 's'}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-dashed border-hairline">
+        {authoredPosts.map((post) => (
+          <a
+            href={post.href}
+            class="group p-7 border-r border-b border-dashed border-hairline bg-canvas hover:bg-ink hover:text-canvas transition-colors flex flex-col justify-between min-h-[220px]"
+          >
+            <div>
+              <div class="flex items-center justify-between text-xs font-medium mb-3">
+                <span>{post.index} &middot; {post.category}</span>
+                <span class="opacity-75">{post.publishedLabel}</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.03em] leading-snug mb-2.5">
+                {post.title}
+              </h3>
+              <p class="text-[13px] text-muted group-hover:text-neutral-300 leading-relaxed">
+                {post.description}
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-hairline/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
+              <span>{post.readTime}</span>
+              <span>Read Guide &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- All Live Client-Side Tools Built by Adnan Khan (Full Internal Link Authority) -->
+  <section class="bg-canvas border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-5 mb-8">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-1">
+            Image &amp; Media Studio &middot; 100% Client-Side
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-ink">
+            Free Browser Tools Built by {author.name}
+          </h2>
+        </div>
+        <a
+          href="/image-tools/"
+          class="text-[13px] font-medium text-ink underline underline-offset-4 hover:opacity-60"
+        >
+          Open Image Studio Hub &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-dashed border-hairline">
+        {liveImageTools.map((tool) => (
+          <a
+            href={tool.href}
+            class="group p-6 border-r border-b border-dashed border-hairline bg-canvas hover:bg-ink hover:text-canvas transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3 text-xs font-medium">
+                <span>{tool.index}</span>
+                <span class="uppercase tracking-wider">Open &rarr;</span>
+              </div>
+              <h3 class="text-lg font-bold tracking-[-0.03em] mb-1.5">{tool.name}</h3>
+              <p class="text-[11px] opacity-75 mb-2.5">{tool.tags}</p>
+              <p class="text-[13px] text-muted group-hover:text-neutral-300 leading-relaxed">
+                {tool.description}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BlogLayout>

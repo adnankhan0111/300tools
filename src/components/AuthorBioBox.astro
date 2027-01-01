@@ -1,0 +1,198 @@
+---
+import type { AuthorProfile } from '../data/authors';
+
+interface Props {
+  author: AuthorProfile;
+  variant?: 'byline' | 'card';
+  publishedAt?: string;
+  publishedLabel?: string;
+  updatedLabel?: string;
+  readTime?: string;
+}
+
+const {
+  author,
+  variant = 'card',
+  publishedAt,
+  publishedLabel,
+  updatedLabel,
+  readTime,
+} = Astro.props;
+
+const initials = author.name
+  .split(' ')
+  .map((part) => part[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+{variant === 'byline' ? (
+  <div class="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-hairline text-[13px]">
+    <div class="flex flex-wrap items-center gap-3">
+      <a
+        href={author.href}
+        rel="author"
+        class="inline-flex items-center gap-2.5 group"
+      >
+        <span
+          aria-hidden="true"
+          class="inline-flex h-8 w-8 items-center justify-center bg-ink text-canvas text-xs font-bold tracking-tight"
+        >
+          {initials}
+        </span>
+        <span>
+          <span class="block font-bold text-ink group-hover:underline underline-offset-4 leading-tight">
+            {author.name}
+          </span>
+          <span class="block text-[11px] text-muted leading-tight">
+            {author.role}
+          </span>
+        </span>
+      </a>
+
+      {publishedLabel && publishedAt && (
+        <>
+          <span class="text-hairline hidden sm:inline" aria-hidden="true">|</span>
+          <div class="text-[12px] text-muted flex flex-wrap items-center gap-2">
+            <span>
+              Published <time datetime={publishedAt} class="text-ink font-medium">{publishedLabel}</time>
+            </span>
+            {updatedLabel && (
+              <>
+                <span aria-hidden="true">&middot;</span>
+                <span>Updated <span class="text-ink font-medium">{updatedLabel}</span></span>
+              </>
+            )}
+            {readTime && (
+              <>
+                <span aria-hidden="true">&middot;</span>
+                <span>{readTime}</span>
+              </>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+
+    <!-- Zero-Bloat Inline SVG Social Links -->
+    <div class="flex items-center gap-2">
+      <a
+        href={author.socials.linkedin}
+        target="_blank"
+        rel="noopener noreferrer me"
+        aria-label={`${author.name} on LinkedIn`}
+        class="inline-flex h-8 w-8 items-center justify-center border border-hairline text-ink hover:bg-ink hover:text-canvas hover:border-ink transition-colors"
+      >
+        <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+        </svg>
+      </a>
+      <a
+        href={author.socials.instagram}
+        target="_blank"
+        rel="noopener noreferrer me"
+        aria-label={`${author.name} on Instagram`}
+        class="inline-flex h-8 w-8 items-center justify-center border border-hairline text-ink hover:bg-ink hover:text-canvas hover:border-ink transition-colors"
+      >
+        <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+        </svg>
+      </a>
+      <a
+        href={author.socials.facebook}
+        target="_blank"
+        rel="noopener noreferrer me"
+        aria-label={`${author.name} on Facebook`}
+        class="inline-flex h-8 w-8 items-center justify-center border border-hairline text-ink hover:bg-ink hover:text-canvas hover:border-ink transition-colors"
+      >
+        <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+) : (
+  <aside
+    aria-label="About the Author"
+    class="mt-14 border border-ink bg-surface p-6 sm:p-8"
+  >
+    <div class="flex flex-col sm:flex-row sm:items-start gap-6">
+      <a
+        href={author.href}
+        rel="author"
+        aria-label={`View ${author.name}'s author profile`}
+        class="inline-flex h-16 w-16 shrink-0 items-center justify-center bg-ink text-canvas text-xl font-bold tracking-[-0.03em]"
+      >
+        {initials}
+      </a>
+
+      <div class="space-y-3 flex-1">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-muted">
+              Written &amp; Tested By
+            </p>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink">
+              <a href={author.href} rel="author" class="hover:underline underline-offset-4">
+                {author.name}
+              </a>
+            </h2>
+            <p class="text-[12px] font-medium text-muted">{author.role} &middot; 300Tools.app</p>
+          </div>
+          <a
+            href={author.href}
+            class="inline-flex items-center gap-1.5 border border-ink bg-canvas px-3.5 py-2 text-[12px] font-semibold text-ink hover:bg-ink hover:text-canvas transition-colors"
+          >
+            <span>All Posts &amp; Profile</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <p class="text-[14px] leading-relaxed text-muted">
+          {author.bio}
+        </p>
+
+        <div class="pt-1 flex flex-wrap items-center gap-2.5 text-[12px] font-medium">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted pr-1">Connect:</span>
+          <a
+            href={author.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label={`${author.name} on LinkedIn`}
+            class="inline-flex items-center gap-1.5 border border-hairline bg-canvas px-3 py-1.5 text-ink hover:border-ink hover:bg-ink hover:text-canvas transition-colors"
+          >
+            <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href={author.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label={`${author.name} on Instagram`}
+            class="inline-flex items-center gap-1.5 border border-hairline bg-canvas px-3 py-1.5 text-ink hover:border-ink hover:bg-ink hover:text-canvas transition-colors"
+          >
+            <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a
+            href={author.socials.facebook}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label={`${author.name} on Facebook`}
+            class="inline-flex items-center gap-1.5 border border-hairline bg-canvas px-3 py-1.5 text-ink hover:border-ink hover:bg-ink hover:text-canvas transition-colors"
+          >
+            <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+)}
