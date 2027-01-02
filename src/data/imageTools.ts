@@ -120,6 +120,17 @@ export const liveImageTools: ImageToolItem[] = [
       'Add custom text or transparent PNG/SVG logo watermarks to single photos or bulk folders locally with 9-point placement, diagonal tiling, and free ZIP export.',
     relatedSlugs: ['blur-redact-image', 'image-compressor', 'image-resizer'],
   },
+  {
+    slug: 'color-palette-picker',
+    index: '[11]',
+    name: 'Image Color Palette & HEX Picker',
+    shortName: 'Color Palette & HEX',
+    href: '/image-tools/color-palette-picker/',
+    tags: 'HEX / RGB / OKLCH · Loupe · Tailwind v4 · PNG Card',
+    description:
+      'Extract dominant color palettes and pick exact pixel HEX, RGB, HSL, OKLCH, and Tailwind CSS v4 tokens from any photo or screenshot locally.',
+    relatedSlugs: ['jpg-png-converter', 'image-watermark', 'image-resizer'],
+  },
 ];
 
 /**
@@ -172,13 +183,6 @@ export function getRelatedImageTools(currentSlug: string, count = 3): ImageToolI
 
 export const upcomingImageTools = [
   {
-    index: '[11]',
-    name: 'Image Color Palette & HEX Picker',
-    tags: 'Dominant Colors · Eyedropper · Tailwind CSS',
-    description:
-      'Extract dominant color palettes and copy exact HEX, RGB, and CSS variables from any photo or UI screenshot locally.',
-  },
-  {
     index: '[12]',
     name: 'Image to Base64 & Data URI Encoder',
     tags: 'CSS / HTML Embed · Instant Copy',
@@ -191,5 +195,12 @@ export const upcomingImageTools = [
     tags: 'Vector to Raster · 1x–4x Scale · Transparent PNG',
     description:
       'Render crisp SVG logos and icons into high-resolution PNG, JPG, or WebP assets at exact pixel dimensions locally.',
+  },
+  {
+    index: '[14]',
+    name: 'Favicon & App Icon Pack Generator',
+    tags: 'ICO · 16–512px PNG · Web Manifest ZIP',
+    description:
+      'Generate a complete multi-size favicon, Apple Touch Icon, and PWA icon ZIP bundle from one logo locally.',
   },
 ];

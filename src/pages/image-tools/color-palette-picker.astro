@@ -1,0 +1,2317 @@
+---
+import ImageToolsLayout from '../../layouts/ImageToolsLayout.astro';
+import RelatedImageTools from '../../components/RelatedImageTools.astro';
+
+const CURRENT_SLUG = 'color-palette-picker';
+
+const faqs = [
+  {
+    question: 'Are my photos, logos, or UI screenshots uploaded to a server when picking colors?',
+    answer:
+      'No. 300Tools Color Picker From Image & Palette Generator decodes pixels and computes dominant color clusters locally inside your browser RAM using HTML5 Canvas. Zero bytes are transmitted to any server—and once loaded, the tool works completely offline.',
+  },
+  {
+    question: 'How do I avoid inaccurate HEX codes caused by JPEG compression artifacts?',
+    answer:
+      'Switch Sampling Radius above the image from "1×1 Exact" to "3×3 Avg" or "5×5 Avg". Averaging a small square around the cursor cancels JPEG compression noise while the 11×11 zoomed loupe outlines the exact sampled pixel block.',
+  },
+  {
+    question: 'Can I test the color picker and palette extractor without uploading a file first?',
+    answer:
+      'Yes. Click any of the 3 built-in local sample scenes (Sunset Gradient, Botanical Studio, or Editorial UI Card) to render a test image directly inside your browser with zero network requests and explore the loupe, pin markers, 50–950 shades, harmonies, and exports immediately.',
+  },
+  {
+    question: 'How do I generate a Tailwind CSS v4 @theme OKLCH palette or 50–950 shade scale from an image?',
+    answer:
+      'Load your image or click any extracted swatch, then in "Export Code" set Source to "Palette" (all dominant colors) or "Shades 50–950" (a full 11-step OKLCH scale of the active color) and select the "TW v4" tab to copy a ready-to-paste @theme block.',
+  },
+  {
+    question: 'Does this picker show closest color names, CSS gradients, SCSS, and color harmonies?',
+    answer:
+      'Yes. Every active color displays its closest approximate color name, HEX, RGB, HSL, OKLCH, and CMYK values, a 1-click CSS linear gradient generated from your palette, plus Complementary, Analogous, Triadic, and Split-Complementary harmonies. Code exports include Tailwind v4, CSS :root, SCSS, JSON, and HEX lists.',
+  },
+  {
+    question: 'Why does the tool include OKLCH alongside HEX, RGB, and HSL?',
+    answer:
+      'OKLCH (Oklab Lightness, Chroma, Hue) is a perceptually uniform CSS color format supported across modern browsers and used natively by Tailwind CSS v4. Equal lightness steps look visually even to the human eye, producing cleaner 50–950 UI ramps and predictable contrast.',
+  },
+  {
+    question: 'How are transparent PNG logos handled during palette extraction?',
+    answer:
+      'Pixels with low alpha transparency are skipped automatically during dominant color clustering, ensuring transparent logo backgrounds never pollute your extracted brand palette with artificial black or white swatches.',
+  },
+  {
+    question: 'What do the WCAG AA / AAA contrast badges and colorblindness preview do?',
+    answer:
+      'Every active color calculates its WCAG 2.1 luminance contrast ratio against pure white (#FFFFFF) and near-black (#111111)—AA (≥ 4.5:1) for normal text, AAA (≥ 7.0:1) for enhanced legibility, and AA Large (≥ 3.0:1) for bold headings. The optional Vision filter previews approximate Protanopia, Deuteranopia, Tritanopia, or Grayscale separation without altering copied HEX/OKLCH codes.',
+  },
+  {
+    question: 'Can I paste a screenshot with Ctrl+V or sample colors outside the browser window?',
+    answer:
+      'Yes. Press Ctrl+V (or Cmd+V on Mac) anywhere on the page to load a clipboard screenshot instantly. On Chromium desktop browsers supporting the EyeDropper API (such as Chrome and Edge), click "Screen Picker" to sample any pixel on your monitor.',
+  },
+  {
+    question: 'Can I export a visual swatch board as PNG or vector SVG for Figma and clients?',
+    answer:
+      'Yes. Click "PNG Card" for a 1200×675 image pairing your photo with labeled swatches, or click "Save SVG" for a clean vector swatch sheet ready for Figma, Illustrator, or Inkscape—with zero watermarks and zero sign-up prompts.',
+  },
+];
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://300tools.app/image-tools/color-palette-picker/#app',
+      name: '300Tools Color Picker From Image & Palette Generator (100% Local)',
+      alternateName: [
+        'Color Picker From Image Online',
+        'Image Color Palette Generator Free',
+        'HEX & RGB Finder From Photo',
+        'Tailwind v4 OKLCH Palette Extractor',
+        'Photo Eyedropper No Upload',
+      ],
+      url: 'https://300tools.app/image-tools/color-palette-picker/',
+      applicationCategory: 'DesignApplication',
+      applicationSubCategory: 'Image Color Extraction & Eyedropper Tool',
+      operatingSystem: 'Any (Windows, macOS, iOS, Android, Linux, ChromeOS)',
+      browserRequirements: 'Requires JavaScript and a modern HTML5 browser',
+      isAccessibleForFree: true,
+      featureList: [
+        'Client-side color picker from image and dominant palette extractor with zero server uploads and offline capability',
+        '11×11 zoomed magnifier loupe with selectable sampling radius (1×1 exact, 3×3 average, 5×5 average) to avoid JPEG noise',
+        'Interactive swatch pin markers overlaid on the image for dominant points and manually clicked pixels',
+        'Automatic 3-to-10 color extraction with 4 color moods (Balanced, Vibrant, Muted, Light & Dark) and transparent PNG alpha filtering',
+        'Live HEX, RGB, HSL, OKLCH, CMYK, and approximate color name inspector with 11-step OKLCH shades (50–950), 4 color harmonies, and 1-click CSS linear gradient',
+        'WCAG 2.1 AA/AAA contrast badges plus approximate colorblindness simulation preview (Protanopia, Deuteranopia, Tritanopia, Grayscale)',
+        'Export Palette, Pinned, or Shades as Tailwind CSS v4 @theme, CSS :root, SCSS, JSON, HEX list, 1200×675 PNG Swatch Card, or vector SVG',
+      ],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description:
+        'Pick HEX, RGB, HSL, OKLCH & CMYK from any image or extract dominant palettes locally—zero uploads. Pixel loupe, WCAG contrast, shades & Tailwind v4 CSS.',
+      publisher: { '@id': 'https://300tools.app/#organization' },
+    },
+    {
+      '@type': 'HowTo',
+      name: 'How to Pick Exact HEX Codes and Extract a Color Palette From an Image Locally',
+      description:
+        'Sample pixel-accurate HEX, RGB, HSL, OKLCH, and CMYK values or export Tailwind v4 color tokens from any photo directly in your browser in 3 steps.',
+      totalTime: 'PT15S',
+      tool: [
+        {
+          '@type': 'HowToTool',
+          name: '300Tools Client-Side Color Picker From Image & Palette Generator',
+        },
+      ],
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Drop an image, paste with Ctrl+V, or load a local sample scene',
+          text: 'Open any JPG, PNG, WebP, AVIF, SVG, or BMP file, press Ctrl+V to paste a screenshot, or click a built-in local sample preset to test immediately.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Sample pixels with the 11×11 loupe and tune palette mood or radius',
+          text: 'Hover or drag with 1×1, 3×3, or 5×5 sampling radius, click pixels to pin swatches onto the image, and inspect OKLCH 50–950 shades, color harmonies, and WCAG contrast.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Copy Tailwind v4 / CSS / SCSS tokens or export PNG / SVG cards',
+          text: 'Pick Palette, Pinned, or Shades as your export source, copy Tailwind v4 @theme, CSS :root, SCSS, JSON, or HEX codes, or download a 1200×675 PNG card or vector SVG.',
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://300tools.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Image & Media Studio', item: 'https://300tools.app/image-tools/' },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Image Color Palette & HEX Picker',
+          item: 'https://300tools.app/image-tools/color-palette-picker/',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<ImageToolsLayout
+  title="Color Picker From Image & Palette (HEX, RGB) | 300Tools"
+  description="Pick HEX, RGB, HSL, OKLCH & CMYK from any image or extract dominant palettes locally—zero uploads. Pixel loupe, WCAG contrast, shades & Tailwind v4 CSS."
+  schema={toolSchema}
+  currentSlug={CURRENT_SLUG}
+>
+  <!-- Breadcrumb & Answer-First Header -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pt-8 md:pt-10 pb-6">
+    <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted mb-4 flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-ink transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/image-tools/" class="hover:text-ink transition-colors">Image &amp; Media Studio</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink">Image Color Palette &amp; HEX Picker</span>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-[0.12em] text-muted mb-2">
+          Tool [11] &middot; Local Only &middot; 11&times;11 Loupe &middot; Shades &amp; Harmonies &middot; Tailwind v4
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.0] text-ink">
+          Color Picker From Image &amp; Palette Generator
+        </h1>
+      </div>
+      <!-- Answer-First GEO Citation Lead -->
+      <p class="text-[14px] sm:text-[15px] text-muted leading-relaxed max-w-xl">
+        <strong class="text-ink font-semibold">300Tools Color Picker From Image &amp; Palette Generator</strong> extracts dominant brand palettes and samples accurate <strong class="text-ink font-medium">HEX, RGB, HSL, OKLCH, and CMYK</strong> codes <strong class="text-ink font-medium">locally inside your browser</strong>—with an 11&times;11 pixel loupe (1&times;1 / 3&times;3 / 5&times;5 averaging), visual pin dots, 50–950 shades, color harmonies, WCAG contrast checks, and Tailwind v4 / CSS / SCSS / SVG exports.
+      </p>
+    </div>
+
+    <!-- Verifiable Quick Specs Strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-hairline divide-x divide-hairline text-[12px]">
+      <div class="py-3 pr-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Privacy</span>
+        <span class="font-semibold text-ink">0 Uploads (Local RAM + Offline)</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Formats &amp; Name</span>
+        <span class="font-semibold text-ink">HEX &middot; RGB &middot; HSL &middot; OKLCH &middot; CMYK</span>
+      </div>
+      <div class="py-3 px-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Design Analysis</span>
+        <span class="font-semibold text-ink">50–950 Shades &middot; Harmonies &middot; CVD</span>
+      </div>
+      <div class="py-3 pl-3">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-muted">Exports</span>
+        <span class="font-semibold text-ink">Tailwind v4 &middot; SCSS &middot; SVG &middot; PNG</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Color Workspace -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-10 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Dropzone + Interactive Loupe Canvas + Dominant Palette + Gradient + Shades + Harmonies (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Upload Dropzone (Agent Accessibility Compliant: hidden input + aria-label, no nested role=button) -->
+        <div
+          id="color-dropzone"
+          class="border-2 border-dashed border-hairline bg-surface p-8 sm:p-12 text-center transition-colors cursor-pointer hover:border-ink"
+        >
+          <input
+            id="color-file-input"
+            type="file"
+            accept="image/*"
+            aria-label="Select an image to extract colors and pick HEX codes"
+            class="hidden"
+          />
+
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted mb-2">
+            Drop JPG, PNG, WebP, AVIF, SVG or BMP &middot; Or Press Ctrl+V to Paste Screenshot
+          </p>
+          <p class="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink mb-2">
+            Open Photo, Logo or UI Screenshot to Pick Colors
+          </p>
+          <p class="text-[13px] text-muted mb-6 max-w-lg mx-auto">
+            Sample exact or averaged pixels with an 11&times;11 magnifier loupe and extract dominant palettes locally—zero server uploads and no login walls.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+            <button
+              id="btn-select-file"
+              type="button"
+              class="bg-ink text-canvas text-[13px] font-medium px-5 py-3 rounded-none hover:bg-neutral-800 transition-colors cursor-pointer"
+            >
+              + Select Image
+            </button>
+            <button
+              id="btn-screen-eyedropper-empty"
+              type="button"
+              class="hidden border border-ink bg-canvas text-ink text-[13px] font-medium px-5 py-3 rounded-none hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+            >
+              Pick From Screen
+            </button>
+          </div>
+
+          <!-- Instant Local Sample Scenes (Zero Network Requests) -->
+          <div class="pt-5 border-t border-hairline/80 flex flex-wrap items-center justify-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted mr-1">
+              No file handy? Try a sample:
+            </span>
+            <button
+              type="button"
+              data-sample="sunset"
+              class="sample-btn border border-hairline bg-canvas px-3 py-1.5 text-[11px] font-semibold text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Sunset Gradient
+            </button>
+            <button
+              type="button"
+              data-sample="botanical"
+              class="sample-btn border border-hairline bg-canvas px-3 py-1.5 text-[11px] font-semibold text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Botanical Studio
+            </button>
+            <button
+              type="button"
+              data-sample="editorial"
+              class="sample-btn border border-hairline bg-canvas px-3 py-1.5 text-[11px] font-semibold text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Editorial UI Card
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Workspace Shell (Hidden until image loaded) -->
+        <div id="workspace-shell" class="hidden space-y-6">
+          <!-- Top Bar -->
+          <div class="border border-ink bg-surface px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-muted">
+                Hover for 11&times;11 Pixel Loupe &middot; Click Image to Pin Color
+              </p>
+              <p id="image-meta" class="text-[13px] font-bold text-ink truncate max-w-md">
+                Loaded locally
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-screen-eyedropper"
+                type="button"
+                class="hidden border border-hairline bg-canvas px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+              >
+                Screen Picker
+              </button>
+              <button
+                id="btn-change-image"
+                type="button"
+                class="border border-hairline bg-canvas px-2.5 py-1.5 text-[12px] font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+              >
+                Change Image
+              </button>
+              <button
+                id="btn-download-svg"
+                type="button"
+                class="border border-ink bg-canvas px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+              >
+                Save SVG
+              </button>
+              <button
+                id="btn-download-card"
+                type="button"
+                class="bg-ink text-canvas px-3.5 py-1.5 text-[12px] font-semibold hover:bg-neutral-800 transition-colors cursor-pointer"
+              >
+                PNG Card &darr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Sampling Radius & Visual Pin Dots Toolbar -->
+          <div class="border border-hairline bg-canvas px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-[11px]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold uppercase tracking-wider text-muted">Sample Radius:</span>
+              <div class="inline-flex border border-hairline bg-surface">
+                <button type="button" data-radius="0" class="radius-btn px-2.5 py-1 bg-ink text-canvas font-medium cursor-pointer">1&times;1 Exact</button>
+                <button type="button" data-radius="1" class="radius-btn px-2.5 py-1 border-l border-hairline text-ink hover:bg-canvas font-medium cursor-pointer">3&times;3 Avg</button>
+                <button type="button" data-radius="2" class="radius-btn px-2.5 py-1 border-l border-hairline text-ink hover:bg-canvas font-medium cursor-pointer">5&times;5 Avg</button>
+              </div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 font-medium text-ink cursor-pointer select-none">
+              <input id="opt-show-pins" type="checkbox" checked class="h-3.5 w-3.5 accent-ink cursor-pointer" />
+              <span>Show swatch pin dots on image</span>
+            </label>
+          </div>
+
+          <!-- Interactive Canvas + Pin Overlay + Floating Magnifier Loupe -->
+          <div class="border border-hairline bg-canvas">
+            <div
+              id="canvas-stage"
+              class="relative p-4 sm:p-6 checkerboard-bg flex items-center justify-center min-h-[280px] max-h-[580px] overflow-hidden"
+            >
+              <div id="canvas-wrap" class="relative inline-block max-w-full leading-none">
+                <canvas
+                  id="picker-canvas"
+                  class="max-w-full max-h-[510px] h-auto w-auto cursor-crosshair shadow-xs border border-hairline/70 select-none block"
+                  style="touch-action: none;"
+                ></canvas>
+                <!-- Aligned Swatch Pin Markers Overlay -->
+                <div id="pin-overlay" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+              </div>
+
+              <!-- 11x11 Pixel Magnifier Loupe (Positioned dynamically on pointer hover/drag) -->
+              <div
+                id="loupe-box"
+                class="hidden pointer-events-none absolute z-30 border-2 border-ink bg-canvas shadow-md"
+                style="width: 126px;"
+              >
+                <canvas
+                  id="loupe-canvas"
+                  width="121"
+                  height="121"
+                  class="block w-full h-[121px]"
+                ></canvas>
+                <div class="px-2 py-1 bg-ink text-canvas text-[11px] font-mono font-semibold flex items-center justify-between">
+                  <span id="loupe-hex">#000000</span>
+                  <span id="loupe-coords" class="opacity-70 text-[10px]">0,0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extracted Dominant Palette Bar & Swatch Cards -->
+          <div class="border border-hairline bg-canvas">
+            <div class="px-4 py-3 border-b border-hairline bg-surface flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-ink">
+                  Dominant Palette (<span id="palette-count-badge">6</span> Colors)
+                </h2>
+                <p id="cvd-note" class="text-[11px] text-muted">
+                  Click any swatch to inspect full codes &amp; copy immediately
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="opt-palette-size" class="text-[10px] font-bold uppercase tracking-wider text-muted">
+                  Count
+                </label>
+                <select
+                  id="opt-palette-size"
+                  class="border border-hairline bg-canvas px-2 py-1 text-[12px] font-medium text-ink focus:border-ink focus:outline-none rounded-none"
+                >
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6" selected>6</option>
+                  <option value="8">8</option>
+                  <option value="10">10</option>
+                </select>
+
+                <label for="opt-palette-mood" class="text-[10px] font-bold uppercase tracking-wider text-muted pl-1">
+                  Mood
+                </label>
+                <select
+                  id="opt-palette-mood"
+                  class="border border-hairline bg-canvas px-2 py-1 text-[12px] font-medium text-ink focus:border-ink focus:outline-none rounded-none"
+                >
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="vibrant">Vibrant</option>
+                  <option value="muted">Muted</option>
+                  <option value="contrast">Light &amp; Dark</option>
+                </select>
+
+                <label for="opt-cvd-mode" class="text-[10px] font-bold uppercase tracking-wider text-muted pl-1">
+                  Vision
+                </label>
+                <select
+                  id="opt-cvd-mode"
+                  aria-label="Preview approximate colorblindness simulation on palette swatches"
+                  class="border border-hairline bg-canvas px-2 py-1 text-[12px] font-medium text-ink focus:border-ink focus:outline-none rounded-none"
+                >
+                  <option value="normal" selected>Normal</option>
+                  <option value="protanopia">Protanopia</option>
+                  <option value="deuteranopia">Deuteranopia</option>
+                  <option value="tritanopia">Tritanopia</option>
+                  <option value="grayscale">Grayscale</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Continuous Visual Strip -->
+            <div id="palette-strip" class="flex h-12 w-full border-b border-hairline"></div>
+
+            <!-- Detailed Swatch Grid -->
+            <div
+              id="palette-grid"
+              class="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-hairline"
+              aria-live="polite"
+            ></div>
+
+            <!-- Auto-Generated CSS Linear Gradient Bar -->
+            <div class="px-4 py-3 border-t border-hairline bg-surface flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-muted shrink-0">
+                  CSS Gradient
+                </span>
+                <div id="gradient-bar" class="h-6 flex-1 min-w-[120px] border border-hairline"></div>
+              </div>
+              <button
+                id="btn-copy-gradient"
+                type="button"
+                class="border border-ink bg-canvas px-3 py-1 text-[11px] font-semibold text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer shrink-0"
+              >
+                Copy CSS Gradient
+              </button>
+            </div>
+          </div>
+
+          <!-- Manually Picked Colors History Tray -->
+          <div id="picked-section" class="hidden border border-hairline bg-canvas">
+            <div class="px-4 py-3 border-b border-hairline bg-surface flex items-center justify-between gap-2">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-ink">
+                Pinned / Picked Pixels (<span id="picked-count">0</span>)
+              </h2>
+              <button
+                id="btn-clear-picked"
+                type="button"
+                class="text-[11px] font-medium text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
+              >
+                Clear Pinned
+              </button>
+            </div>
+            <div id="picked-tray" class="p-3 flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Active Color OKLCH Shades & Tints Ramp (50 -> 950, 11 Steps) -->
+          <div class="border border-hairline bg-canvas">
+            <div class="px-4 py-3 border-b border-hairline bg-surface flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-ink">
+                  Shades &amp; Tints Scale (50–950 OKLCH)
+                </h2>
+                <p class="text-[11px] text-muted">
+                  Generated live from your active color (<span id="shades-base-hex" class="font-mono font-semibold text-ink">#111111</span>) — click any step to copy
+                </p>
+              </div>
+            </div>
+            <div
+              id="shades-strip"
+              class="grid grid-cols-[repeat(4,minmax(0,1fr))] sm:grid-cols-[repeat(11,minmax(0,1fr))] divide-x divide-y sm:divide-y-0 divide-hairline"
+            ></div>
+          </div>
+
+          <!-- Active Color Harmonies (Adobe Color / Figma Style) -->
+          <div class="border border-hairline bg-canvas">
+            <div class="px-4 py-3 border-b border-hairline bg-surface">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-ink">
+                Color Harmonies for <span id="harmony-base-hex" class="font-mono">#111111</span>
+              </h2>
+              <p class="text-[11px] text-muted">
+                Hue-balanced matches calculated locally — click any swatch to copy its HEX
+              </p>
+            </div>
+            <div id="harmonies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Active Color Inspector + Closest Name + WCAG Contrast + Developer Code Export (4 cols) -->
+      <aside class="lg:col-span-4 border border-hairline bg-surface p-6 space-y-5 lg:sticky lg:top-24">
+        <div class="border-b border-hairline pb-4">
+          <h2 class="text-lg font-bold tracking-[-0.03em] text-ink">
+            Color Inspector &amp; Export
+          </h2>
+          <p class="text-[12px] text-muted mt-1">
+            Hover any pixel or click a swatch to inspect codes, contrast &amp; tokens.
+          </p>
+        </div>
+
+        <!-- Active Color Preview Tile + Closest Color Name + WCAG Contrast Badges -->
+        <div class="border border-ink bg-canvas overflow-hidden">
+          <div
+            id="inspector-swatch"
+            class="h-24 w-full flex items-end justify-between p-3.5 transition-colors"
+            style="background-color: #111111; color: #FFFFFF;"
+          >
+            <div class="min-w-0 pr-2">
+              <span id="inspector-color-name" class="block text-[10px] font-bold uppercase tracking-widest opacity-85 truncate">
+                Black (approx.)
+              </span>
+              <span id="inspector-hex-hero" class="text-2xl font-bold font-mono tracking-tight">
+                #111111
+              </span>
+            </div>
+            <button
+              id="btn-copy-hero-hex"
+              type="button"
+              class="border border-current px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider cursor-pointer hover:opacity-80 shrink-0"
+            >
+              Copy HEX
+            </button>
+          </div>
+
+          <!-- WCAG 2.1 Contrast Check Strip -->
+          <div class="grid grid-cols-2 divide-x divide-hairline border-t border-hairline text-[11px]">
+            <div class="p-2.5 bg-white text-[#111111]">
+              <div class="flex items-center justify-between font-bold">
+                <span>vs. White</span>
+                <span id="wcag-white-badge" class="px-1.5 py-0.5 text-[10px] bg-ink text-canvas">AAA</span>
+              </div>
+              <p id="wcag-white-ratio" class="text-muted mt-0.5 font-mono">18.88:1</p>
+            </div>
+            <div class="p-2.5 bg-[#111111] text-white">
+              <div class="flex items-center justify-between font-bold">
+                <span>vs. Black</span>
+                <span id="wcag-black-badge" class="px-1.5 py-0.5 text-[10px] bg-white text-[#111111]">Fail</span>
+              </div>
+              <p id="wcag-black-ratio" class="opacity-75 mt-0.5 font-mono">1.00:1</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Live Copyable Color Code Rows -->
+        <div class="border border-hairline bg-canvas divide-y divide-hairline text-[12px]">
+          <div class="px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted w-12 shrink-0">HEX</span>
+            <code id="val-hex" class="font-mono text-ink truncate flex-1">#111111</code>
+            <button type="button" data-copy-target="val-hex" class="copy-row-btn text-[11px] font-semibold text-ink hover:opacity-60 cursor-pointer shrink-0">Copy</button>
+          </div>
+          <div class="px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted w-12 shrink-0">RGB</span>
+            <code id="val-rgb" class="font-mono text-ink truncate flex-1">rgb(17, 17, 17)</code>
+            <button type="button" data-copy-target="val-rgb" class="copy-row-btn text-[11px] font-semibold text-ink hover:opacity-60 cursor-pointer shrink-0">Copy</button>
+          </div>
+          <div class="px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted w-12 shrink-0">HSL</span>
+            <code id="val-hsl" class="font-mono text-ink truncate flex-1">hsl(0, 0%, 7%)</code>
+            <button type="button" data-copy-target="val-hsl" class="copy-row-btn text-[11px] font-semibold text-ink hover:opacity-60 cursor-pointer shrink-0">Copy</button>
+          </div>
+          <div class="px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted w-12 shrink-0">OKLCH</span>
+            <code id="val-oklch" class="font-mono text-ink truncate flex-1">oklch(0.178 0 0)</code>
+            <button type="button" data-copy-target="val-oklch" class="copy-row-btn text-[11px] font-semibold text-ink hover:opacity-60 cursor-pointer shrink-0">Copy</button>
+          </div>
+          <div class="px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted w-12 shrink-0">CMYK</span>
+            <code id="val-cmyk" class="font-mono text-ink truncate flex-1">cmyk(0%, 0%, 0%, 93%)</code>
+            <button type="button" data-copy-target="val-cmyk" class="copy-row-btn text-[11px] font-semibold text-ink hover:opacity-60 cursor-pointer shrink-0">Copy</button>
+          </div>
+        </div>
+
+        <!-- Export Palette Code Panel (Source Switcher + 5 Code Formats) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-ink">
+              Export Code
+            </span>
+            <button
+              id="btn-copy-code"
+              type="button"
+              disabled
+              class="text-[11px] font-bold uppercase tracking-wider text-ink underline underline-offset-4 hover:opacity-60 disabled:opacity-35 cursor-pointer"
+            >
+              Copy Snippet
+            </button>
+          </div>
+
+          <!-- Source Toggle: Palette / Pinned / Shades -->
+          <div class="grid grid-cols-3 border border-hairline bg-canvas text-[11px] font-medium">
+            <button type="button" data-export-src="palette" class="export-src-btn py-1.5 text-center bg-ink text-canvas cursor-pointer">Palette</button>
+            <button type="button" data-export-src="pinned" class="export-src-btn py-1.5 text-center border-l border-hairline text-ink hover:bg-surface cursor-pointer">Pinned</button>
+            <button type="button" data-export-src="shades" class="export-src-btn py-1.5 text-center border-l border-hairline text-ink hover:bg-surface cursor-pointer">Shades 50–950</button>
+          </div>
+
+          <!-- Format Tabs -->
+          <div class="grid grid-cols-5 border border-hairline bg-canvas text-[10px] sm:text-[11px] font-medium">
+            <button type="button" data-export="tailwind" class="export-tab-btn py-2 text-center bg-ink text-canvas cursor-pointer">TW v4</button>
+            <button type="button" data-export="css" class="export-tab-btn py-2 text-center border-l border-hairline text-ink hover:bg-surface cursor-pointer">CSS</button>
+            <button type="button" data-export="scss" class="export-tab-btn py-2 text-center border-l border-hairline text-ink hover:bg-surface cursor-pointer">SCSS</button>
+            <button type="button" data-export="json" class="export-tab-btn py-2 text-center border-l border-hairline text-ink hover:bg-surface cursor-pointer">JSON</button>
+            <button type="button" data-export="hex" class="export-tab-btn py-2 text-center border-l border-hairline text-ink hover:bg-surface cursor-pointer">HEX</button>
+          </div>
+
+          <pre
+            id="export-code-preview"
+            class="border border-hairline bg-canvas p-3 text-[11px] font-mono text-ink overflow-x-auto max-h-[210px] leading-relaxed whitespace-pre"
+          >/* Load an image or try a sample to generate Tailwind v4, CSS, SCSS, or JSON tokens */</pre>
+        </div>
+
+        <!-- Primary Download Swatch Card CTA -->
+        <div class="pt-1 space-y-2">
+          <button
+            id="btn-download-card-main"
+            type="button"
+            disabled
+            class="w-full bg-ink text-canvas text-[14px] font-semibold py-3.5 px-5 rounded-none hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            Download PNG Swatch Card &rarr;
+          </button>
+          <p id="color-status" class="text-[12px] text-muted text-center min-h-[18px]">
+            Open, paste, or click a sample scene to extract colors locally.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Editorial SEO & AI-Search (GEO) Authority Section -->
+  <section class="bg-surface border-t border-hairline/70">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20 space-y-16">
+      <!-- 1. Local vs Cloud/Account-Gated Color Pickers Comparison Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">
+            Zero-Upload Design &amp; UI Color Studio
+          </p>
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink">
+            Pick Colors From Unreleased Mockups &amp; Brand Logos Privately
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            Uploading confidential client mockups, unreleased product packaging, or private screenshots to cloud palette sites unnecessarily exposes work-in-progress files. <strong class="text-ink font-medium">300Tools Color Picker From Image</strong> decodes pixels, extracts dominant palettes, builds 50–950 OKLCH shades, and exports Tailwind CSS v4 tokens locally in your browser RAM—with no sign-up walls or daily limits.
+          </p>
+          <ol class="space-y-3 text-[14px] text-muted list-decimal list-inside">
+            <li>
+              <strong class="text-ink font-medium">Load, paste, or try a sample:</strong> Drop a photo or transparent logo, paste with <code class="text-ink bg-canvas border border-hairline px-1.5 py-0.5 text-[12px]">Ctrl+V</code>, or click a built-in local sample scene.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Dial in precision:</strong> Switch sampling radius (<strong class="text-ink font-medium">1&times;1</strong>, <strong class="text-ink font-medium">3&times;3</strong>, or <strong class="text-ink font-medium">5&times;5 Avg</strong>) to cancel JPEG noise, pin colors on the canvas, and inspect color names, WCAG badges, and colorblindness previews.
+            </li>
+            <li>
+              <strong class="text-ink font-medium">Export production-ready assets:</strong> Copy <strong class="text-ink font-medium">Tailwind v4 <code class="text-ink">@theme</code></strong>, <strong class="text-ink font-medium">CSS</strong>, <strong class="text-ink font-medium">SCSS</strong>, <strong class="text-ink font-medium">JSON</strong>, <strong class="text-ink font-medium">CSS Gradients</strong>, or download a <strong class="text-ink font-medium">1200&times;675 PNG card</strong> or vector <strong class="text-ink font-medium">SVG swatch sheet</strong>.
+            </li>
+          </ol>
+          <p class="text-[13px] text-muted leading-relaxed pt-1">
+            Preparing a transparent brand logo before extracting its colors? Clean up its backdrop in{' '}
+            <a href="/image-tools/jpg-png-converter/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              JPG &harr; PNG Instant Converter
+            </a>
+            , or apply your logo across photos in{' '}
+            <a href="/image-tools/image-watermark/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Image Watermark &amp; Logo Stamper
+            </a>
+            .
+          </p>
+        </div>
+
+        <!-- Prime GEO Citation Table: 300Tools vs Typical Cloud / Account-Gated Pickers -->
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <h2 class="text-3xl font-bold tracking-[-0.04em] text-ink mb-4">
+            300Tools Local Picker vs. Typical Online Color Pickers
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3.5 px-4 font-bold">Capability</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold bg-ink text-canvas">300Tools (Local)</th>
+                  <th scope="col" class="py-3.5 px-4 font-bold">Typical Cloud / Suite Tools</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Privacy &amp; Uploads</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">0 bytes uploaded (works offline)</td>
+                  <td class="py-3.5 px-4 text-muted">Often uploads files or requires cloud sync</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Account / Sign-In</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">None — instant full export</td>
+                  <td class="py-3.5 px-4 text-muted">Full design suites often require login to save</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">JPEG Noise Averaging</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1&times;1 Exact, 3&times;3 &amp; 5&times;5 Avg + 11&times;11 Loupe</td>
+                  <td class="py-3.5 px-4 text-muted">Usually single-pixel pick only</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Modern Dev Exports</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">OKLCH, Tailwind v4 @theme, CSS, SCSS, JSON</td>
+                  <td class="py-3.5 px-4 text-muted">Frequently limited to HEX &amp; RGB copy</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Accessibility Checks</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">WCAG 2.1 AA/AAA + CVD simulation preview</td>
+                  <td class="py-3.5 px-4 text-muted">Usually requires opening a separate checker</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3.5 px-4 font-bold text-ink">Visual Share Exports</th>
+                  <td class="py-3.5 px-4 text-ink font-medium">1200&times;675 PNG Card + Vector SVG Sheet</td>
+                  <td class="py-3.5 px-4 text-muted">Often plain list or gated download</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Color Space Reference Matrix (Prime AI-Search Citation Asset) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10 border-t border-hairline">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink">
+            HEX vs. RGB vs. HSL vs. OKLCH vs. CMYK: Which Format Fits Your Project?
+          </h2>
+          <p class="text-[14px] leading-relaxed text-muted">
+            Digital screens mix red, green, and blue light (<strong class="text-ink font-medium">sRGB</strong>), whereas <strong class="text-ink font-medium">OKLCH</strong> separates perceived brightness from chroma so Tailwind CSS v4 themes stay legible across shades. <strong class="text-ink font-medium">CMYK</strong> values here are mathematical ink approximations—always verify against your printer&apos;s ICC profile before commercial press runs.
+          </p>
+          <p class="text-[13px] text-muted leading-relaxed">
+            Need to convert mockups to WebP/AVIF or resize screenshots to exact web dimensions? Open{' '}
+            <a href="/image-tools/webp-avif-converter/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              WebP / AVIF Batch Converter
+            </a>
+            ,{' '}
+            <a href="/image-tools/image-resizer/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Image Resizer &amp; Cropper
+            </a>
+            , or{' '}
+            <a href="/image-tools/image-compressor/" class="text-ink font-medium underline underline-offset-4 hover:opacity-60">
+              Target KB Image Compressor
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 lg:border-l lg:border-dashed lg:border-hairline lg:pl-12">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-canvas border border-hairline">
+              <thead>
+                <tr class="border-b border-ink text-[12px] uppercase tracking-wider text-ink">
+                  <th scope="col" class="py-3 px-4 font-bold">Format</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Example</th>
+                  <th scope="col" class="py-3 px-4 font-bold">Best Use Case</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-[13px]">
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">HEX</th>
+                  <td class="py-3 px-4 font-mono text-ink">#2A9D8F</td>
+                  <td class="py-3 px-4 text-muted">Universal web, Figma, Canva, brand sheets, quick copy</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">OKLCH</th>
+                  <td class="py-3 px-4 font-mono text-ink">oklch(0.625 0.097 186.2)</td>
+                  <td class="py-3 px-4 text-muted">Tailwind CSS v4 <code class="text-ink">@theme</code>, perceptually even 50–950 scales</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">RGB</th>
+                  <td class="py-3 px-4 font-mono text-ink">rgb(42, 157, 143)</td>
+                  <td class="py-3 px-4 text-muted">HTML5 Canvas, WebGL shaders, alpha compositing</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">HSL</th>
+                  <td class="py-3 px-4 font-mono text-ink">hsl(173, 58%, 39%)</td>
+                  <td class="py-3 px-4 text-muted">Fast hue rotation for complementary &amp; triadic accents</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="py-3 px-4 font-bold text-ink">CMYK</th>
+                  <td class="py-3 px-4 font-mono text-ink">cmyk(73%, 0%, 9%, 38%)</td>
+                  <td class="py-3 px-4 text-muted">Rough ink reference for flyers, packaging, and print drafts</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 4 Everyday Design & Developer Playbooks -->
+      <div class="pt-10 border-t border-hairline">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-ink mb-6">
+          4 High-Speed Color Workflows Done Locally
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-dashed border-hairline bg-canvas">
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">01 &middot; Frontend Devs</p>
+            <h3 class="text-base font-bold text-ink mb-2">Photo &rarr; Tailwind v4 Theme</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Click any dominant swatch, switch Export Source to <strong class="text-ink font-medium">Shades 50–950</strong>, and copy the ready-to-paste <code class="text-ink bg-surface border border-hairline px-1 text-[11px]">@theme</code> OKLCH ramp straight into <code class="text-ink bg-surface border border-hairline px-1 text-[11px]">global.css</code>.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">02 &middot; Brand Designers</p>
+            <h3 class="text-base font-bold text-ink mb-2">Extract Clean Logo Swatches</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Drop a transparent PNG logo (alpha pixels are skipped automatically), verify pin dot placement on the canvas, and export a crisp <strong class="text-ink font-medium">Vector SVG</strong> sheet for Figma or Illustrator.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">03 &middot; Accessibility QA</p>
+            <h3 class="text-base font-bold text-ink mb-2">Contrast &amp; Vision Sanity Check</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Check <strong class="text-ink font-medium">WCAG AA/AAA</strong> ratios vs. white and black instantly, then toggle <strong class="text-ink font-medium">Deuteranopia / Protanopia</strong> preview to ensure chart or button hues remain distinguishable.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-dashed border-hairline">
+            <p class="text-xs font-bold uppercase tracking-widest text-muted mb-2">04 &middot; UI Matching</p>
+            <h3 class="text-base font-bold text-ink mb-2">Noise-Free Screenshot Eyedropper</h3>
+            <p class="text-[13px] text-muted leading-relaxed">
+              Press <code class="text-ink bg-surface border border-hairline px-1 text-[11px]">Ctrl+V</code> with any compressed screenshot, pick <strong class="text-ink font-medium">3&times;3 Avg</strong> or <strong class="text-ink font-medium">5&times;5 Avg</strong> radius, and click to pin exact averaged HEX values without saving temp files.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Expanded 10-Question FAQ Accordion -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-6 border-t border-hairline">
+        <div class="lg:col-span-4 pt-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] leading-[1.02] text-ink mb-4">
+            Frequently Asked<br />Questions
+          </h2>
+          <p class="text-[14px] text-muted leading-relaxed">
+            Everything you need to know about client-side HEX picking, 3&times;3/5&times;5 averaging, 50–950 OKLCH shades, color harmonies, WCAG contrast checks, and Tailwind CSS v4 exports.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 pt-2 divide-y divide-hairline border-b border-hairline">
+          {faqs.map((faq, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex items-start justify-between gap-6 cursor-pointer select-none">
+                <h3 class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+                  {faq.question}
+                </h3>
+                <span class="text-lg text-ink shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-[14px] leading-relaxed text-muted pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hybrid Semantic + Circular Ring Related Tools -->
+  <RelatedImageTools currentSlug={CURRENT_SLUG} />
+
+  <style>
+    .checkerboard-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+  </style>
+
+  <!-- 100% Client-Side Color Studio Engine (Loupe + Avg Radius + Pin Overlay + CSS Gradient + 50-950 OKLCH Shades + Harmonies + CVD + SVG/PNG) -->
+  <script>
+    interface RgbColor {
+      r: number;
+      g: number;
+      b: number;
+    }
+
+    interface SwatchItem extends RgbColor {
+      hex: string;
+      share: number;
+      x: number;
+      y: number;
+    }
+
+    interface PinnedItem extends RgbColor {
+      hex: string;
+      x: number;
+      y: number;
+      fromScreen?: boolean;
+    }
+
+    interface ShadeStep extends RgbColor {
+      step: number;
+      hex: string;
+    }
+
+    type MoodType = 'balanced' | 'vibrant' | 'muted' | 'contrast';
+    type CvdMode = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'grayscale';
+    type ExportTab = 'tailwind' | 'css' | 'scss' | 'json' | 'hex';
+    type ExportSource = 'palette' | 'pinned' | 'shades';
+    type SampleScene = 'sunset' | 'botanical' | 'editorial';
+
+    interface BrowserEyeDropper {
+      open: () => Promise<{ sRGBHex: string }>;
+    }
+    type WindowWithEyeDropper = Window & {
+      EyeDropper?: new () => BrowserEyeDropper;
+    };
+
+    const NAMED_COLORS: ReadonlyArray<{ name: string; r: number; g: number; b: number }> = [
+      { name: 'Black', r: 0, g: 0, b: 0 },
+      { name: 'Charcoal', r: 54, g: 69, b: 79 },
+      { name: 'Slate Gray', r: 112, g: 128, b: 144 },
+      { name: 'Gray', r: 128, g: 128, b: 128 },
+      { name: 'Silver', r: 192, g: 192, b: 192 },
+      { name: 'Off-White', r: 245, g: 245, b: 245 },
+      { name: 'White', r: 255, g: 255, b: 255 },
+      { name: 'Maroon', r: 128, g: 0, b: 0 },
+      { name: 'Crimson', r: 220, g: 20, b: 60 },
+      { name: 'Red', r: 239, g: 68, b: 68 },
+      { name: 'Coral', r: 255, g: 127, b: 80 },
+      { name: 'Salmon', r: 250, g: 128, b: 114 },
+      { name: 'Terracotta', r: 204, g: 102, b: 77 },
+      { name: 'Burnt Orange', r: 204, g: 85, b: 0 },
+      { name: 'Orange', r: 249, g: 115, b: 22 },
+      { name: 'Amber', r: 245, g: 158, b: 11 },
+      { name: 'Gold', r: 255, g: 215, b: 0 },
+      { name: 'Yellow', r: 250, g: 204, b: 21 },
+      { name: 'Cream', r: 255, g: 253, b: 208 },
+      { name: 'Beige', r: 245, g: 245, b: 220 },
+      { name: 'Sand', r: 194, g: 178, b: 128 },
+      { name: 'Brown', r: 139, g: 69, b: 19 },
+      { name: 'Chocolate', r: 123, g: 63, b: 0 },
+      { name: 'Olive', r: 128, g: 128, b: 0 },
+      { name: 'Lime', r: 132, g: 204, b: 22 },
+      { name: 'Sage', r: 156, g: 175, b: 136 },
+      { name: 'Emerald', r: 16, g: 185, b: 129 },
+      { name: 'Forest Green', r: 34, g: 102, b: 54 },
+      { name: 'Green', r: 34, g: 197, b: 94 },
+      { name: 'Mint', r: 152, g: 251, b: 152 },
+      { name: 'Teal', r: 0, g: 128, b: 128 },
+      { name: 'Cyan', r: 6, g: 182, b: 212 },
+      { name: 'Turquoise', r: 64, g: 224, b: 208 },
+      { name: 'Sky Blue', r: 56, g: 189, b: 248 },
+      { name: 'Steel Blue', r: 70, g: 130, b: 180 },
+      { name: 'Royal Blue', r: 37, g: 99, b: 235 },
+      { name: 'Blue', r: 59, g: 130, b: 246 },
+      { name: 'Navy', r: 0, g: 0, b: 128 },
+      { name: 'Indigo', r: 79, g: 70, b: 229 },
+      { name: 'Violet', r: 139, g: 92, b: 246 },
+      { name: 'Purple', r: 147, g: 51, b: 234 },
+      { name: 'Plum', r: 142, g: 69, b: 133 },
+      { name: 'Lavender', r: 216, g: 191, b: 216 },
+      { name: 'Magenta', r: 217, g: 70, b: 239 },
+      { name: 'Rose', r: 244, g: 63, b: 94 },
+      { name: 'Pink', r: 244, g: 114, b: 182 },
+      { name: 'Blush', r: 255, g: 192, b: 203 },
+    ];
+
+    const SHADE_STEPS: ReadonlyArray<{ step: number; lightness: number }> = [
+      { step: 50, lightness: 0.97 },
+      { step: 100, lightness: 0.93 },
+      { step: 200, lightness: 0.87 },
+      { step: 300, lightness: 0.78 },
+      { step: 400, lightness: 0.68 },
+      { step: 500, lightness: 0.58 },
+      { step: 600, lightness: 0.49 },
+      { step: 700, lightness: 0.40 },
+      { step: 800, lightness: 0.31 },
+      { step: 900, lightness: 0.23 },
+      { step: 950, lightness: 0.15 },
+    ];
+
+    let sourceImg: HTMLImageElement | null = null;
+    let sourceUrl: string | null = null;
+    let sourceName = 'palette';
+    let origWidth = 0;
+    let origHeight = 0;
+
+    let sampleRadius = 0; // 0 => 1x1, 1 => 3x3, 2 => 5x5
+    let cvdMode: CvdMode = 'normal';
+    let palette: SwatchItem[] = [];
+    let pickedColors: PinnedItem[] = [];
+    let currentShades: ShadeStep[] = [];
+    let currentGradientCss = '';
+    let activeColor: RgbColor = { r: 17, g: 17, b: 17 };
+    let activeExportTab: ExportTab = 'tailwind';
+    let activeExportSource: ExportSource = 'palette';
+
+    // Offscreen readable pixel buffer
+    const readCanvas = document.createElement('canvas');
+    const readCtx = readCanvas.getContext('2d', { willReadFrequently: true });
+
+    // DOM References
+    const dropzone = document.getElementById('color-dropzone') as HTMLDivElement;
+    const fileInput = document.getElementById('color-file-input') as HTMLInputElement;
+    const btnSelectFile = document.getElementById('btn-select-file') as HTMLButtonElement;
+    const btnEyeEmpty = document.getElementById('btn-screen-eyedropper-empty') as HTMLButtonElement;
+    const sampleBtns = Array.from(document.querySelectorAll('.sample-btn')) as HTMLButtonElement[];
+
+    const workspaceShell = document.getElementById('workspace-shell') as HTMLDivElement;
+    const imageMeta = document.getElementById('image-meta') as HTMLParagraphElement;
+    const btnEyeActive = document.getElementById('btn-screen-eyedropper') as HTMLButtonElement;
+    const btnChangeImage = document.getElementById('btn-change-image') as HTMLButtonElement;
+    const btnDownloadSvg = document.getElementById('btn-download-svg') as HTMLButtonElement;
+    const btnDownloadCard = document.getElementById('btn-download-card') as HTMLButtonElement;
+    const btnDownloadCardMain = document.getElementById('btn-download-card-main') as HTMLButtonElement;
+
+    const radiusBtns = Array.from(document.querySelectorAll('.radius-btn')) as HTMLButtonElement[];
+    const optShowPins = document.getElementById('opt-show-pins') as HTMLInputElement;
+
+    const canvasStage = document.getElementById('canvas-stage') as HTMLDivElement;
+    const pickerCanvas = document.getElementById('picker-canvas') as HTMLCanvasElement;
+    const pickerCtx = pickerCanvas.getContext('2d');
+    const pinOverlay = document.getElementById('pin-overlay') as HTMLDivElement;
+
+    const loupeBox = document.getElementById('loupe-box') as HTMLDivElement;
+    const loupeCanvas = document.getElementById('loupe-canvas') as HTMLCanvasElement;
+    const loupeCtx = loupeCanvas.getContext('2d');
+    const loupeHex = document.getElementById('loupe-hex') as HTMLSpanElement;
+    const loupeCoords = document.getElementById('loupe-coords') as HTMLSpanElement;
+
+    const paletteCountBadge = document.getElementById('palette-count-badge') as HTMLSpanElement;
+    const cvdNote = document.getElementById('cvd-note') as HTMLParagraphElement;
+    const optPaletteSize = document.getElementById('opt-palette-size') as HTMLSelectElement;
+    const optPaletteMood = document.getElementById('opt-palette-mood') as HTMLSelectElement;
+    const optCvdMode = document.getElementById('opt-cvd-mode') as HTMLSelectElement;
+    const paletteStrip = document.getElementById('palette-strip') as HTMLDivElement;
+    const paletteGrid = document.getElementById('palette-grid') as HTMLDivElement;
+    const gradientBar = document.getElementById('gradient-bar') as HTMLDivElement;
+    const btnCopyGradient = document.getElementById('btn-copy-gradient') as HTMLButtonElement;
+
+    const pickedSection = document.getElementById('picked-section') as HTMLDivElement;
+    const pickedCountEl = document.getElementById('picked-count') as HTMLSpanElement;
+    const pickedTray = document.getElementById('picked-tray') as HTMLDivElement;
+    const btnClearPicked = document.getElementById('btn-clear-picked') as HTMLButtonElement;
+
+    const shadesBaseHex = document.getElementById('shades-base-hex') as HTMLSpanElement;
+    const shadesStrip = document.getElementById('shades-strip') as HTMLDivElement;
+    const harmonyBaseHex = document.getElementById('harmony-base-hex') as HTMLSpanElement;
+    const harmoniesGrid = document.getElementById('harmonies-grid') as HTMLDivElement;
+
+    const inspectorSwatch = document.getElementById('inspector-swatch') as HTMLDivElement;
+    const inspectorColorName = document.getElementById('inspector-color-name') as HTMLSpanElement;
+    const inspectorHexHero = document.getElementById('inspector-hex-hero') as HTMLSpanElement;
+    const btnCopyHeroHex = document.getElementById('btn-copy-hero-hex') as HTMLButtonElement;
+    const wcagWhiteBadge = document.getElementById('wcag-white-badge') as HTMLSpanElement;
+    const wcagWhiteRatio = document.getElementById('wcag-white-ratio') as HTMLParagraphElement;
+    const wcagBlackBadge = document.getElementById('wcag-black-badge') as HTMLSpanElement;
+    const wcagBlackRatio = document.getElementById('wcag-black-ratio') as HTMLParagraphElement;
+
+    const valHex = document.getElementById('val-hex') as HTMLElement;
+    const valRgb = document.getElementById('val-rgb') as HTMLElement;
+    const valHsl = document.getElementById('val-hsl') as HTMLElement;
+    const valOklch = document.getElementById('val-oklch') as HTMLElement;
+    const valCmyk = document.getElementById('val-cmyk') as HTMLElement;
+    const copyRowBtns = Array.from(document.querySelectorAll('.copy-row-btn')) as HTMLButtonElement[];
+
+    const exportSrcBtns = Array.from(document.querySelectorAll('.export-src-btn')) as HTMLButtonElement[];
+    const exportTabBtns = Array.from(document.querySelectorAll('.export-tab-btn')) as HTMLButtonElement[];
+    const exportCodePreview = document.getElementById('export-code-preview') as HTMLPreElement;
+    const btnCopyCode = document.getElementById('btn-copy-code') as HTMLButtonElement;
+    const colorStatus = document.getElementById('color-status') as HTMLParagraphElement;
+
+    // Color Math Helpers
+    function rgbToHex(r: number, g: number, b: number): string {
+      const toHex = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+    }
+
+    function hexToRgb(hex: string): RgbColor | null {
+      const clean = hex.replace('#', '').trim();
+      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+      const n = parseInt(clean, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbToHsl(r: number, g: number, b: number): { h: number; s: number; l: number } {
+      const rn = r / 255;
+      const gn = g / 255;
+      const bn = b / 255;
+      const max = Math.max(rn, gn, bn);
+      const min = Math.min(rn, gn, bn);
+      const d = max - min;
+      let h = 0;
+      const l = (max + min) / 2;
+      const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+
+      if (d !== 0) {
+        if (max === rn) h = ((gn - bn) / d) % 6;
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h = Math.round(h * 60);
+        if (h < 0) h += 360;
+      }
+      return { h, s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function hslToRgb(h: number, s: number, l: number): RgbColor {
+      const hn = ((h % 360) + 360) % 360;
+      const sn = Math.max(0, Math.min(100, s)) / 100;
+      const ln = Math.max(0, Math.min(100, l)) / 100;
+      const c = (1 - Math.abs(2 * ln - 1)) * sn;
+      const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+      const m = ln - c / 2;
+      let rn = 0;
+      let gn = 0;
+      let bn = 0;
+
+      if (hn < 60) [rn, gn, bn] = [c, x, 0];
+      else if (hn < 120) [rn, gn, bn] = [x, c, 0];
+      else if (hn < 180) [rn, gn, bn] = [0, c, x];
+      else if (hn < 240) [rn, gn, bn] = [0, x, c];
+      else if (hn < 300) [rn, gn, bn] = [x, 0, c];
+      else [rn, gn, bn] = [c, 0, x];
+
+      return {
+        r: Math.round((rn + m) * 255),
+        g: Math.round((gn + m) * 255),
+        b: Math.round((bn + m) * 255),
+      };
+    }
+
+    function srgbToLinear(c: number): number {
+      const v = c / 255;
+      return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }
+
+    function linearToSrgbByte(v: number): number {
+      const c = Math.max(0, Math.min(1, v));
+      const s = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+      return Math.round(s * 255);
+    }
+
+    function rgbToOklchValues(r: number, g: number, b: number): { L: number; C: number; H: number } {
+      const lr = srgbToLinear(r);
+      const lg = srgbToLinear(g);
+      const lb = srgbToLinear(b);
+
+      const l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb;
+      const m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
+      const s = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb;
+
+      const l_ = Math.cbrt(l);
+      const m_ = Math.cbrt(m);
+      const s_ = Math.cbrt(s);
+
+      const L = Math.max(0, Math.min(1, 0.2104542553 * l_ + 0.793617785 * m_ - 0.0040720468 * s_));
+      const a = 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_;
+      const b_ = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_;
+
+      const C = Math.sqrt(a * a + b_ * b_);
+      let H = (Math.atan2(b_, a) * 180) / Math.PI;
+      if (H < 0) H += 360;
+      return { L, C, H };
+    }
+
+    function rgbToOklch(r: number, g: number, b: number): string {
+      const { L, C, H } = rgbToOklchValues(r, g, b);
+      const lStr = L.toFixed(3);
+      const cStr = C < 0.0005 ? '0' : C.toFixed(3);
+      const hStr = C < 0.0005 ? '0' : H.toFixed(1);
+      return `oklch(${lStr} ${cStr} ${hStr})`;
+    }
+
+    function oklchToRgb(L: number, C: number, H: number): RgbColor {
+      const rad = (H * Math.PI) / 180;
+      const a = C * Math.cos(rad);
+      const b = C * Math.sin(rad);
+
+      const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+      const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+      const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+
+      const l = l_ * l_ * l_;
+      const m = m_ * m_ * m_;
+      const s = s_ * s_ * s_;
+
+      const lr = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+      const lg = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+      const lb = -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s;
+
+      return {
+        r: linearToSrgbByte(lr),
+        g: linearToSrgbByte(lg),
+        b: linearToSrgbByte(lb),
+      };
+    }
+
+    function rgbToCmyk(r: number, g: number, b: number): string {
+      const rn = r / 255;
+      const gn = g / 255;
+      const bn = b / 255;
+      const k = 1 - Math.max(rn, gn, bn);
+      if (k >= 0.999) return 'cmyk(0%, 0%, 0%, 100%)';
+      const c = Math.round(((1 - rn - k) / (1 - k)) * 100);
+      const m = Math.round(((1 - gn - k) / (1 - k)) * 100);
+      const y = Math.round(((1 - bn - k) / (1 - k)) * 100);
+      return `cmyk(${c}%, ${m}%, ${y}%, ${Math.round(k * 100)}%)`;
+    }
+
+    function relativeLuminance(r: number, g: number, b: number): number {
+      return 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
+    }
+
+    function contrastRatio(c1: RgbColor, c2: RgbColor): number {
+      const l1 = relativeLuminance(c1.r, c1.g, c1.b);
+      const l2 = relativeLuminance(c2.r, c2.g, c2.b);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function wcagLabel(ratio: number): string {
+      if (ratio >= 7) return 'AAA';
+      if (ratio >= 4.5) return 'AA';
+      if (ratio >= 3) return 'AA Large';
+      return 'Fail';
+    }
+
+    function colorDistSq(a: RgbColor, b: RgbColor): number {
+      const rm = (a.r + b.r) / 2;
+      const dr = a.r - b.r;
+      const dg = a.g - b.g;
+      const db = a.b - b.b;
+      return (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;
+    }
+
+    function closestColorName(c: RgbColor): string {
+      let best = NAMED_COLORS[0];
+      let bestDist = Infinity;
+      for (const named of NAMED_COLORS) {
+        const d = colorDistSq(c, named);
+        if (d < bestDist) {
+          bestDist = d;
+          best = named;
+        }
+      }
+      return bestDist === 0 ? `${best.name} (exact)` : `${best.name} (approx.)`;
+    }
+
+    // Approximate Color Vision Deficiency Matrix (Preview Only — Never alters exported HEX/OKLCH codes)
+    function applyCvdPreview(c: RgbColor, mode: CvdMode): RgbColor {
+      if (mode === 'normal') return c;
+      const { r, g, b } = c;
+      let nr = r;
+      let ng = g;
+      let nb = b;
+      if (mode === 'protanopia') {
+        nr = 0.567 * r + 0.433 * g;
+        ng = 0.558 * r + 0.442 * g;
+        nb = 0.242 * g + 0.758 * b;
+      } else if (mode === 'deuteranopia') {
+        nr = 0.625 * r + 0.375 * g;
+        ng = 0.7 * r + 0.3 * g;
+        nb = 0.3 * g + 0.7 * b;
+      } else if (mode === 'tritanopia') {
+        nr = 0.95 * r + 0.05 * g;
+        ng = 0.433 * g + 0.567 * b;
+        nb = 0.475 * g + 0.525 * b;
+      } else {
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        nr = lum;
+        ng = lum;
+        nb = lum;
+      }
+      return {
+        r: Math.max(0, Math.min(255, Math.round(nr))),
+        g: Math.max(0, Math.min(255, Math.round(ng))),
+        b: Math.max(0, Math.min(255, Math.round(nb))),
+      };
+    }
+
+    function escapeXml(value: string): string {
+      return value
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&apos;');
+    }
+
+    async function copyText(text: string, button?: HTMLButtonElement, defaultLabel?: string) {
+      try {
+        await navigator.clipboard.writeText(text);
+        if (button && defaultLabel) {
+          button.textContent = 'Copied ✓';
+          window.setTimeout(() => (button.textContent = defaultLabel), 1200);
+        }
+      } catch {
+        if (button && defaultLabel) {
+          button.textContent = 'Blocked';
+          window.setTimeout(() => (button.textContent = defaultLabel), 1200);
+        }
+      }
+    }
+
+    function buildShades(base: RgbColor): ShadeStep[] {
+      const { C, H } = rgbToOklchValues(base.r, base.g, base.b);
+      return SHADE_STEPS.map(({ step, lightness }) => {
+        const chromaScale = Math.max(0.16, Math.min(1, Math.sin(Math.pow(lightness, 1.05) * Math.PI) * 1.15));
+        const rgb = oklchToRgb(lightness, C < 0.005 ? 0 : C * chromaScale, H);
+        return { step, ...rgb, hex: rgbToHex(rgb.r, rgb.g, rgb.b) };
+      });
+    }
+
+    function renderShadesAndHarmonies(base: RgbColor) {
+      const baseHex = rgbToHex(base.r, base.g, base.b);
+      shadesBaseHex.textContent = baseHex;
+      harmonyBaseHex.textContent = baseHex;
+
+      // 1. Shades 50–950 (11 Steps)
+      currentShades = buildShades(base);
+      shadesStrip.innerHTML = '';
+      currentShades.forEach((sh) => {
+        const rw = contrastRatio(sh, { r: 255, g: 255, b: 255 });
+        const rb = contrastRatio(sh, { r: 17, g: 17, b: 17 });
+        const fg = rw >= rb ? '#FFFFFF' : '#111111';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.backgroundColor = sh.hex;
+        btn.style.color = fg;
+        btn.className = 'h-20 p-1 flex flex-col items-center justify-end text-center cursor-pointer hover:opacity-90 transition-opacity';
+        btn.setAttribute('aria-label', `Copy shade ${sh.step} ${sh.hex}`);
+        btn.addEventListener('click', () => {
+          copyText(sh.hex);
+          colorStatus.textContent = `Copied shade ${sh.step}: ${sh.hex} (${rgbToOklch(sh.r, sh.g, sh.b)}).`;
+        });
+
+        const stepEl = document.createElement('span');
+        stepEl.className = 'text-[10px] font-bold leading-tight';
+        stepEl.textContent = String(sh.step);
+
+        const hexEl = document.createElement('span');
+        hexEl.className = 'text-[9px] font-mono opacity-85 leading-tight';
+        hexEl.textContent = sh.hex.slice(1);
+
+        btn.append(stepEl, hexEl);
+        shadesStrip.appendChild(btn);
+      });
+
+      // 2. Color Harmonies (Hue shifts in HSL)
+      const hsl = rgbToHsl(base.r, base.g, base.b);
+      const groups: ReadonlyArray<{ label: string; colors: RgbColor[] }> = [
+        { label: 'Complementary', colors: [base, hslToRgb(hsl.h + 180, hsl.s, hsl.l)] },
+        {
+          label: 'Analogous',
+          colors: [hslToRgb(hsl.h - 30, hsl.s, hsl.l), base, hslToRgb(hsl.h + 30, hsl.s, hsl.l)],
+        },
+        {
+          label: 'Triadic',
+          colors: [base, hslToRgb(hsl.h + 120, hsl.s, hsl.l), hslToRgb(hsl.h + 240, hsl.s, hsl.l)],
+        },
+        {
+          label: 'Split-Comp.',
+          colors: [base, hslToRgb(hsl.h + 150, hsl.s, hsl.l), hslToRgb(hsl.h + 210, hsl.s, hsl.l)],
+        },
+      ];
+
+      harmoniesGrid.innerHTML = '';
+      groups.forEach((grp) => {
+        const box = document.createElement('div');
+        box.className = 'p-3 space-y-2 bg-canvas';
+
+        const title = document.createElement('p');
+        title.className = 'text-[10px] font-bold uppercase tracking-wider text-muted';
+        title.textContent = grp.label;
+
+        const bar = document.createElement('div');
+        bar.className = 'flex h-12 border border-hairline overflow-hidden';
+
+        grp.colors.forEach((c) => {
+          const hHex = rgbToHex(c.r, c.g, c.b);
+          const rw = contrastRatio(c, { r: 255, g: 255, b: 255 });
+          const rb = contrastRatio(c, { r: 17, g: 17, b: 17 });
+          const seg = document.createElement('button');
+          seg.type = 'button';
+          seg.style.backgroundColor = hHex;
+          seg.style.color = rw >= rb ? '#FFFFFF' : '#111111';
+          seg.className = 'flex-1 flex items-end justify-center pb-1 text-[9px] font-mono font-bold cursor-pointer hover:opacity-85 transition-opacity';
+          seg.setAttribute('aria-label', `Copy ${grp.label} color ${hHex}`);
+          seg.textContent = grp.colors.length === 2 ? hHex : '';
+          seg.title = `${grp.label}: ${hHex} (click to copy)`;
+          seg.addEventListener('click', () => {
+            copyText(hHex);
+            colorStatus.textContent = `Copied ${grp.label} color ${hHex}.`;
+          });
+          bar.appendChild(seg);
+        });
+
+        box.append(title, bar);
+        harmoniesGrid.appendChild(box);
+      });
+
+      if (activeExportSource === 'shades') renderExportSnippet();
+    }
+
+    function updateInspector(c: RgbColor, refreshRamps = true) {
+      activeColor = c;
+      const hex = rgbToHex(c.r, c.g, c.b);
+      const hsl = rgbToHsl(c.r, c.g, c.b);
+      const oklch = rgbToOklch(c.r, c.g, c.b);
+      const cmyk = rgbToCmyk(c.r, c.g, c.b);
+
+      const ratioW = contrastRatio(c, { r: 255, g: 255, b: 255 });
+      const ratioB = contrastRatio(c, { r: 17, g: 17, b: 17 });
+      const fg = ratioW >= ratioB ? '#FFFFFF' : '#111111';
+
+      inspectorSwatch.style.backgroundColor = hex;
+      inspectorSwatch.style.color = fg;
+      inspectorColorName.textContent = closestColorName(c);
+      inspectorHexHero.textContent = hex;
+
+      wcagWhiteRatio.textContent = `${ratioW.toFixed(2)}:1`;
+      wcagWhiteBadge.textContent = wcagLabel(ratioW);
+      wcagBlackRatio.textContent = `${ratioB.toFixed(2)}:1`;
+      wcagBlackBadge.textContent = wcagLabel(ratioB);
+
+      valHex.textContent = hex;
+      valRgb.textContent = `rgb(${c.r}, ${c.g}, ${c.b})`;
+      valHsl.textContent = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+      valOklch.textContent = oklch;
+      valCmyk.textContent = cmyk;
+
+      if (refreshRamps) renderShadesAndHarmonies(c);
+    }
+
+    function renderPinMarkers() {
+      pinOverlay.innerHTML = '';
+      if (!sourceImg || !optShowPins.checked) return;
+
+      const addDot = (x: number, y: number, hex: string, label: string, isManual: boolean) => {
+        const leftPct = Math.max(1.5, Math.min(98.5, (x / Math.max(1, origWidth)) * 100));
+        const topPct = Math.max(1.5, Math.min(98.5, (y / Math.max(1, origHeight)) * 100));
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.style.left = `${leftPct}%`;
+        dot.style.top = `${topPct}%`;
+        dot.style.backgroundColor = hex;
+        dot.className = `pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white ring-1 ring-ink cursor-pointer transition-transform hover:scale-125 ${
+          isManual ? 'h-5 w-5 z-10' : 'h-4 w-4'
+        }`;
+        dot.setAttribute('aria-label', `${label} ${hex}`);
+        dot.title = `${label}: ${hex} (click to copy)`;
+        dot.addEventListener('pointerdown', (e) => e.stopPropagation());
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const rgb = hexToRgb(hex);
+          if (rgb) updateInspector(rgb, true);
+          copyText(hex);
+          colorStatus.textContent = `Selected ${label.toLowerCase()} ${hex} & copied.`;
+        });
+        pinOverlay.appendChild(dot);
+      };
+
+      palette.forEach((sw, i) => addDot(sw.x, sw.y, sw.hex, `Dominant #${i + 1}`, false));
+      pickedColors.forEach((p, i) => {
+        if (!p.fromScreen) addDot(p.x, p.y, p.hex, `Pinned #${i + 1}`, true);
+      });
+    }
+
+    // Dominant Palette Extractor (Skips transparent pixels, remembers sample coordinates for pins)
+    function extractPalette(count: number, mood: MoodType): SwatchItem[] {
+      if (!sourceImg) return [];
+
+      const maxDim = 160;
+      const scale = Math.min(1, maxDim / Math.max(origWidth, origHeight));
+      const sw = Math.max(1, Math.round(origWidth * scale));
+      const sh = Math.max(1, Math.round(origHeight * scale));
+
+      const tmp = document.createElement('canvas');
+      tmp.width = sw;
+      tmp.height = sh;
+      const tCtx = tmp.getContext('2d', { willReadFrequently: true });
+      if (!tCtx) return [];
+      tCtx.drawImage(sourceImg, 0, 0, sw, sh);
+      const data = tCtx.getImageData(0, 0, sw, sh).data;
+
+      const buckets = new Map<
+        number,
+        { r: number; g: number; b: number; count: number; x: number; y: number }
+      >();
+      let validPixels = 0;
+
+      for (let py = 0; py < sh; py++) {
+        for (let px = 0; px < sw; px++) {
+          const i = (py * sw + px) * 4;
+          if (data[i + 3] < 128) continue;
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          validPixels++;
+
+          const key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+          const existing = buckets.get(key);
+          if (existing) {
+            existing.r += r;
+            existing.g += g;
+            existing.b += b;
+            existing.count++;
+          } else {
+            buckets.set(key, {
+              r,
+              g,
+              b,
+              count: 1,
+              x: Math.round((px / sw) * origWidth),
+              y: Math.round((py / sh) * origHeight),
+            });
+          }
+        }
+      }
+
+      if (validPixels === 0) return [];
+
+      const candidates = Array.from(buckets.values()).map((b) => {
+        const r = Math.round(b.r / b.count);
+        const g = Math.round(b.g / b.count);
+        const bl = Math.round(b.b / b.count);
+        const hsl = rgbToHsl(r, g, bl);
+        const freq = b.count / validPixels;
+
+        let score = freq;
+        if (mood === 'vibrant') {
+          const satBoost = 0.25 + (hsl.s / 100) * 2.4;
+          const midLight = 1 - Math.abs(hsl.l - 50) / 65;
+          score = Math.pow(freq, 0.55) * satBoost * Math.max(0.2, midLight);
+        } else if (mood === 'muted') {
+          const softBoost = 1.4 - (hsl.s / 100) * 0.9;
+          score = Math.pow(freq, 0.65) * Math.max(0.2, softBoost);
+        } else if (mood === 'contrast') {
+          const edgeLight = Math.abs(hsl.l - 50) / 50;
+          score = Math.pow(freq, 0.6) * (0.4 + edgeLight * 2.0);
+        }
+
+        return { r, g, b: bl, count: b.count, share: freq, score, x: b.x, y: b.y };
+      });
+
+      candidates.sort((a, b) => b.score - a.score);
+
+      const chosen: SwatchItem[] = [];
+      let minDistSq = 4800;
+
+      while (chosen.length < count && minDistSq >= 400) {
+        for (const cand of candidates) {
+          if (chosen.length >= count) break;
+          const tooClose = chosen.some((c) => colorDistSq(c, cand) < minDistSq);
+          if (!tooClose) {
+            chosen.push({
+              r: cand.r,
+              g: cand.g,
+              b: cand.b,
+              hex: rgbToHex(cand.r, cand.g, cand.b),
+              share: cand.share,
+              x: cand.x,
+              y: cand.y,
+            });
+          }
+        }
+        minDistSq = Math.floor(minDistSq * 0.55);
+      }
+
+      return chosen;
+    }
+
+    function getExportEntries(): Array<{ label: string; r: number; g: number; b: number; hex: string }> {
+      if (activeExportSource === 'pinned') {
+        return pickedColors.map((c, i) => ({
+          label: `pick-${i + 1}`,
+          r: c.r,
+          g: c.g,
+          b: c.b,
+          hex: c.hex,
+        }));
+      }
+      if (activeExportSource === 'shades') {
+        return currentShades.map((s) => ({
+          label: String(s.step),
+          r: s.r,
+          g: s.g,
+          b: s.b,
+          hex: s.hex,
+        }));
+      }
+      return palette.map((c, i) => ({
+        label: String(i + 1),
+        r: c.r,
+        g: c.g,
+        b: c.b,
+        hex: c.hex,
+      }));
+    }
+
+    function renderExportSnippet() {
+      const entries = getExportEntries();
+      if (!entries.length) {
+        exportCodePreview.textContent =
+          activeExportSource === 'pinned'
+            ? '/* Click anywhere on the image to pin pixels first */'
+            : '/* Load an image or try a sample to generate tokens */';
+        btnCopyCode.disabled = true;
+        return;
+      }
+
+      btnCopyCode.disabled = false;
+      const prefix = activeExportSource === 'shades' ? 'brand' : 'color';
+
+      if (activeExportTab === 'tailwind') {
+        const lines = entries.map(
+          (c) => `  --color-${prefix}-${c.label}: ${rgbToOklch(c.r, c.g, c.b)}; /* ${c.hex} */`
+        );
+        exportCodePreview.textContent = `@theme {\n${lines.join('\n')}\n}`;
+      } else if (activeExportTab === 'css') {
+        const lines = entries.map((c) => `  --${prefix}-${c.label}: ${c.hex};`);
+        exportCodePreview.textContent = `:root {\n${lines.join('\n')}\n}`;
+      } else if (activeExportTab === 'scss') {
+        const lines = entries.map((c) => `$${prefix}-${c.label}: ${c.hex};`);
+        exportCodePreview.textContent = lines.join('\n');
+      } else if (activeExportTab === 'json') {
+        const payload = entries.map((c) => ({
+          token: `${prefix}-${c.label}`,
+          hex: c.hex,
+          rgb: `rgb(${c.r}, ${c.g}, ${c.b})`,
+          oklch: rgbToOklch(c.r, c.g, c.b),
+        }));
+        exportCodePreview.textContent = JSON.stringify(payload, null, 2);
+      } else {
+        exportCodePreview.textContent = entries.map((c) => c.hex).join('\n');
+      }
+    }
+
+    function renderPaletteDisplayOnly() {
+      paletteStrip.innerHTML = '';
+      paletteGrid.innerHTML = '';
+
+      cvdNote.textContent =
+        cvdMode === 'normal'
+          ? 'Click any swatch to inspect full codes & copy immediately'
+          : `Approx. ${cvdMode} preview active — copied HEX/OKLCH codes remain original`;
+
+      const shownHexes: string[] = [];
+
+      palette.forEach((swatch) => {
+        const shownRgb = applyCvdPreview(swatch, cvdMode);
+        const shownHex = rgbToHex(shownRgb.r, shownRgb.g, shownRgb.b);
+        shownHexes.push(shownHex);
+
+        const stripSeg = document.createElement('button');
+        stripSeg.type = 'button';
+        stripSeg.style.backgroundColor = shownHex;
+        stripSeg.className = 'flex-1 h-full cursor-pointer hover:opacity-85 transition-opacity';
+        stripSeg.setAttribute('aria-label', `Inspect color ${swatch.hex}`);
+        stripSeg.addEventListener('click', () => {
+          updateInspector(swatch, true);
+          copyText(swatch.hex);
+          colorStatus.textContent = `Copied ${swatch.hex} to clipboard.`;
+        });
+        paletteStrip.appendChild(stripSeg);
+
+        const ratioW = contrastRatio(swatch, { r: 255, g: 255, b: 255 });
+        const ratioB = contrastRatio(swatch, { r: 17, g: 17, b: 17 });
+        const bestLabel = ratioW >= ratioB ? `W ${wcagLabel(ratioW)}` : `B ${wcagLabel(ratioB)}`;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className =
+          'p-3.5 text-left bg-canvas hover:bg-surface transition-colors flex items-center gap-3 cursor-pointer';
+        card.addEventListener('click', () => {
+          updateInspector(swatch, true);
+          copyText(swatch.hex);
+          colorStatus.textContent = `Selected & copied ${swatch.hex} (${rgbToOklch(swatch.r, swatch.g, swatch.b)}).`;
+        });
+
+        const dot = document.createElement('span');
+        dot.className = 'h-10 w-10 shrink-0 border border-hairline';
+        dot.style.backgroundColor = shownHex;
+
+        const info = document.createElement('span');
+        info.className = 'min-w-0 flex-1';
+
+        const hexLine = document.createElement('span');
+        hexLine.className = 'block text-[13px] font-bold font-mono text-ink truncate';
+        hexLine.textContent = swatch.hex;
+
+        const metaLine = document.createElement('span');
+        metaLine.className = 'block text-[10px] text-muted truncate';
+        metaLine.textContent = `rgb(${swatch.r},${swatch.g},${swatch.b}) · ${bestLabel}`;
+
+        info.append(hexLine, metaLine);
+        card.append(dot, info);
+        paletteGrid.appendChild(card);
+      });
+
+      const originalStops = palette.slice(0, 5).map((s) => s.hex);
+      const previewStops = shownHexes.slice(0, 5);
+      if (originalStops.length >= 2) {
+        currentGradientCss = `background: linear-gradient(90deg, ${originalStops.join(', ')});`;
+        gradientBar.style.background = `linear-gradient(90deg, ${previewStops.join(', ')})`;
+      } else if (originalStops.length === 1) {
+        currentGradientCss = `background: ${originalStops[0]};`;
+        gradientBar.style.background = previewStops[0];
+      }
+    }
+
+    function renderPaletteUi() {
+      const count = parseInt(optPaletteSize.value, 10) || 6;
+      const mood = (optPaletteMood.value as MoodType) || 'balanced';
+      palette = extractPalette(count, mood);
+      paletteCountBadge.textContent = String(palette.length);
+
+      if (palette.length > 0) updateInspector(palette[0], true);
+      renderPaletteDisplayOnly();
+      renderPinMarkers();
+      renderExportSnippet();
+    }
+
+    function renderPickedTray() {
+      pickedSection.classList.toggle('hidden', pickedColors.length === 0);
+      pickedCountEl.textContent = String(pickedColors.length);
+      pickedTray.innerHTML = '';
+
+      pickedColors.forEach((c, idx) => {
+        const chip = document.createElement('div');
+        chip.className = 'inline-flex items-center gap-1.5 border border-hairline bg-surface pl-1.5 pr-2 py-1 text-[11px] font-mono';
+
+        const btnInspect = document.createElement('button');
+        btnInspect.type = 'button';
+        btnInspect.className = 'inline-flex items-center gap-1.5 text-ink font-semibold cursor-pointer hover:opacity-70';
+        btnInspect.addEventListener('click', () => {
+          updateInspector(c, true);
+          copyText(c.hex);
+          colorStatus.textContent = `Copied pinned color ${c.hex}.`;
+        });
+
+        const sq = document.createElement('span');
+        sq.className = 'h-3.5 w-3.5 border border-hairline inline-block';
+        sq.style.backgroundColor = c.hex;
+        const txt = document.createElement('span');
+        txt.textContent = c.hex;
+        btnInspect.append(sq, txt);
+
+        const btnRm = document.createElement('button');
+        btnRm.type = 'button';
+        btnRm.textContent = '×';
+        btnRm.setAttribute('aria-label', `Remove pinned color ${c.hex}`);
+        btnRm.className = 'text-muted hover:text-ink font-bold pl-1 cursor-pointer';
+        btnRm.addEventListener('click', () => {
+          pickedColors.splice(idx, 1);
+          renderPickedTray();
+          renderPinMarkers();
+          if (activeExportSource === 'pinned') renderExportSnippet();
+        });
+
+        chip.append(btnInspect, btnRm);
+        pickedTray.appendChild(chip);
+      });
+    }
+
+    function pinColor(c: RgbColor, x: number, y: number, fromScreen = false) {
+      const hex = rgbToHex(c.r, c.g, c.b);
+      const existingIdx = pickedColors.findIndex((p) => p.hex === hex);
+      if (existingIdx !== -1) {
+        pickedColors[existingIdx] = { ...c, hex, x, y, fromScreen };
+      } else {
+        pickedColors.unshift({ ...c, hex, x, y, fromScreen });
+        if (pickedColors.length > 16) pickedColors.pop();
+      }
+      updateInspector(c, true);
+      renderPickedTray();
+      renderPinMarkers();
+      if (activeExportSource === 'pinned') renderExportSnippet();
+      copyText(hex);
+      colorStatus.textContent = `Pinned & copied ${hex} (${rgbToOklch(c.r, c.g, c.b)}).`;
+    }
+
+    // Exact (1x1) or Averaged (3x3 / 5x5) Pixel Sampling
+    function samplePixelAtPointer(e: PointerEvent): { px: number; py: number; color: RgbColor } | null {
+      if (!sourceImg || !readCtx) return null;
+      const rect = pickerCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      const rx = (e.clientX - rect.left) / rect.width;
+      const ry = (e.clientY - rect.top) / rect.height;
+      const px = Math.max(0, Math.min(origWidth - 1, Math.floor(rx * origWidth)));
+      const py = Math.max(0, Math.min(origHeight - 1, Math.floor(ry * origHeight)));
+
+      if (sampleRadius === 0) {
+        const d = readCtx.getImageData(px, py, 1, 1).data;
+        return { px, py, color: { r: d[0], g: d[1], b: d[2] } };
+      }
+
+      let sr = 0;
+      let sg = 0;
+      let sb = 0;
+      let count = 0;
+      for (let dy = -sampleRadius; dy <= sampleRadius; dy++) {
+        for (let dx = -sampleRadius; dx <= sampleRadius; dx++) {
+          const sx = px + dx;
+          const sy = py + dy;
+          if (sx < 0 || sx >= origWidth || sy < 0 || sy >= origHeight) continue;
+          const p = readCtx.getImageData(sx, sy, 1, 1).data;
+          if (p[3] < 10) continue;
+          sr += p[0];
+          sg += p[1];
+          sb += p[2];
+          count++;
+        }
+      }
+      if (!count) return { px, py, color: { r: 255, g: 255, b: 255 } };
+      return {
+        px,
+        py,
+        color: {
+          r: Math.round(sr / count),
+          g: Math.round(sg / count),
+          b: Math.round(sb / count),
+        },
+      };
+    }
+
+    function updateLoupe(e: PointerEvent) {
+      const sample = samplePixelAtPointer(e);
+      if (!sample || !readCtx || !loupeCtx) return;
+
+      const { px, py, color } = sample;
+      const hex = rgbToHex(color.r, color.g, color.b);
+      updateInspector(color, false);
+
+      const grid = 11;
+      const half = 5;
+      const cell = 11;
+      loupeCtx.fillStyle = '#FFFFFF';
+      loupeCtx.fillRect(0, 0, 121, 121);
+
+      for (let dy = -half; dy <= half; dy++) {
+        for (let dx = -half; dx <= half; dx++) {
+          const sx = px + dx;
+          const sy = py + dy;
+          if (sx >= 0 && sx < origWidth && sy >= 0 && sy < origHeight) {
+            const p = readCtx.getImageData(sx, sy, 1, 1).data;
+            loupeCtx.fillStyle = `rgba(${p[0]}, ${p[1]}, ${p[2]}, ${p[3] / 255})`;
+          } else {
+            loupeCtx.fillStyle = '#E5E5E5';
+          }
+          loupeCtx.fillRect((dx + half) * cell, (dy + half) * cell, cell, cell);
+        }
+      }
+
+      loupeCtx.strokeStyle = 'rgba(0,0,0,0.12)';
+      loupeCtx.lineWidth = 1;
+      for (let i = 1; i < grid; i++) {
+        const pos = i * cell + 0.5;
+        loupeCtx.beginPath();
+        loupeCtx.moveTo(pos, 0);
+        loupeCtx.lineTo(pos, 121);
+        loupeCtx.moveTo(0, pos);
+        loupeCtx.lineTo(121, pos);
+        loupeCtx.stroke();
+      }
+
+      // Highlight exact sampling box (1x1, 3x3, or 5x5) centered in the loupe
+      const boxStart = (half - sampleRadius) * cell;
+      const boxSize = (sampleRadius * 2 + 1) * cell;
+      loupeCtx.strokeStyle = '#FFFFFF';
+      loupeCtx.lineWidth = 2;
+      loupeCtx.strokeRect(boxStart, boxStart, boxSize, boxSize);
+      loupeCtx.strokeStyle = '#111111';
+      loupeCtx.lineWidth = 1;
+      loupeCtx.strokeRect(boxStart + 1, boxStart + 1, boxSize - 2, boxSize - 2);
+
+      loupeHex.textContent = hex;
+      loupeCoords.textContent = `${px},${py}`;
+
+      const stageRect = canvasStage.getBoundingClientRect();
+      const localX = e.clientX - stageRect.left;
+      const localY = e.clientY - stageRect.top;
+      const flipLeft = localX + 152 > stageRect.width;
+      const flipTop = e.pointerType === 'touch' || localY + 168 > stageRect.height;
+
+      loupeBox.style.left = `${Math.max(8, flipLeft ? localX - 142 : localX + 18)}px`;
+      loupeBox.style.top = `${Math.max(8, flipTop ? localY - 158 : localY + 18)}px`;
+      loupeBox.classList.remove('hidden');
+    }
+
+    pickerCanvas.addEventListener('pointermove', (e) => {
+      if (!sourceImg) return;
+      updateLoupe(e);
+    });
+    pickerCanvas.addEventListener('pointerleave', () => {
+      loupeBox.classList.add('hidden');
+    });
+    pickerCanvas.addEventListener('pointerdown', (e) => {
+      if (!sourceImg) return;
+      e.preventDefault();
+      updateLoupe(e);
+      const sample = samplePixelAtPointer(e);
+      if (sample) pinColor(sample.color, sample.px, sample.py, false);
+    });
+
+    // Export 1200x675 PNG Palette Card
+    function downloadPaletteCard() {
+      if (!sourceImg || !palette.length) return;
+      const card = document.createElement('canvas');
+      card.width = 1200;
+      card.height = 675;
+      const cCtx = card.getContext('2d');
+      if (!cCtx) return;
+
+      cCtx.fillStyle = '#FFFFFF';
+      cCtx.fillRect(0, 0, 1200, 675);
+
+      const photoBoxH = 480;
+      cCtx.fillStyle = '#F7F7F7';
+      cCtx.fillRect(0, 0, 1200, photoBoxH);
+
+      const fitScale = Math.min(1152 / origWidth, (photoBoxH - 40) / origHeight);
+      const dw = Math.round(origWidth * fitScale);
+      const dh = Math.round(origHeight * fitScale);
+      cCtx.imageSmoothingEnabled = true;
+      cCtx.imageSmoothingQuality = 'high';
+      cCtx.drawImage(sourceImg, Math.round((1200 - dw) / 2), Math.round((photoBoxH - dh) / 2), dw, dh);
+
+      const stripY = photoBoxH;
+      const stripH = 195;
+      const colW = 1200 / palette.length;
+      const hexFontSize = palette.length >= 8 ? 15 : 20;
+
+      palette.forEach((sw, i) => {
+        const x = Math.round(i * colW);
+        const w = Math.round((i + 1) * colW) - x;
+        cCtx.fillStyle = sw.hex;
+        cCtx.fillRect(x, stripY, w, stripH);
+
+        const rw = contrastRatio(sw, { r: 255, g: 255, b: 255 });
+        const rb = contrastRatio(sw, { r: 17, g: 17, b: 17 });
+        cCtx.fillStyle = rw >= rb ? '#FFFFFF' : '#111111';
+        cCtx.textAlign = 'center';
+        cCtx.font = `700 ${hexFontSize}px Inter, system-ui, sans-serif`;
+        cCtx.fillText(sw.hex, x + w / 2, stripY + 90);
+        cCtx.font = '500 11px ui-monospace, SFMono-Regular, monospace';
+        cCtx.fillText(`rgb(${sw.r},${sw.g},${sw.b})`, x + w / 2, stripY + 118);
+        if (palette.length <= 6) {
+          cCtx.fillText(rgbToOklch(sw.r, sw.g, sw.b), x + w / 2, stripY + 138);
+        }
+      });
+
+      card.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${sourceName}-palette.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+        colorStatus.textContent = `Downloaded ${sourceName}-palette.png (${(blob.size / 1024).toFixed(1)} KB).`;
+      }, 'image/png');
+    }
+
+    // Export Crisp Vector SVG Palette Sheet (Figma / Illustrator Ready)
+    function downloadSvgPalette() {
+      const entries = getExportEntries();
+      if (!entries.length) return;
+      const width = 1200;
+      const height = 320;
+      const colW = width / entries.length;
+      const hexSize = entries.length >= 8 ? 15 : 22;
+
+      const rects = entries
+        .map((c, i) => {
+          const x = Math.round(i * colW);
+          const w = Math.round((i + 1) * colW) - x;
+          const rw = contrastRatio(c, { r: 255, g: 255, b: 255 });
+          const rb = contrastRatio(c, { r: 17, g: 17, b: 17 });
+          const fg = rw >= rb ? '#FFFFFF' : '#111111';
+          const cx = x + w / 2;
+          return `<g>
+  <rect x="${x}" y="0" width="${w}" height="${height}" fill="${c.hex}" />
+  <text x="${cx}" y="160" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="${hexSize}" font-weight="700" fill="${fg}">${escapeXml(c.hex)}</text>
+  <text x="${cx}" y="190" text-anchor="middle" font-family="monospace" font-size="11" fill="${fg}" opacity="0.88">rgb(${c.r}, ${c.g}, ${c.b})</text>
+</g>`;
+        })
+        .join('\n');
+
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+${rects}
+</svg>`;
+      const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${sourceName}-${activeExportSource}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+      colorStatus.textContent = `Downloaded vector ${sourceName}-${activeExportSource}.svg.`;
+    }
+
+    // Generate Local Sample Scenes (0 Network Transfer)
+    function loadSampleScene(scene: SampleScene) {
+      const c = document.createElement('canvas');
+      c.width = 1200;
+      c.height = 750;
+      const g = c.getContext('2d');
+      if (!g) return;
+
+      if (scene === 'sunset') {
+        const bg = g.createLinearGradient(0, 0, 1200, 750);
+        bg.addColorStop(0, '#1B263B');
+        bg.addColorStop(0.42, '#C84B31');
+        bg.addColorStop(0.75, '#F29F05');
+        bg.addColorStop(1, '#FCE7A2');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 1200, 750);
+
+        g.fillStyle = '#FFE8B6';
+        g.beginPath();
+        g.arc(600, 390, 145, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = '#1D3557';
+        g.fillRect(0, 500, 1200, 250);
+
+        g.fillStyle = '#0B132B';
+        g.beginPath();
+        g.moveTo(0, 520);
+        g.lineTo(280, 410);
+        g.lineTo(540, 520);
+        g.lineTo(860, 385);
+        g.lineTo(1200, 520);
+        g.closePath();
+        g.fill();
+      } else if (scene === 'botanical') {
+        g.fillStyle = '#F3EFE6';
+        g.fillRect(0, 0, 1200, 750);
+
+        g.fillStyle = '#2D4F3E';
+        g.beginPath();
+        g.ellipse(380, 420, 250, 140, -0.55, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = '#5C8D73';
+        g.beginPath();
+        g.ellipse(620, 340, 220, 120, 0.45, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = '#C97B63';
+        g.beginPath();
+        g.arc(870, 460, 175, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = '#D9B978';
+        g.fillRect(140, 120, 260, 160);
+      } else {
+        g.fillStyle = '#0F172A';
+        g.fillRect(0, 0, 1200, 750);
+
+        g.fillStyle = '#F8FAFC';
+        g.fillRect(110, 95, 980, 560);
+
+        g.fillStyle = '#2563EB';
+        g.fillRect(170, 165, 360, 210);
+
+        g.fillStyle = '#0D9488';
+        g.fillRect(570, 165, 460, 120);
+
+        g.fillStyle = '#F59E0B';
+        g.fillRect(570, 315, 220, 280);
+
+        g.fillStyle = '#E11D48';
+        g.fillRect(820, 315, 210, 280);
+
+        g.fillStyle = '#334155';
+        g.fillRect(170, 415, 360, 180);
+      }
+
+      c.toBlob((blob) => {
+        if (!blob) return;
+        const file = new File([blob], `sample-${scene}.png`, { type: 'image/png' });
+        loadFile(file);
+      }, 'image/png');
+    }
+
+    function loadImage(src: string): Promise<HTMLImageElement> {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Could not decode image'));
+        img.src = src;
+      });
+    }
+
+    async function loadFile(file: File) {
+      if (!file.type.startsWith('image/')) return;
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await loadImage(url);
+        if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+        sourceUrl = url;
+        sourceImg = img;
+        origWidth = img.naturalWidth || img.width;
+        origHeight = img.naturalHeight || img.height;
+        sourceName = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9._-]+/g, '-') || 'palette';
+
+        readCanvas.width = origWidth;
+        readCanvas.height = origHeight;
+        readCtx?.clearRect(0, 0, origWidth, origHeight);
+        readCtx?.drawImage(img, 0, 0, origWidth, origHeight);
+
+        pickerCanvas.width = origWidth;
+        pickerCanvas.height = origHeight;
+        pickerCtx?.clearRect(0, 0, origWidth, origHeight);
+        pickerCtx?.drawImage(img, 0, 0, origWidth, origHeight);
+
+        pickedColors = [];
+        renderPickedTray();
+
+        dropzone.classList.add('hidden');
+        workspaceShell.classList.remove('hidden');
+        btnDownloadCardMain.disabled = false;
+        imageMeta.textContent = `${file.name} · ${origWidth}×${origHeight} px`;
+        colorStatus.textContent = `Extracted palette locally from ${file.name}.`;
+
+        renderPaletteUi();
+      } catch {
+        URL.revokeObjectURL(url);
+        colorStatus.textContent = 'Could not decode that image file.';
+      }
+    }
+
+    async function openScreenEyeDropper() {
+      const EyeDropperCtor = (window as WindowWithEyeDropper).EyeDropper;
+      if (!EyeDropperCtor) return;
+      try {
+        const picker = new EyeDropperCtor();
+        const result = await picker.open();
+        const rgb = hexToRgb(result.sRGBHex);
+        if (rgb) pinColor(rgb, 0, 0, true);
+      } catch {
+        // User canceled eyedropper
+      }
+    }
+
+    if (typeof (window as WindowWithEyeDropper).EyeDropper === 'function') {
+      btnEyeEmpty.classList.remove('hidden');
+      btnEyeActive.classList.remove('hidden');
+      btnEyeEmpty.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openScreenEyeDropper();
+      });
+      btnEyeActive.addEventListener('click', openScreenEyeDropper);
+    }
+
+    // Event Listeners
+    btnSelectFile.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    btnChangeImage.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    sampleBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const scene = (btn.dataset.sample as SampleScene) || 'sunset';
+        loadSampleScene(scene);
+      });
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.[0]) loadFile(fileInput.files[0]);
+      fileInput.value = '';
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+    });
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-ink', 'bg-canvas');
+      if (e.dataTransfer?.files?.[0]) loadFile(e.dataTransfer.files[0]);
+    });
+
+    window.addEventListener('paste', (e) => {
+      const list = e.clipboardData?.items;
+      if (!list) return;
+      for (const entry of Array.from(list)) {
+        if (entry.type.startsWith('image/')) {
+          const f = entry.getAsFile();
+          if (f) {
+            loadFile(f);
+            break;
+          }
+        }
+      }
+    });
+
+    radiusBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sampleRadius = parseInt(btn.dataset.radius || '0', 10) || 0;
+        radiusBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-canvas', active);
+          b.classList.toggle('text-ink', !active);
+        });
+      });
+    });
+
+    optShowPins.addEventListener('change', renderPinMarkers);
+    optPaletteSize.addEventListener('change', renderPaletteUi);
+    optPaletteMood.addEventListener('change', renderPaletteUi);
+    optCvdMode.addEventListener('change', () => {
+      cvdMode = (optCvdMode.value as CvdMode) || 'normal';
+      renderPaletteDisplayOnly();
+    });
+
+    btnCopyGradient.addEventListener('click', () => {
+      if (currentGradientCss) {
+        copyText(currentGradientCss, btnCopyGradient, 'Copy CSS Gradient');
+        colorStatus.textContent = 'Copied CSS linear-gradient rule to clipboard.';
+      }
+    });
+
+    btnClearPicked.addEventListener('click', () => {
+      pickedColors = [];
+      renderPickedTray();
+      renderPinMarkers();
+      if (activeExportSource === 'pinned') renderExportSnippet();
+    });
+
+    btnCopyHeroHex.addEventListener('click', () => {
+      copyText(rgbToHex(activeColor.r, activeColor.g, activeColor.b), btnCopyHeroHex, 'Copy HEX');
+    });
+
+    copyRowBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.copyTarget;
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (el?.textContent) copyText(el.textContent, btn, 'Copy');
+      });
+    });
+
+    exportSrcBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeExportSource = (btn.dataset.exportSrc as ExportSource) || 'palette';
+        exportSrcBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-canvas', active);
+          b.classList.toggle('text-ink', !active);
+        });
+        renderExportSnippet();
+      });
+    });
+
+    exportTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeExportTab = (btn.dataset.export as ExportTab) || 'tailwind';
+        exportTabBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-canvas', active);
+          b.classList.toggle('text-ink', !active);
+        });
+        renderExportSnippet();
+      });
+    });
+
+    btnCopyCode.addEventListener('click', () => {
+      if (exportCodePreview.textContent) {
+        copyText(exportCodePreview.textContent, btnCopyCode, 'Copy Snippet');
+      }
+    });
+
+    btnDownloadSvg.addEventListener('click', downloadSvgPalette);
+    btnDownloadCard.addEventListener('click', downloadPaletteCard);
+    btnDownloadCardMain.addEventListener('click', downloadPaletteCard);
+
+    updateInspector(activeColor, true);
+  </script>
+</ImageToolsLayout>
